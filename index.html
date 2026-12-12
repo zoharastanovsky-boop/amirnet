@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסלול אמירנ"ט</title>
+<meta name="claude:search" content="A Hebrew study app for the Israeli AMIRNET English placement test. It teaches the three question types, drills a bank of sentence completion, restatement and reading comprehension items at three difficulty levels, runs a timed adaptive mock exam, and holds a spaced-repetition vocabulary deck. Also known as an Amirnet or psychometric English prep course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* פריסה: עמודת ניווט עליונה דביקה, גוף תוכן בעמודה אחת ברוחב קריאה, כרטיסי תרגול ברוחב מלא */
+:root{
+  --ink:#16202b; --ink-2:#3d4c5c; --ink-3:#6b7a8a;
+  --paper:#f4f2ed; --card:#fffefb; --line:#ddd8cf;
+  --accent:#9a5b1f;        /* חום-ענבר: שעון, התקדמות, הדגשה */
+  --accent-soft:#f0e3d2;
+  --good:#176b55; --good-soft:#dcefe7;
+  --bad:#9c2b2b; --bad-soft:#f6e0de;
+  --shadow:0 1px 2px rgba(22,32,43,.06),0 4px 14px rgba(22,32,43,.05);
+  --f-display:"Frank Ruhl Libre",Georgia,serif;
+  --f-body:"Assistant","Segoe UI",system-ui,sans-serif;
+  --f-en:"Source Serif 4",Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#e8e4dc; --ink-2:#b4aea4; --ink-3:#8b857b;
+    --paper:#15191d; --card:#1d2227; --line:#2f363d;
+    --accent:#d99c57; --accent-soft:#3a2d1d;
+    --good:#5fc4a4; --good-soft:#1b332c;
+    --bad:#e38b86; --bad-soft:#38211f;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e8e4dc; --ink-2:#b4aea4; --ink-3:#8b857b;
+  --paper:#15191d; --card:#1d2227; --line:#2f363d;
+  --accent:#d99c57; --accent-soft:#3a2d1d;
+  --good:#5fc4a4; --good-soft:#1b332c;
+  --bad:#e38b86; --bad-soft:#38211f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:2rem;font-weight:900;letter-spacing:-.01em}
+h2{font-size:1.45rem;margin-bottom:.1em}
+h3{font-size:1.12rem}
+h4{font-size:1rem;font-family:var(--f-body);font-weight:700}
+p{margin:.55em 0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.en{font-family:var(--f-en);direction:ltr;text-align:left}
+.wrap{max-width:68rem;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+
+/* ----- שורת ניווט ----- */
+header.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:baseline;gap:9px;margin-inline-end:auto}
+.brand b{font-family:var(--f-display);font-weight:900;font-size:1.22rem;letter-spacing:-.01em}
+.brand span{color:var(--ink-3);font-size:.8rem}
+nav.tabs{display:flex;gap:2px;flex-wrap:wrap}
+nav.tabs button{font:inherit;font-size:.92rem;font-weight:600;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:7px;padding:6px 11px;cursor:pointer}
+nav.tabs button:hover{background:var(--card);border-color:var(--line)}
+nav.tabs button[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.iconbtn{font:inherit;font-size:.86rem;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer;color:var(--ink-2)}
+
+/* ----- כללי ----- */
+main{padding:26px 0 72px}
+.view{display:none}
+.view.on{display:block}
+.lede{color:var(--ink-2);max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.sec{margin:34px 0}
+.sec>h2+.lede{margin-top:2px}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.muted{color:var(--ink-3);font-size:.88rem}
+ul.clean{margin:.4em 0;padding-inline-start:1.15em}
+ul.clean li{margin:.3em 0}
+.pill{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.pill.g{background:var(--good-soft);color:var(--good);border-color:color-mix(in srgb,var(--good) 25%,transparent)}
+.pill.r{background:var(--bad-soft);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 25%,transparent)}
+.pill.n{background:transparent;color:var(--ink-3);border-color:var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:.82rem;color:var(--ink-3);letter-spacing:.03em}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.btn{font:inherit;font-weight:700;font-size:.95rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:9px;padding:9px 18px;cursor:pointer}
+.btn:hover{opacity:.9}
+.btn.sec2{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{font:inherit;font-size:.88rem;font-weight:600;background:none;border:0;border-inline-start:1px solid var(--line);padding:7px 13px;cursor:pointer;color:var(--ink-2)}
+.seg button:first-child{border-inline-start:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* ----- כרטיס פריט תרגול ----- */
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.item-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.item-body{padding:18px}
+.stem{font-family:var(--f-en);direction:ltr;text-align:left;font-size:1.08rem;line-height:1.7;margin:0 0 16px}
+.stem u{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 1.4em}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;direction:ltr;font-family:var(--f-en);font-size:1rem;line-height:1.55;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;color:inherit}
+.opt:hover:not(:disabled){border-color:var(--ink-3)}
+.opt .k{flex:0 0 auto;font-family:var(--f-body);font-weight:700;font-size:.82rem;width:1.5rem;height:1.5rem;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--ink-3)}
+.opt.pick{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.ok .k{border-color:var(--good);background:var(--good);color:var(--card)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .k{border-color:var(--bad);background:var(--bad);color:var(--card)}
+.opt:disabled{cursor:default}
+.why{margin-top:15px;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.why h4{margin-bottom:4px;color:var(--accent)}
+.traplist{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+
+/* ----- קטע קריאה ----- */
+.passage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.ptext{direction:ltr;text-align:left;font-family:var(--f-en);font-size:1.02rem;line-height:1.95;margin:0}
+.pline{display:flex;gap:12px}
+.pline .ln{flex:0 0 2.6rem;text-align:right;color:var(--ink-3);font-family:var(--f-body);font-size:.76rem;font-variant-numeric:tabular-nums;user-select:none;padding-top:.35em}
+.pline.hl .tx{background:var(--accent-soft);border-radius:3px}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.split{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+ .split>.passage{position:sticky;top:64px;max-height:calc(100vh - 90px);overflow:auto}}
+
+/* ----- שעון וסימולציה ----- */
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-family:var(--f-body);font-size:1.05rem;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.clock.warn{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.clock.crit{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{font:inherit;font-size:.82rem;font-weight:700;width:2rem;height:2rem;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.dots button[data-done="1"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dots button[data-flag="1"]{box-shadow:inset 0 -3px 0 var(--accent)}
+.dots button[aria-current="true"]{outline:2px solid var(--accent);outline-offset:1px}
+
+/* ----- כרטיסיות אוצר מילים ----- */
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:30px 24px;text-align:center;min-height:16rem;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.flash .word{font-family:var(--f-en);direction:ltr;font-size:2.1rem;font-weight:600;line-height:1.2}
+.flash .he{font-size:1.3rem;font-weight:700}
+.flash .ex{font-family:var(--f-en);direction:ltr;text-align:left;color:var(--ink-2);font-size:.98rem;max-width:46ch;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .v{font-family:var(--f-display);font-weight:900;font-size:1.9rem;font-variant-numeric:tabular-nums;line-height:1.1;direction:ltr;text-align:right;unicode-bidi:isolate}
+.kpi .l{font-size:.84rem;color:var(--ink-3)}
+.meter{display:flex;align-items:center;gap:9px;margin:5px 0}
+.meter .nm{flex:0 0 9rem;font-size:.9rem}
+.meter .tr{flex:1;height:9px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter .tr>i{display:block;height:100%;background:var(--good)}
+.meter .pc{flex:0 0 3.6rem;text-align:end;font-size:.86rem;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding-inline-start:2.3rem;margin:.6em 0}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.1em;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem;display:grid;place-items:center}
+details.acc{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+details.acc>summary{cursor:pointer;padding:11px 15px;font-weight:700;font-family:var(--f-display)}
+details.acc>div{padding:0 15px 14px}
+.src{font-size:.78rem;color:var(--ink-3);word-break:break-all}
+.notice{border-inline-start:3px solid var(--accent);padding:2px 0 2px 0;padding-inline-start:13px;margin:12px 0;color:var(--ink-2);font-size:.93rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <div class="brand"><b>מסלול אמירנ"ט</b><span>הכנה, תרגול וסימולציה</span></div>
+    <nav class="tabs" id="tabs" aria-label="ניווט ראשי"></nav>
+    <button class="iconbtn" id="themeBtn" title="מצב תצוגה">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-roadmap"></section>
+  <section class="view" id="v-exam"></section>
+  <section class="view" id="v-learn"></section>
+  <section class="view" id="v-practice"></section>
+  <section class="view" id="v-sim"></section>
+  <section class="view" id="v-vocab"></section>
+  <section class="view" id="v-progress"></section>
+</main>
+
+<script src="data/content.js"></script>
+<script src="data/sc.js"></script>
+<script src="data/rs.js"></script>
+<script src="data/rc.js"></script>
+<script src="data/vocab.js"></script>
+<script>
+"use strict";
+/* ============ אחסון ============ */
+const KEY="amirnet.v1";
+const DEF={stats:{},traps:{},vocab:{},sims:[],seen:{},theme:null};
+let S=load();
+function load(){try{const r=localStorage.getItem(KEY);if(!r)return JSON.parse(JSON.stringify(DEF));
+  const o=JSON.parse(r);return Object.assign(JSON.parse(JSON.stringify(DEF)),o);}catch(e){return JSON.parse(JSON.stringify(DEF));}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function el(h){const d=document.createElement("div");d.innerHTML=h.trim();return d.firstElementChild;}
+
+/* ============ ערכת נושא ============ */
+const tb=document.getElementById("themeBtn");
+if(S.theme)document.documentElement.setAttribute("data-theme",S.theme);
+tb.onclick=()=>{const cur=document.documentElement.getAttribute("data-theme");
+  const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  S.theme=dark?"light":"dark";document.documentElement.setAttribute("data-theme",S.theme);save();};
+
+/* ============ ניווט ============ */
+const VIEWS=[["roadmap","מפת דרכים"],["exam","המבחן"],["learn","שיעורים"],["practice","תרגול"],["sim","סימולציה"],["vocab","אוצר מילים"],["progress","התקדמות"]];
+document.getElementById("tabs").innerHTML=VIEWS.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join("");
+document.getElementById("tabs").onclick=e=>{const b=e.target.closest("button[data-k]");if(b)location.hash="#"+b.dataset.k;};
+function route(){
+  let k=(location.hash||"#roadmap").slice(1);
+  if(!VIEWS.some(v=>v[0]===k))k="roadmap";
+  VIEWS.forEach(([v])=>{const n=document.getElementById("v-"+v);n.classList.toggle("on",v===k);});
+  document.querySelectorAll("#tabs button").forEach(b=>{
+    if(b.dataset.k===k)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+  RENDER[k]&&RENDER[k]();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+addEventListener("hashchange",route);
+
+/* ============ סטטיסטיקה ============ */
+function rec(type,lv,ok,trap,qt){
+  const k=type+"|"+lv;S.stats[k]=S.stats[k]||{n:0,c:0};S.stats[k].n++;if(ok)S.stats[k].c++;
+  if(qt){const q="qt|"+qt;S.stats[q]=S.stats[q]||{n:0,c:0};S.stats[q].n++;if(ok)S.stats[q].c++;}
+  if(!ok&&trap)S.traps[trap]=(S.traps[trap]||0)+1;
+  save();
+}
+function acc(type,lv){const k=type+"|"+lv,v=S.stats[k];return v&&v.n?v.c/v.n:null;}
+function accAll(type){let n=0,c=0;[1,2,3].forEach(l=>{const v=S.stats[type+"|"+l];if(v){n+=v.n;c+=v.c;}});return n?{n,c,p:c/n}:null;}
+
+/* ============ רכיב פריט רב-ברירה ============ */
+const LET=["1","2","3","4"];
+function renderMCQ(opts){
+  // opts: {stem, options, answer, explain, traps, meta[], onAnswer, immediate}
+  const node=el(`<div class="item">
+    <div class="item-head">${(opts.meta||[]).map(m=>`<span class="${m.cls||'pill n'}">${esc(m.t)}</span>`).join("")}</div>
+    <div class="item-body">
+      <p class="stem">${opts.stem}</p>
+      <ul class="opts"></ul>
+      <div class="post"></div>
+    </div></div>`);
+  const ul=node.querySelector(".opts"),post=node.querySelector(".post");
+  let answered=false;
+  opts.options.forEach((o,i)=>{
+    const b=el(`<button class="opt" type="button"><span class="k">${LET[i]}</span><span>${esc(o)}</span></button>`);
+    b.onclick=()=>{
+      if(opts.immediate===false){ // מצב מבחן: בחירה בלבד
+        ul.querySelectorAll(".opt").forEach(x=>x.classList.remove("pick"));
+        b.classList.add("pick");opts.onAnswer&&opts.onAnswer(i,null);return;
+      }
+      if(answered)return;answered=true;
+      const ok=i===opts.answer;
+      ul.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;
+        if(j===opts.answer)x.classList.add("ok");else if(j===i)x.classList.add("no");});
+      post.appendChild(el(`<div class="why">
+        <h4>${ok?"נכון":"לא נכון — זו הסיבה"}</h4>
+        <p>${esc(opts.explain)}</p>
+        ${opts.trapNote?`<div class="traplist">${opts.trapNote}</div>`:""}
+      </div>`));
+      opts.onAnswer&&opts.onAnswer(i,ok);
+    };
+    ul.appendChild(b);
+  });
+  node.select=i=>{const b=ul.children[i];if(b){ul.querySelectorAll(".opt").forEach(x=>x.classList.remove("pick"));b.classList.add("pick");}};
+  return node;
+}
+function scStem(t){return esc(t).replace(/____/g,"<u>&nbsp;</u>");}
+function trapBadges(tr,picked,ans){
+  if(!tr)return "";
+  const out=[];
+  tr.forEach((code,i)=>{ if(!code||!window.TRAPS[code])return;
+    const hot=(i===picked&&picked!==ans);
+    out.push(`<span class="pill ${hot?'r':'n'}" title="${esc(TRAPS[code].d)}">(${i+1}) ${esc(TRAPS[code].n)}</span>`);});
+  return out.join("");
+}
+
+/* ============ קטע קריאה ============ */
+function passageHTML(p,hl){
+  let ln=0;
+  const rows=p.lines.map(line=>{
+    ln++;
+    const show=(ln===1||ln%5===0)?ln:"";
+    const on=hl&&hl.indexOf(ln)>=0?" hl":"";
+    return `<div class="pline${on}"><span class="ln">${show}</span><span class="tx">${line?esc(line):"&nbsp;"}</span></div>`;
+  }).join("");
+  return `<div class="passage"><div class="eyebrow">${esc(p.topic)}</div><h3 class="en" style="margin-bottom:8px">${esc(p.title)}</h3><div class="ptext">${rows}</div></div>`;
+}
+function qLines(q){const m=[...q.t.matchAll(/lines? (\d+)(?:-(\d+))?/g)];const out=[];
+  m.forEach(x=>{const a=+x[1],b=x[2]?+x[2]:a;for(let i=a;i<=b;i++)out.push(i);});return out;}
+
+/* ============ תצוגות ============ */
+const RENDER={};
+
+RENDER.roadmap=()=>{
+  const n=document.getElementById("v-roadmap");
+  const tot=[["sc",SC.length],["rs",RS.length],["rc",RC.reduce((s,p)=>s+p.qs.length,0)]];
+  const done=["sc","rs","rc"].map(t=>{const a=accAll(t);return a?a.n:0;});
+  n.innerHTML=`
+  <div class="eyebrow">עודכן ${esc(EXAM.updated)}</div>
+  <h1>מסלול הכנה לאמירנ"ט</h1>
+  <p class="lede">כל מה שצריך כדי להיכנס למבחן האנגלית של מאל"ו מוכן: מה בדיוק נבדק, איך כל סוג שאלה נפתר, מאגר תרגול בשלוש רמות קושי, סימולציה אדפטיבית בתנאי זמן אמיתיים, ואוצר מילים בחזרה מרווחת. העובדות כאן נלקחו מהמקורות הרשמיים של מאל"ו, והמקור מצוין לצד כל אחת.</p>
+
+  <div class="sec grid g3">
+    <div class="kpi"><div class="v">23</div><div class="l">שאלות מנוקדות ב-39 דקות</div></div>
+    <div class="kpi"><div class="v">50–150</div><div class="l">סולם הציון. 134 ומעלה — פטור ברוב המוסדות</div></div>
+    <div class="kpi"><div class="v">${tot.reduce((s,x)=>s+x[1],0)}</div><div class="l">פריטי תרגול באפליקציה, בשלוש רמות</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>חמישה שלבים, לפי הסדר</h2>
+    <p class="lede">אל תתחילו מתרגול. סדר העבודה הזה חוסך את הטעות הנפוצה ביותר — לפתור מאות שאלות בלי לדעת מה בודקים בהן.</p>
+    <div class="grid g2" style="margin-top:14px">
+      ${[
+        ["1","הבינו את הכלי","15 דקות. לשוניות <b>המבחן</b>: מבנה, אדפטיביות, ניקוד וכללי ניווט. בלי זה תבזבזו זמן בחדר הבחינה על החלטות שאפשר לקבל מראש.","exam"],
+        ["2","למדו את שלושת סוגי השאלות","לשונית <b>שיעורים</b>. לכל סוג יש שיטת פתרון מסודרת ורשימת מלכודות. קראו את שלושתם לפני שאתם פותרים משהו.","learn"],
+        ["3","תרגלו מהקל לקשה","לשונית <b>תרגול</b>. התחילו ברמה קלה בכל סוג, ועלו רק כשאתם מעל 80% דיוק. קראו את ההסבר גם כשצדקתם.","practice"],
+        ["4","בנו אוצר מילים במקביל","לשונית <b>אוצר מילים</b>, 10–20 מילים ביום עם חזרה מרווחת. זה רץ לאורך כל התקופה, לא בשלב נפרד.","vocab"],
+        ["5","סימולציה בתנאי אמת","לשונית <b>סימולציה</b>. פרקים מתוזמנים, אדפטיביות ברמת הפרק, ובסוף ניתוח לפי סוג שאלה ולפי מלכודת. אחר כך עברו גם לסימולציה הרשמית של מאל\"ו.","sim"]
+      ].map(([i,t,d,k])=>`<div class="card"><div class="eyebrow">שלב ${i}</div><h3>${t}</h3><p style="font-size:.95rem;color:var(--ink-2)">${d}</p><button class="btn sec2" data-go="${k}" style="margin-top:6px">מעבר</button></div>`).join("")}
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>היכן אתם עומדים</h2>
+    <div class="grid g3" style="margin-top:12px">
+      ${[["sc","השלמת משפטים"],["rs","ניסוח מחדש"],["rc","הבנת הנקרא"]].map(([t,nm])=>{
+        const a=accAll(t);
+        return `<div class="card"><h3>${nm}</h3>
+          <div class="v" style="font-family:var(--f-display);font-weight:900;font-size:1.7rem">${a?Math.round(a.p*100)+"%":"—"}</div>
+          <div class="muted">${a?`${a.c} מתוך ${a.n} שנענו`:"טרם תורגל"}</div></div>`;}).join("")}
+    </div>
+    <p class="muted" style="margin-top:10px">ההתקדמות נשמרת בדפדפן הזה בלבד. היא לא נשלחת לשום מקום, ולא עוברת למכשיר אחר.</p>
+  </div>
+
+  <div class="sec card">
+    <h3>מה האפליקציה הזו לא עושה</h3>
+    <ul class="clean" style="color:var(--ink-2);font-size:.95rem">
+      ${EXAM.caveats.map(c=>`<li>${esc(c)}</li>`).join("")}
+    </ul>
+  </div>`;
+  n.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>location.hash="#"+b.dataset.go);
+};
+
+RENDER.exam=()=>{
+  const n=document.getElementById("v-exam");
+  const scored=EXAM.sections.reduce((s,x)=>s+x.q,0),mins=EXAM.sections.reduce((s,x)=>s+x.min,0);
+  n.innerHTML=`
+  <h1>המבחן עצמו</h1>
+  <p class="lede">כל עובדה כאן נלקחה מהמקורות הרשמיים של מאל"ו. הקישור למקור מופיע מתחת לכל סעיף — אם משהו השתנה, שם תראו זאת ראשונים.</p>
+
+  <div class="sec">
+    <h2>מבנה הפרקים</h2>
+    <p class="lede">שישה פרקים מנוקדים בסדר קבוע, ואחריהם פרק ניסיוני אחד או שניים.</p>
+    <div class="tablewrap card" style="margin-top:12px;padding:6px 10px">
+      <table><thead><tr><th>#</th><th>סוג</th><th>שאלות</th><th>זמן</th><th>זמן לשאלה</th></tr></thead><tbody>
+      ${EXAM.sections.map(s=>`<tr><td class="num">${s.n}</td><td><b>${s.name}</b><div class="muted en">${s.en}</div></td>
+        <td class="num">${s.q}</td><td class="num">${s.min} דק'</td><td class="num">${Math.round(s.min*60/s.q)} שנ'</td></tr>`).join("")}
+      <tr><td></td><td><b>סך הכול מנוקד</b></td><td class="num"><b>${scored}</b></td><td class="num"><b>${mins} דק'</b></td><td></td></tr>
+      </tbody></table>
+    </div>
+    <div class="notice"><b>המסקנה המעשית:</b> שלושה מתוך ששת הפרקים המנוקדים הם השלמת משפטים — 12 מתוך 23 השאלות. זה סוג השאלה שמשתלם להשקיע בו הכי הרבה, והוא בעיקרו מבחן אוצר מילים.</div>
+    <p class="src">מקור: https://www.nite.org.il/other-tests/amirnet/tips/?lang=en</p>
+  </div>
+
+  <div class="sec">
+    <h2>הפרקים הניסיוניים</h2>
+    <p class="lede">אי אפשר לבחור את הסוג, ואפשר לקבל שניים מאותו סוג. תשובה שגויה בהם אינה מורידה נקודות; תשובה נכונה עשויה להוסיף 1–2.</p>
+    <div class="tablewrap card" style="margin-top:12px;padding:6px 10px">
+      <table><thead><tr><th>סוג</th><th>זמן</th><th>פרטים</th></tr></thead><tbody>
+      ${EXAM.experimental.map(x=>`<tr><td class="en"><b>${esc(x.name)}</b></td><td class="num">${x.min} דק'</td><td>${esc(x.note)}</td></tr>`).join("")}
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>רמות אנגלית לפי ציון</h2>
+    <p class="lede">החלוקה הנפוצה, כפי שהיא מופיעה אצל תל אביב, בן-גוריון, חיפה והאוניברסיטה הפתוחה. כל מוסד קובע בעצמו — בדקו באתר שלכם.</p>
+    <div class="grid g3" style="margin-top:12px">
+      ${EXAM.bands.map(b=>`<div class="card" style="padding:12px 15px"><div class="v" style="font-family:var(--f-display);font-weight:900;font-size:1.3rem;font-variant-numeric:tabular-nums">${b.from}–${b.to}</div><div>${esc(b.he)}</div></div>`).join("")}
+    </div>
+    <div class="notice">הטכניון חורג מהתבנית: רף קבלה 104, ואין אצלו מסלולי "בסיסי" ו"טרום בסיסי".</div>
+  </div>
+
+  <div class="sec">
+    <h2>עובדות שחייבים לדעת לפני ההרשמה</h2>
+    <div style="margin-top:10px">
+    ${EXAM.facts.map(f=>`<details class="acc"><summary>${esc(f.k)}</summary><div><p>${esc(f.v)}</p><p class="src">מקור: ${esc(f.src)}</p></div></details>`).join("")}
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>יום המבחן</h2>
+    <ul class="clean">${PLAN.examday.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  </div>
+
+  <div class="sec card">
+    <h3>מקורות רשמיים — פתחו אותם בעצמכם</h3>
+    <ul class="clean">${EXAM.links.map(l=>`<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></li>`).join("")}</ul>
+    <p class="muted">הסימולציה האינטראקטיבית של מאל"ו היא הדבר הקרוב ביותר לממשק האמיתי. עברו עליה לפחות פעם אחת לפני המבחן, כדי שהכלים — סיכה, הסתרת שעון, הסתרת שאלות — לא יהיו חדשים לכם בחדר.</p>
+  </div>`;
+};
+
+RENDER.learn=()=>{
+  const n=document.getElementById("v-learn");
+  const st=STRATEGY;
+  const typeCard=(s,key)=>`
+    <div class="sec">
+      <h2>${esc(s.title)}</h2>
+      <p class="lede">${esc(s.weight)}</p>
+      ${s.key?`<div class="notice">${esc(s.key)}</div>`:""}
+      <div class="card" style="margin-top:12px">
+        <div class="eyebrow">ההוראה הרשמית</div>
+        <p class="en" style="font-size:.95rem;color:var(--ink-2)">${esc(s.official)}</p>
+      </div>
+      <h3 style="margin-top:20px">שיטת הפתרון</h3>
+      <ol class="steps">${s.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+      ${s.lineref?`<h3 style="margin-top:18px">הפניות לשורות</h3><ul class="clean">${s.lineref.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${s.unknown?`<h3 style="margin-top:18px">מילה שאינכם מכירים בתוך הקטע</h3><ul class="clean">${s.unknown.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${s.traps?`<h3 style="margin-top:18px">המלכודות</h3><ul class="clean">${s.traps.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${s.qtypes?`<h3 style="margin-top:18px">סוגי השאלות על הקטע</h3>
+        ${s.qtypes.map(q=>`<details class="acc"><summary>${esc(q.n)} <span class="pill n">${esc(q.tier)}</span></summary><div><p>${esc(q.how)}</p></div></details>`).join("")}`:""}
+      <div class="row" style="margin-top:14px"><button class="btn" data-drill="${key}">לתרגול ${esc(s.title)}</button></div>
+    </div>`;
+
+  n.innerHTML=`
+  <h1>שיעורים</h1>
+  <p class="lede">שלושת סוגי השאלות, ואחריהם היסודות שמשרתים את כולם: מילות קישור, בניית מילים וקולוקציות. קראו את שלושת סוגי השאלות לפני שאתם פותחים את התרגול.</p>
+  ${typeCard(st.sc,"sc")}
+  ${typeCard(st.rs,"rs")}
+
+  <div class="sec">
+    <h2>13 המלכודות בניסוח מחדש</h2>
+    <p class="lede">בפריט אמיתי כל אחד משלושת המסיחים נושא בדרך כלל מלכודת מסוג אחר — לא שלוש גרסאות של אותה מלכודת. למדו לקרוא להן בשם: מסיח שיש לו פגם ששמו ידוע נפסל מהר ובביטחון.</p>
+    <div class="tablewrap card" style="margin-top:12px;padding:6px 10px">
+      <table><thead><tr><th>קוד</th><th>מלכודת</th><th>סימן ההיכר</th></tr></thead><tbody>
+      ${Object.entries(TRAPS).map(([k,v])=>`<tr><td class="num"><span class="pill n">${k}</span></td><td><b>${esc(v.n)}</b></td><td>${esc(v.d)}</td></tr>`).join("")}
+      </tbody></table>
+    </div>
+  </div>
+
+  ${typeCard(st.rc,"rc")}
+
+  <div class="sec">
+    <h2>מלכודות במסיחים של הבנת הנקרא</h2>
+    <div class="grid g2" style="margin-top:12px">
+    ${RC_TRAPS.map(t=>`<div class="card" style="padding:14px 16px"><h4>${esc(t.n)}</h4><p style="font-size:.93rem;color:var(--ink-2);margin:4px 0 0">${esc(t.d)}</p></div>`).join("")}
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>מילות קישור לפי יחס לוגי</h2>
+    <p class="lede">בפריטי השלמת משפטים שבהם המסיחים עצמם הם מילות קישור, קבעו את היחס בין שתי הפסוקיות <b>לפני</b> שאתם מסתכלים באפשרויות. ההחלטה הזו לבדה פותרת את הפריט.</p>
+    <div style="margin-top:12px">
+    ${CONNECTORS.map(c=>`<details class="acc"><summary>${esc(c.rel)} — <span style="font-weight:400;color:var(--ink-3)">${esc(c.he)}</span></summary>
+      <div><p class="en" style="font-size:.97rem">${c.w.map(w=>esc(w)).join(" · ")}</p>
+      <p style="font-size:.93rem;color:var(--ink-2)"><b>לשים לב:</b> ${esc(c.tip)}</p></div></details>`).join("")}
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>בניית מילים</h2>
+    <p class="lede">מאגר השאלות הרשמי עמוס בצורות נגזרות (confiscate/confiscation, expel/expulsion) ובשמות תואר עם תחילית שלילה (inadequate, inadmissible, irreconcilable). ידיעת הצורנים אינה טריק כאן — זו הדרך שבה חלק ניכר מהפריטים בנויים.</p>
+    <div class="card" style="margin-top:12px">
+      <div class="eyebrow">שיטת הפירוק</div>
+      <ol class="steps">${MORPH.method.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    </div>
+    <details class="acc" style="margin-top:10px"><summary>תחיליות (${MORPH.prefixes.length})</summary><div class="tablewrap">
+      <table><tbody>${MORPH.prefixes.map(p=>`<tr><td class="en"><b>${esc(p.p)}</b></td><td>${esc(p.m)}</td><td class="en" style="color:var(--ink-2)">${esc(p.ex)}</td></tr>`).join("")}</tbody></table></div></details>
+    <details class="acc"><summary>סופיות (${MORPH.suffixes.length})</summary><div class="tablewrap">
+      <table><tbody>${MORPH.suffixes.map(p=>`<tr><td class="en"><b>${esc(p.s)}</b></td><td>${esc(p.pos)}</td><td class="en" style="color:var(--ink-2)">${esc(p.ex)}</td></tr>`).join("")}</tbody></table></div></details>
+    <details class="acc"><summary>שורשים לטיניים ויווניים (${MORPH.roots.length})</summary><div class="tablewrap">
+      <table><tbody>${MORPH.roots.map(p=>`<tr><td class="en"><b>${esc(p.r)}</b></td><td>${esc(p.m)}</td><td class="en" style="color:var(--ink-2)">${esc(p.ex)}</td></tr>`).join("")}</tbody></table></div></details>
+  </div>
+
+  <div class="sec">
+    <h2>קולוקציות ומילות יחס</h2>
+    <p class="lede">אלה הפריטים הקשים ביותר לדוברי עברית: המילה הנכונה במשמעות יכולה להיות שגויה פשוט משום שאנגלית לא מצמידה אותה כך.</p>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h4>צירופים אקדמיים</h4><p class="en" style="font-size:.97rem">${COLLOC.academic.map(esc).join(" · ")}</p></div>
+      <div class="card"><h4>שם תואר / פועל + מילת יחס</h4><p class="en" style="font-size:.97rem">${COLLOC.preps.map(esc).join(" · ")}</p>
+      <p class="muted">בפריט שבו כל ארבע האפשרויות הן פועל+מילית — בדקו את המילית ראשונה. היא מחסלת אפשרויות בשנייה.</p></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h4>פעלים מורכבים בתדירות גבוהה</h4>
+      <div class="tablewrap"><table><tbody>${COLLOC.phrasal.map(p=>`<tr><td class="en"><b>${esc(p.p)}</b></td><td>${esc(p.m)}</td></tr>`).join("")}</tbody></table></div></div>
+  </div>
+
+  <div class="sec">
+    <h2>תוכנית עבודה — ארבעה שבועות</h2>
+    <p class="lede">${esc(PLAN.note)}</p>
+    <div style="margin-top:12px">
+    ${PLAN.weeks.map(w=>`<details class="acc"${w.w===1?" open":""}><summary>שבוע ${w.w} — ${esc(w.title)}</summary><div><ul class="clean">${w.days.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div></details>`).join("")}
+    </div>
+  </div>`;
+  n.querySelectorAll("[data-drill]").forEach(b=>b.onclick=()=>{PR.type=b.dataset.drill;location.hash="#practice";});
+};
+
+/* ============ תרגול ============ */
+const PR={type:"sc",lv:1,queue:[],i:0,run:0,ok:0};
+function pool(type,lv){
+  if(type==="sc")return SC.filter(x=>x.lv===lv);
+  if(type==="rs")return RS.filter(x=>x.lv===lv);
+  return RC.filter(p=>p.lv===lv);
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+RENDER.practice=()=>{
+  const n=document.getElementById("v-practice");
+  const TN={sc:"השלמת משפטים",rs:"ניסוח מחדש",rc:"הבנת הנקרא"};
+  const LN={1:"קל",2:"בינוני",3:"קשה"};
+  n.innerHTML=`
+  <h1>תרגול</h1>
+  <p class="lede">בחרו סוג שאלה ורמה. כל פריט נפתח עם משוב מיידי והסבר — קראו אותו גם כשצדקתם, כי מחצית מהערך נמצאת בהבנה למה שלושת המסיחים האחרים שגויים.</p>
+  <div class="row" style="margin:16px 0">
+    <div class="seg" id="prType">${Object.entries(TN).map(([k,v])=>`<button data-t="${k}" aria-pressed="${PR.type===k}">${v}</button>`).join("")}</div>
+    <div class="seg" id="prLv">${[1,2,3].map(l=>`<button data-l="${l}" aria-pressed="${PR.lv===l}">${LN[l]}</button>`).join("")}</div>
+    <span class="muted" id="prCount"></span>
+  </div>
+  <div class="row" style="margin-bottom:18px">
+    <button class="btn" id="prStart">התחלת סבב</button>
+    <span class="muted" id="prScore"></span>
+  </div>
+  <div id="prArea"></div>`;
+
+  const upd=()=>{
+    n.querySelectorAll("#prType button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===PR.type));
+    n.querySelectorAll("#prLv button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===PR.lv));
+    const p=pool(PR.type,PR.lv);
+    const cnt=PR.type==="rc"?`${p.length} קטעים · ${p.reduce((s,x)=>s+x.qs.length,0)} שאלות`:`${p.length} פריטים`;
+    const a=acc(PR.type,PR.lv);
+    n.querySelector("#prCount").textContent=cnt+(a!==null?` · דיוק עד כה ${Math.round(a*100)}%`:"");
+  };
+  n.querySelector("#prType").onclick=e=>{const b=e.target.closest("button");if(b){PR.type=b.dataset.t;upd();n.querySelector("#prArea").innerHTML="";n.querySelector("#prScore").textContent="";}};
+  n.querySelector("#prLv").onclick=e=>{const b=e.target.closest("button");if(b){PR.lv=+b.dataset.l;upd();n.querySelector("#prArea").innerHTML="";n.querySelector("#prScore").textContent="";}};
+  n.querySelector("#prStart").onclick=()=>startDrill(n);
+  upd();
+};
+
+function startDrill(n){
+  const area=n.querySelector("#prArea"),sc=n.querySelector("#prScore");
+  PR.run=0;PR.ok=0;sc.textContent="";
+  if(PR.type==="rc"){
+    const ps=shuffle(pool("rc",PR.lv));let pi=0;
+    const showP=()=>{
+      if(pi>=ps.length){area.innerHTML=`<div class="card"><h3>סיימתם את כל הקטעים ברמה הזו</h3><p>${PR.ok} מתוך ${PR.run} שאלות נכונות.</p></div>`;return;}
+      const p=ps[pi];
+      area.innerHTML=`<div class="split"><div id="pv"></div><div id="qv"></div></div>`;
+      const pv=area.querySelector("#pv"),qv=area.querySelector("#qv");
+      pv.innerHTML=passageHTML(p);
+      qv.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="pill">קטע ${pi+1} מתוך ${ps.length}</span><span class="muted">5 שאלות · במבחן האמיתי 15 דקות לפרק</span></div>`;
+      p.qs.forEach((q,qi)=>{
+        const lines=qLines(q);
+        const node=renderMCQ({
+          stem:esc(q.t),options:q.o,answer:q.a,explain:q.e,
+          meta:[{t:"שאלה "+(qi+1),cls:"pill n"},{t:rcTypeName(q.qt),cls:"pill"}],
+          onAnswer:(i,ok)=>{PR.run++;if(ok)PR.ok++;rec("rc",p.lv,ok,null,q.qt);
+            sc.textContent=`${PR.ok}/${PR.run} בסבב הזה`;
+            if(lines.length)pv.innerHTML=passageHTML(p,lines);}
+        });
+        if(lines.length){node.querySelector(".item-head").appendChild(el(`<button class="iconbtn" type="button">הדגשת שורות ${lines[0]}${lines.length>1?"-"+lines[lines.length-1]:""}</button>`));
+          node.querySelector(".item-head button").onclick=()=>{pv.innerHTML=passageHTML(p,lines);};}
+        node.style.marginBottom="12px";qv.appendChild(node);
+      });
+      const next=el(`<button class="btn" style="margin-top:6px">לקטע הבא</button>`);
+      next.onclick=()=>{pi++;showP();window.scrollTo({top:0});};
+      qv.appendChild(next);
+    };
+    showP();return;
+  }
+  const items=shuffle(pool(PR.type,PR.lv));
+  PR.queue=items;PR.i=0;
+  const showI=()=>{
+    if(PR.i>=items.length){area.innerHTML=`<div class="card"><h3>סיימתם את כל הפריטים ברמה הזו</h3><p>${PR.ok} מתוך ${PR.run} נכונות — ${Math.round(PR.ok/Math.max(1,PR.run)*100)}%.</p>
+      <p class="muted">${PR.ok/Math.max(1,PR.run)>=0.8?"מעל 80% — אפשר לעלות רמה.":"מתחת ל-80% — שווה לעבור שוב על השיעור לפני שעולים רמה."}</p></div>`;return;}
+    const it=items[PR.i];
+    area.innerHTML="";
+    const meta=[{t:`${PR.i+1} / ${items.length}`,cls:"pill n"}];
+    if(PR.type==="sc"){meta.push({t:scPatName(it.p),cls:"pill"});if(it.src==="official")meta.push({t:'דוגמה רשמית — מאל"ו',cls:"pill g"});}
+    const node=renderMCQ({
+      stem:PR.type==="sc"?scStem(it.t):`<b>Original:</b><br>${esc(it.t)}`,
+      options:it.o,answer:it.a,explain:it.e,meta,
+      trapNote:PR.type==="rs"?null:null,
+      onAnswer:(i,ok)=>{PR.run++;if(ok)PR.ok++;
+        const trap=PR.type==="rs"&&!ok?it.tr[i]:null;
+        rec(PR.type,it.lv,ok,trap,null);
+        n.querySelector("#prScore").textContent=`${PR.ok}/${PR.run} בסבב הזה`;
+        if(PR.type==="rs"){const tb=trapBadges(it.tr,i,it.a);
+          if(tb)node.querySelector(".why").appendChild(el(`<div class="traplist">${tb}</div>`));}
+        node.querySelector(".why").appendChild(nextBtn());}
+    });
+    function nextBtn(){const b=el(`<div class="row" style="margin-top:12px"><button class="btn">הבא</button></div>`);
+      b.querySelector("button").onclick=()=>{PR.i++;showI();window.scrollTo({top:0});};return b;}
+    area.appendChild(node);
+  };
+  showI();
+}
+function rcTypeName(k){return ({"main-idea":"רעיון מרכזי","purpose-para":"תפקיד הפסקה","detail":"פרט","inference":"היסק","vocab":"מילה בהקשר","function":"תפקיד אזכור","not":"שאלת NOT","applied":"היסק יישומי","title":"כותרת"})[k]||k;}
+function scPatName(k){return ({vocab:"אוצר מילים",connector:"מילת קישור",collocation:"צירוף קבוע",prep:"מילת יחס",grammar:"דקדוק"})[k]||k;}
+
+/* ============ סימולציה ============ */
+const SIM={on:false,plan:null,si:0,lv:2,ans:[],flags:[],t:null,left:0,log:[]};
+const SIM_PLAN=[
+ {type:"sc",q:4,min:4},{type:"sc",q:4,min:4},{type:"rc",q:5,min:15},
+ {type:"rs",q:3,min:6},{type:"rs",q:3,min:6},{type:"sc",q:4,min:4}
+];
+function pickItems(type,lv,count,used){
+  let p=pool(type,lv);
+  if(type==="rc"){const cand=p.filter(x=>!used.has(x.id));const chosen=(cand.length?shuffle(cand):shuffle(p))[0];used.add(chosen.id);return {passage:chosen,qs:chosen.qs.slice(0,count)};}
+  let cand=shuffle(p).filter(x=>!used.has(x.t));
+  if(cand.length<count)cand=shuffle(p);
+  const out=cand.slice(0,count);out.forEach(x=>used.add(x.t));
+  return {qs:out};
+}
+RENDER.sim=()=>{
+  const n=document.getElementById("v-sim");
+  if(SIM.on){drawSim();return;}
+  const last=S.sims[S.sims.length-1];
+  n.innerHTML=`
+  <h1>סימולציה</h1>
+  <p class="lede">שישה פרקים מתוזמנים בדיוק כמו במבחן, אדפטיביות ברמת הפרק, ניווט חופשי בתוך פרק בלבד, וללא חזרה לפרק שזמנו נגמר. בסוף תקבלו פירוק לפי סוג שאלה ולפי מלכודת.</p>
+  <div class="card" style="margin-top:16px">
+    <h3>לפני שמתחילים</h3>
+    <ul class="clean">
+      <li>39 דקות, 23 שאלות. הקצו לעצמכם את הזמן ברצף, בלי הפרעות.</li>
+      <li>הפרק הראשון בדרגת קושי בינונית. אחרי כל פרק הרמה עולה אם הדיוק היה 75% ומעלה, ויורדת אם היה 40% ומטה — בדיוק כמו המנגנון האמיתי.</li>
+      <li>בתוך פרק אפשר לדלג, לחזור, לשנות ולסמן בסיכה. בין פרקים — אין חזרה.</li>
+      <li>שאלה ריקה נחשבת שגויה ואין פגיעה על תשובה שגויה. ענו על הכול.</li>
+    </ul>
+    <div class="notice">הערכת הציון בסוף היא הערכה גסה בלבד. מאל"ו אינה מפרסמת טבלת המרה מציון גולמי לסולם 50–150, ולכן אף אפליקציה — כולל זו — אינה יכולה לנבא ציון.</div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="simGo">התחלת סימולציה</button></div>
+  </div>
+  ${last?`<div class="sec"><h2>הסימולציה האחרונה</h2>${simReportHTML(last)}</div>`:""}
+  ${S.sims.length>1?`<div class="sec card"><h3>כל הסימולציות</h3><div class="tablewrap"><table><thead><tr><th>תאריך</th><th>נכונות</th><th>הערכה</th></tr></thead><tbody>
+    ${S.sims.slice().reverse().map(s=>`<tr><td>${new Date(s.at).toLocaleDateString("he-IL")}</td><td class="num">${s.correct}/${s.total}</td><td class="num">${s.est}</td></tr>`).join("")}
+  </tbody></table></div></div>`:""}`;
+  n.querySelector("#simGo").onclick=startSim;
+};
+function startSim(){
+  const used=new Set();
+  SIM.on=true;SIM.si=0;SIM.lv=2;SIM.log=[];SIM.plan=[];
+  SIM_PLAN.forEach(s=>SIM.plan.push({...s}));
+  SIM.cur=null;SIM.used=used;
+  loadSection();
+}
+function loadSection(){
+  const s=SIM.plan[SIM.si];
+  const got=pickItems(s.type,SIM.lv,s.q,SIM.used);
+  SIM.cur={...s,lv:SIM.lv,...got};
+  SIM.ans=new Array(s.q).fill(null);SIM.flags=new Array(s.q).fill(false);SIM.qi=0;
+  SIM.left=s.min*60;
+  clearInterval(SIM.t);
+  SIM.t=setInterval(()=>{SIM.left--;if(SIM.left<=0){clearInterval(SIM.t);endSection();}else updClock();},1000);
+  drawSim();
+}
+function updClock(){
+  const c=document.getElementById("simClock");if(!c)return;
+  const m=Math.floor(SIM.left/60),s=SIM.left%60;
+  c.textContent=`${m}:${String(s).padStart(2,"0")}`;
+  c.className="clock"+(SIM.left<=30?" crit":SIM.left<=60?" warn":"");
+  const b=document.getElementById("simBar");
+  if(b)b.firstElementChild.style.width=(100-SIM.left/(SIM.cur.min*60)*100)+"%";
+}
+function drawSim(){
+  const n=document.getElementById("v-sim"),c=SIM.cur;
+  const TN={sc:"השלמת משפטים",rs:"ניסוח מחדש",rc:"הבנת הנקרא"};
+  const LN={1:"קל",2:"בינוני",3:"קשה"};
+  n.innerHTML=`
+  <div class="row" style="justify-content:space-between;margin-bottom:6px">
+    <div class="row"><span class="pill">פרק ${SIM.si+1} מתוך ${SIM.plan.length}</span>
+      <b style="font-family:var(--f-display)">${TN[c.type]}</b>
+      <span class="pill n">רמה ${LN[c.lv]}</span></div>
+    <div class="row"><span class="clock" id="simClock">—</span>
+      <button class="iconbtn" id="simQuit">יציאה</button></div>
+  </div>
+  <div class="bar" id="simBar" style="margin-bottom:14px"><i style="width:0"></i></div>
+  <div class="row" style="margin-bottom:14px">
+    <div class="dots" id="simDots"></div>
+    <button class="btn sec2" id="simFlag">סימון בסיכה</button>
+    <button class="btn" id="simNext">${SIM.si+1===SIM.plan.length?"סיום המבחן":"לפרק הבא"}</button>
+  </div>
+  <div id="simArea"></div>`;
+  n.querySelector("#simQuit").onclick=()=>confirmAsync("לצאת מהסימולציה? ההתקדמות בפרק הזה תאבד.",()=>{clearInterval(SIM.t);SIM.on=false;RENDER.sim();});
+  n.querySelector("#simNext").onclick=()=>{
+    const unanswered=SIM.ans.filter(x=>x===null).length;
+    if(unanswered){confirmAsync(`נותרו ${unanswered} שאלות ללא תשובה. שאלה ריקה נחשבת שגויה. להמשיך בכל זאת?`,endSection);return;}
+    endSection();};
+  n.querySelector("#simFlag").onclick=()=>{SIM.flags[SIM.qi]=!SIM.flags[SIM.qi];drawDots();};
+  updClock();drawDots();drawSimQ();
+}
+function drawDots(){
+  const d=document.getElementById("simDots");if(!d)return;
+  d.innerHTML=SIM.cur.qs.map((_,i)=>`<button data-i="${i}" data-done="${SIM.ans[i]!==null?1:0}" data-flag="${SIM.flags[i]?1:0}" aria-current="${i===SIM.qi}">${i+1}</button>`).join("");
+  d.onclick=e=>{const b=e.target.closest("button[data-i]");if(b){SIM.qi=+b.dataset.i;drawDots();drawSimQ();}};
+}
+function drawSimQ(){
+  const area=document.getElementById("simArea"),c=SIM.cur,q=c.qs[SIM.qi];
+  area.innerHTML="";
+  let host=area;
+  if(c.type==="rc"){
+    area.innerHTML=`<div class="split"><div id="pv">${passageHTML(c.passage,qLines(q))}</div><div id="qv"></div></div>`;
+    host=area.querySelector("#qv");
+  }
+  const stem=c.type==="sc"?scStem(q.t):c.type==="rs"?`<b>Original:</b><br>${esc(q.t)}`:esc(q.t);
+  const node=renderMCQ({stem,options:q.o,answer:q.a,explain:"",immediate:false,
+    meta:[{t:`שאלה ${SIM.qi+1} מתוך ${c.qs.length}`,cls:"pill n"}],
+    onAnswer:i=>{SIM.ans[SIM.qi]=i;drawDots();}});
+  if(SIM.ans[SIM.qi]!==null)node.select(SIM.ans[SIM.qi]);
+  host.appendChild(node);
+  const nav=el(`<div class="row" style="margin-top:12px">
+    <button class="btn sec2" ${SIM.qi===0?"disabled":""} id="pv2">הקודמת</button>
+    <button class="btn sec2" ${SIM.qi===c.qs.length-1?"disabled":""} id="nx2">הבאה</button></div>`);
+  nav.querySelector("#pv2").onclick=()=>{SIM.qi--;drawDots();drawSimQ();};
+  nav.querySelector("#nx2").onclick=()=>{SIM.qi++;drawDots();drawSimQ();};
+  host.appendChild(nav);
+}
+function endSection(){
+  clearInterval(SIM.t);
+  const c=SIM.cur;
+  c.qs.forEach((q,i)=>{
+    const picked=SIM.ans[i],ok=picked===q.a;
+    SIM.log.push({sec:SIM.si+1,type:c.type,lv:c.lv,picked,ans:q.a,ok,
+      qt:c.type==="rc"?q.qt:(c.type==="sc"?q.p:null),
+      trap:c.type==="rs"&&!ok&&picked!==null?q.tr[picked]:null,
+      stem:q.t,o:q.o,e:q.e,pid:c.type==="rc"?c.passage.id:null});
+    rec(c.type,c.lv,ok,c.type==="rs"&&!ok&&picked!==null?q.tr[picked]:null,c.type==="rc"?q.qt:null);
+  });
+  const correct=c.qs.filter((q,i)=>SIM.ans[i]===q.a).length;
+  const a=correct/c.qs.length;
+  if(a>=0.75)SIM.lv=Math.min(3,SIM.lv+1);else if(a<=0.4)SIM.lv=Math.max(1,SIM.lv-1);
+  SIM.si++;
+  if(SIM.si>=SIM.plan.length)finishSim();else loadSection();
+}
+function estimate(log){
+  // הערכה גסה: משקל לפי רמת הפרק. אינה טבלת המרה רשמית.
+  const W={1:0.75,2:1,3:1.25};
+  let got=0,max=0;
+  log.forEach(r=>{max+=W[r.lv];if(r.ok)got+=W[r.lv];});
+  if(!max)return 50;
+  const raw=got/max;
+  // עיגון: 25% (ניחוש מלא) ≈ 70, 100% ברמה 3 ≈ 150
+  const p=Math.max(0,(raw-0.25)/0.75);
+  return Math.round(70+p*80);
+}
+function finishSim(){
+  const rep={at:Date.now(),total:SIM.log.length,correct:SIM.log.filter(r=>r.ok).length,
+    est:estimate(SIM.log),log:SIM.log};
+  S.sims.push(rep);if(S.sims.length>12)S.sims.shift();save();
+  SIM.on=false;
+  const n=document.getElementById("v-sim");
+  n.innerHTML=`<h1>סיימתם</h1>${simReportHTML(rep,true)}
+   <div class="row" style="margin-top:16px"><button class="btn" onclick="location.reload()">סימולציה נוספת</button>
+   <button class="btn sec2" onclick="location.hash='#progress'">לדוח ההתקדמות</button></div>`;
+}
+function simReportHTML(rep,full){
+  const band=EXAM.bands.find(b=>rep.est>=b.from&&rep.est<=b.to);
+  const byType={},byQt={},traps={};
+  rep.log.forEach(r=>{
+    byType[r.type]=byType[r.type]||{n:0,c:0};byType[r.type].n++;if(r.ok)byType[r.type].c++;
+    if(r.qt){byQt[r.qt]=byQt[r.qt]||{n:0,c:0};byQt[r.qt].n++;if(r.ok)byQt[r.qt].c++;}
+    if(r.trap)traps[r.trap]=(traps[r.trap]||0)+1;
+  });
+  const TN={sc:"השלמת משפטים",rs:"ניסוח מחדש",rc:"הבנת הנקרא"};
+  const wrong=rep.log.filter(r=>!r.ok);
+  return `
+  <div class="grid g3" style="margin-top:14px">
+    <div class="kpi"><div class="v">${rep.correct}/${rep.total}</div><div class="l">תשובות נכונות</div></div>
+    <div class="kpi"><div class="v">${rep.est}</div><div class="l">הערכה גסה בסולם 50–150${band?` · ${band.he}`:""}</div></div>
+    <div class="kpi"><div class="v">${Math.round(rep.correct/rep.total*100)}%</div><div class="l">דיוק כולל</div></div>
+  </div>
+  <p class="muted" style="margin-top:8px">ההערכה אינה ניבוי ציון. מאל"ו אינה מפרסמת טבלת המרה, והציון האמיתי מתוקנן לפי קושי הפרקים שקיבלתם.</p>
+  <div class="sec card">
+    <h3>לפי סוג שאלה</h3>
+    ${Object.entries(byType).map(([k,v])=>`<div class="meter"><span class="nm">${TN[k]}</span><span class="tr"><i style="width:${v.c/v.n*100}%"></i></span><span class="pc">${v.c}/${v.n}</span></div>`).join("")}
+    ${Object.keys(byQt).length?`<h4 style="margin-top:14px">פירוק עדין</h4>
+      ${Object.entries(byQt).map(([k,v])=>`<div class="meter"><span class="nm">${esc(rcTypeName(k)!==k?rcTypeName(k):scPatName(k))}</span><span class="tr"><i style="width:${v.c/v.n*100}%"></i></span><span class="pc">${v.c}/${v.n}</span></div>`).join("")}`:""}
+    ${Object.keys(traps).length?`<h4 style="margin-top:14px">מלכודות שתפסו אתכם</h4><div class="traplist">
+      ${Object.entries(traps).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill r" title="${esc(TRAPS[k]?TRAPS[k].d:"")}">${esc(TRAPS[k]?TRAPS[k].n:k)} ×${v}</span>`).join("")}</div>`:""}
+  </div>
+  ${full&&wrong.length?`<div class="sec"><h2>סקירת הטעויות</h2>
+    ${wrong.map(r=>`<div class="item" style="margin-bottom:12px"><div class="item-head"><span class="pill n">פרק ${r.sec}</span><span class="pill">${TN[r.type]}</span></div>
+      <div class="item-body"><p class="stem">${r.type==="sc"?scStem(r.stem):esc(r.stem)}</p>
+      <p class="en"><b>הנכונה:</b> (${r.ans+1}) ${esc(r.o[r.ans])}</p>
+      ${r.picked!==null?`<p class="en" style="color:var(--bad)"><b>בחרתם:</b> (${r.picked+1}) ${esc(r.o[r.picked])}</p>`:`<p class="muted">לא נענתה</p>`}
+      ${r.e?`<div class="why"><h4>ההסבר</h4><p>${esc(r.e)}</p></div>`:""}</div></div>`).join("")}
+  </div>`:""}`;
+}
+
+/* ============ אוצר מילים ============ */
+const VC={lv:"A",i:0,deck:[],mode:"due"};
+function vstate(w){return S.vocab[w]||(S.vocab[w]={box:0,due:0,seen:0,hit:0});}
+function vdue(w){const v=S.vocab[w];return !v||v.due<=Date.now();}
+const BOX_DAYS=[0,1,3,7,16,35];
+RENDER.vocab=()=>{
+  const n=document.getElementById("v-vocab");
+  const byLv=l=>VOCAB.filter(v=>v.lv===l);
+  const known=l=>byLv(l).filter(v=>(S.vocab[v.w]||{}).box>=3).length;
+  n.innerHTML=`
+  <h1>אוצר מילים</h1>
+  <p class="lede">${VOCAB.length} מילים בשלוש רמות, שנבנו ממילים שהופיעו בפועל כאפשרויות תשובה במאגר הרשמי. אין רשימה רשמית סגורה — זו רשימת הכנה. החזרה מרווחת: מילה שידעתם חוזרת אחרי יום, שלושה, שבוע, שבועיים וחודש.</p>
+  <div class="grid g3" style="margin:16px 0">
+    ${["A","B","C"].map(l=>`<div class="card" style="padding:14px 16px"><div class="eyebrow">רמה ${l}</div>
+      <div style="font-family:var(--f-display);font-weight:900;font-size:1.5rem;font-variant-numeric:tabular-nums">${known(l)} / ${byLv(l).length}</div>
+      <div class="muted">${l==="A"?"בסיס אקדמי":l==="B"?"בינוני":"מתקדם"} · נשלטות</div></div>`).join("")}
+  </div>
+  <div class="row" style="margin-bottom:16px">
+    <div class="seg" id="vcLv">${["A","B","C"].map(l=>`<button data-l="${l}" aria-pressed="${VC.lv===l}">רמה ${l}</button>`).join("")}</div>
+    <div class="seg" id="vcMode">
+      <button data-m="due" aria-pressed="${VC.mode==="due"}">לחזרה היום</button>
+      <button data-m="all" aria-pressed="${VC.mode==="all"}">כל המילים</button>
+      <button data-m="weak" aria-pressed="${VC.mode==="weak"}">החלשות</button></div>
+    <button class="btn" id="vcStart">התחלה</button>
+  </div>
+  <div id="vcArea"></div>
+  <div class="sec"><details class="acc"><summary>הרשימה המלאה — רמה ${VC.lv}</summary><div class="tablewrap">
+    <table><thead><tr><th>מילה</th><th>עברית</th><th>דוגמה</th><th>מצב</th></tr></thead><tbody>
+    ${byLv(VC.lv).map(v=>{const st=S.vocab[v.w]||{box:0};
+      return `<tr><td class="en"><b>${esc(v.w)}</b></td><td>${esc(v.he)}</td><td class="en" style="color:var(--ink-2);font-size:.9rem">${esc(v.ex)}</td>
+      <td>${st.box>=3?'<span class="pill g">נשלטת</span>':st.box>0?`<span class="pill">שלב ${st.box}</span>`:'<span class="pill n">חדשה</span>'}</td></tr>`;}).join("")}
+    </tbody></table></div></details></div>`;
+  n.querySelector("#vcLv").onclick=e=>{const b=e.target.closest("button");if(b){VC.lv=b.dataset.l;RENDER.vocab();}};
+  n.querySelector("#vcMode").onclick=e=>{const b=e.target.closest("button");if(b){VC.mode=b.dataset.m;RENDER.vocab();}};
+  n.querySelector("#vcStart").onclick=()=>startDeck(n);
+};
+function startDeck(n){
+  const area=n.querySelector("#vcArea");
+  let deck=VOCAB.filter(v=>v.lv===VC.lv);
+  if(VC.mode==="due")deck=deck.filter(v=>vdue(v.w));
+  if(VC.mode==="weak")deck=deck.filter(v=>{const s=S.vocab[v.w];return s&&s.seen>0&&s.hit/s.seen<0.7;});
+  deck=shuffle(deck).slice(0,30);
+  if(!deck.length){area.innerHTML=`<div class="card"><h3>אין מילים בתור</h3><p class="muted">${VC.mode==="due"?"כל המילים ברמה הזו נמצאות בתוך מרווח החזרה. בחרו \"כל המילים\" כדי לעבור עליהן בכל זאת.":"אין מילים שעונות על הסינון הזה."}</p></div>`;return;}
+  let i=0,hit=0;
+  const show=()=>{
+    if(i>=deck.length){area.innerHTML=`<div class="card"><h3>סיימתם את הסבב</h3><p>${hit} מתוך ${deck.length} ידעתם.</p><p class="muted">המילים שלא ידעתם יחזרו מחר.</p></div>`;RENDER.vocab();return;}
+    const v=deck[i];
+    area.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="pill">${i+1} / ${deck.length}</span><span class="muted">${hit} ידעתם בסבב הזה</span></div>
+      <div class="flash"><div class="word">${esc(v.w)}</div><div id="rev" style="display:none">
+        <div class="he">${esc(v.he)}</div><p class="ex">${esc(v.ex)}</p></div></div>
+      <div class="row" style="margin-top:14px;justify-content:center" id="vcBtns">
+        <button class="btn" id="flip">גילוי</button></div>`;
+    area.querySelector("#flip").onclick=()=>{
+      area.querySelector("#rev").style.display="block";
+      area.querySelector("#vcBtns").innerHTML=`<button class="btn sec2" id="no">לא ידעתי</button><button class="btn" id="yes">ידעתי</button>`;
+      area.querySelector("#yes").onclick=()=>grade(true);
+      area.querySelector("#no").onclick=()=>grade(false);
+    };
+    const grade=ok=>{
+      const st=vstate(v.w);st.seen++;if(ok){st.hit++;hit++;st.box=Math.min(5,st.box+1);}else st.box=Math.max(0,st.box-1);
+      st.due=Date.now()+BOX_DAYS[st.box]*864e5;save();i++;show();
+    };
+  };
+  show();
+}
+
+/* ============ התקדמות ============ */
+RENDER.progress=()=>{
+  const n=document.getElementById("v-progress");
+  const TN={sc:"השלמת משפטים",rs:"ניסוח מחדש",rc:"הבנת הנקרא"};
+  const LN={1:"קל",2:"בינוני",3:"קשה"};
+  let tot=0,cor=0;
+  ["sc","rs","rc"].forEach(t=>{const a=accAll(t);if(a){tot+=a.n;cor+=a.c;}});
+  const vk=VOCAB.filter(v=>(S.vocab[v.w]||{}).box>=3).length;
+  const vdueN=VOCAB.filter(v=>vdue(v.w)&&(S.vocab[v.w]||{}).seen).length;
+  const qtKeys=Object.keys(S.stats).filter(k=>k.startsWith("qt|"));
+  const trapArr=Object.entries(S.traps).sort((a,b)=>b[1]-a[1]);
+  n.innerHTML=`
+  <h1>התקדמות</h1>
+  <p class="lede">הנתונים נשמרים בדפדפן הזה בלבד. הם לא נשלחים לשום מקום ולא עוברים למכשיר אחר.</p>
+  <div class="grid g3" style="margin:16px 0">
+    <div class="kpi"><div class="v">${tot?Math.round(cor/tot*100)+"%":"—"}</div><div class="l">דיוק כולל · ${cor}/${tot} שאלות</div></div>
+    <div class="kpi"><div class="v">${vk}</div><div class="l">מילים נשלטות מתוך ${VOCAB.length}</div></div>
+    <div class="kpi"><div class="v">${S.sims.length}</div><div class="l">סימולציות שהושלמו${vdueN?` · ${vdueN} מילים לחזרה`:""}</div></div>
+  </div>
+
+  <div class="sec card">
+    <h3>דיוק לפי סוג ורמה</h3>
+    ${["sc","rs","rc"].map(t=>{
+      const rows=[1,2,3].map(l=>{const v=S.stats[t+"|"+l];if(!v||!v.n)return "";
+        return `<div class="meter"><span class="nm">${LN[l]}</span><span class="tr"><i style="width:${v.c/v.n*100}%"></i></span><span class="pc">${v.c}/${v.n}</span></div>`;}).join("");
+      return `<h4 style="margin-top:12px">${TN[t]}</h4>${rows||'<p class="muted">טרם תורגל</p>'}`;}).join("")}
+  </div>
+
+  ${qtKeys.length?`<div class="sec card"><h3>דיוק לפי תבנית שאלה</h3>
+    ${qtKeys.map(k=>{const v=S.stats[k],nm=k.slice(3);
+      const label=rcTypeName(nm)!==nm?rcTypeName(nm):scPatName(nm);
+      return `<div class="meter"><span class="nm">${esc(label)}</span><span class="tr"><i style="width:${v.c/v.n*100}%"></i></span><span class="pc">${v.c}/${v.n}</span></div>`;}).join("")}
+    <p class="muted">התבנית החלשה ביותר היא המקום להשקיע בו את הזמן הבא.</p></div>`:""}
+
+  ${trapArr.length?`<div class="sec card"><h3>המלכודות שתופסות אתכם</h3>
+    <div class="tablewrap"><table><thead><tr><th>מלכודת</th><th>פעמים</th><th>סימן ההיכר</th></tr></thead><tbody>
+    ${trapArr.map(([k,v])=>`<tr><td><b>${esc(TRAPS[k]?TRAPS[k].n:k)}</b></td><td class="num">${v}</td><td>${esc(TRAPS[k]?TRAPS[k].d:"")}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="muted">אם מלכודת אחת חוזרת שלוש פעמים ויותר, זו אינה טעות אקראית אלא הרגל קריאה. חזרו לשיעור ניסוח מחדש וקראו דווקא את השורה שלה.</p></div>`:""}
+
+  <div class="sec card">
+    <h3>איפוס</h3>
+    <p class="muted">מוחק את כל ההתקדמות, כולל אוצר המילים והסימולולציות, בדפדפן הזה.</p>
+    <button class="btn sec2" id="reset">מחיקת כל ההתקדמות</button>
+  </div>`;
+  n.querySelector("#reset").onclick=()=>confirmAsync("למחוק את כל ההתקדמות? אי אפשר לשחזר.",()=>{
+    S=JSON.parse(JSON.stringify(DEF));save();RENDER.progress();});
+};
+
+/* ============ דיאלוג אישור מובנה ============ */
+(function(){
+  const back=el(`<div style="position:fixed;inset:0;z-index:90;background:rgba(10,14,18,.55);display:none;place-items:center;padding:20px">
+    <div class="card" style="max-width:26rem"><p id="cfMsg" style="margin-top:0"></p>
+    <div class="row" style="justify-content:flex-end"><button class="btn sec2" id="cfNo">ביטול</button><button class="btn" id="cfYes">אישור</button></div></div></div>`);
+  document.body.appendChild(back);
+  let resolver=null;
+  window.__confirmInline=msg=>{
+    back.querySelector("#cfMsg").textContent=msg;
+    back.style.display="grid";
+    return new Promise(res=>{resolver=res;});
+  };
+  back.querySelector("#cfNo").onclick=()=>{back.style.display="none";resolver&&resolver(false);};
+  back.querySelector("#cfYes").onclick=()=>{back.style.display="none";resolver&&resolver(true);};
+})();
+/* כל אישור עובר דרך הדיאלוג המובנה (confirm חסום במסגרת) */
+function confirmAsync(msg,then){window.__confirmInline(msg).then(v=>{if(v)then();});}
+
+route();
+</script>
+</body>
+</html>
