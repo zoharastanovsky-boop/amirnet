@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסלול אמירנ"ט — גרסת אופליין</title>
+<meta name="claude:search" content="A Hebrew study app for the Israeli AMIRNET English placement test. It teaches the three question types, drills a bank of sentence completion, restatement and reading comprehension items at three difficulty levels, runs a timed adaptive mock exam, and holds a spaced-repetition vocabulary deck. Also known as an Amirnet or psychometric English prep course.">
+<style>
+/* פריסה: עמודת ניווט עליונה דביקה, גוף תוכן בעמודה אחת ברוחב קריאה, כרטיסי תרגול ברוחב מלא */
+:root{
+  --ink:#16202b; --ink-2:#3d4c5c; --ink-3:#6b7a8a;
+  --paper:#f4f2ed; --card:#fffefb; --line:#ddd8cf;
+  --accent:#9a5b1f;        /* חום-ענבר: שעון, התקדמות, הדגשה */
+  --accent-soft:#f0e3d2;
+  --good:#176b55; --good-soft:#dcefe7;
+  --bad:#9c2b2b; --bad-soft:#f6e0de;
+  --shadow:0 1px 2px rgba(22,32,43,.06),0 4px 14px rgba(22,32,43,.05);
+  --f-display:"Frank Ruhl Libre","Narkisim","David","Times New Roman",Georgia,serif;
+  --f-body:"Assistant","Segoe UI",system-ui,Arial,sans-serif;
+  --f-en:"Source Serif 4",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#e8e4dc; --ink-2:#b4aea4; --ink-3:#8b857b;
+    --paper:#15191d; --card:#1d2227; --line:#2f363d;
+    --accent:#d99c57; --accent-soft:#3a2d1d;
+    --good:#5fc4a4; --good-soft:#1b332c;
+    --bad:#e38b86; --bad-soft:#38211f;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e8e4dc; --ink-2:#b4aea4; --ink-3:#8b857b;
+  --paper:#15191d; --card:#1d2227; --line:#2f363d;
+  --accent:#d99c57; --accent-soft:#3a2d1d;
+  --good:#5fc4a4; --good-soft:#1b332c;
+  --bad:#e38b86; --bad-soft:#38211f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:2rem;font-weight:900;letter-spacing:-.01em}
+h2{font-size:1.45rem;margin-bottom:.1em}
+h3{font-size:1.12rem}
+h4{font-size:1rem;font-family:var(--f-body);font-weight:700}
+p{margin:.55em 0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.en{font-family:var(--f-en);direction:ltr;text-align:left}
+.wrap{max-width:68rem;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+
+/* ----- שורת ניווט ----- */
+header.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:baseline;gap:9px;margin-inline-end:auto}
+.brand b{font-family:var(--f-display);font-weight:900;font-size:1.22rem;letter-spacing:-.01em}
+.brand span{color:var(--ink-3);font-size:.8rem}
+nav.tabs{display:flex;gap:2px;flex-wrap:wrap;min-width:0;flex:1 1 auto;justify-content:flex-end}
+nav.tabs button{font:inherit;font-size:.92rem;font-weight:600;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:7px;padding:6px 11px;cursor:pointer}
+nav.tabs button:hover{background:var(--card);border-color:var(--line)}
+nav.tabs button[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.iconbtn{font:inherit;font-size:.86rem;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer;color:var(--ink-2)}
+
+/* ----- כללי ----- */
+main{padding:26px 0 72px}
+.view{display:none}
+.view.on{display:block}
+.lede{color:var(--ink-2);max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.sec{margin:34px 0}
+.sec>h2+.lede{margin-top:2px}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.muted{color:var(--ink-3);font-size:.88rem}
+ul.clean{margin:.4em 0;padding-inline-start:1.15em}
+ul.clean li{margin:.3em 0}
+.pill{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.pill.g{background:var(--good-soft);color:var(--good);border-color:color-mix(in srgb,var(--good) 25%,transparent)}
+.pill.r{background:var(--bad-soft);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 25%,transparent)}
+.pill.n{background:transparent;color:var(--ink-3);border-color:var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:.82rem;color:var(--ink-3);letter-spacing:.03em}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.btn{font:inherit;font-weight:700;font-size:.95rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:9px;padding:9px 18px;cursor:pointer}
+.btn:hover{opacity:.9}
+.btn.sec2{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{font:inherit;font-size:.88rem;font-weight:600;background:none;border:0;border-inline-start:1px solid var(--line);padding:7px 13px;cursor:pointer;color:var(--ink-2)}
+.seg button:first-child{border-inline-start:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* ----- כרטיס פריט תרגול ----- */
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.item-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.item-body{padding:18px}
+.stem{font-family:var(--f-en);direction:ltr;text-align:left;font-size:1.08rem;line-height:1.7;margin:0 0 16px}
+.stem u{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 1.4em}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;direction:ltr;font-family:var(--f-en);font-size:1rem;line-height:1.55;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;color:inherit}
+.opt:hover:not(:disabled){border-color:var(--ink-3)}
+.opt .k{flex:0 0 auto;font-family:var(--f-body);font-weight:700;font-size:.82rem;width:1.5rem;height:1.5rem;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--ink-3)}
+.opt.pick{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.ok .k{border-color:var(--good);background:var(--good);color:var(--card)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .k{border-color:var(--bad);background:var(--bad);color:var(--card)}
+.opt:disabled{cursor:default}
+.why{margin-top:15px;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.why h4{margin-bottom:4px;color:var(--accent)}
+.traplist{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+
+/* ----- קטע קריאה ----- */
+.passage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.ptext{direction:ltr;text-align:left;font-family:var(--f-en);font-size:1.02rem;line-height:1.95;margin:0}
+.pline{display:flex;gap:12px}
+.pline .ln{flex:0 0 2.6rem;text-align:right;color:var(--ink-3);font-family:var(--f-body);font-size:.76rem;font-variant-numeric:tabular-nums;user-select:none;padding-top:.35em}
+.pline.hl .tx{background:var(--accent-soft);border-radius:3px}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.split{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+ .split>.passage{position:sticky;top:64px;max-height:calc(100vh - 90px);overflow:auto}}
+
+/* ----- שעון וסימולציה ----- */
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-family:var(--f-body);font-size:1.05rem;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.clock.warn{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.clock.crit{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{font:inherit;font-size:.82rem;font-weight:700;width:2rem;height:2rem;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.dots button[data-done="1"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dots button[data-flag="1"]{box-shadow:inset 0 -3px 0 var(--accent)}
+.dots button[aria-current="true"]{outline:2px solid var(--accent);outline-offset:1px}
+
+/* ----- כרטיסיות אוצר מילים ----- */
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:30px 24px;text-align:center;min-height:16rem;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.flash .word{font-family:var(--f-en);direction:ltr;font-size:2.1rem;font-weight:600;line-height:1.2}
+.flash .he{font-size:1.3rem;font-weight:700}
+.flash .ex{font-family:var(--f-en);direction:ltr;text-align:left;color:var(--ink-2);font-size:.98rem;max-width:46ch;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .v{font-family:var(--f-display);font-weight:900;font-size:1.9rem;font-variant-numeric:tabular-nums;line-height:1.1;direction:ltr;text-align:right;unicode-bidi:isolate}
+.kpi .l{font-size:.84rem;color:var(--ink-3)}
+.meter{display:flex;align-items:center;gap:9px;margin:5px 0}
+.meter .nm{flex:0 0 9rem;font-size:.9rem}
+.meter .tr{flex:1;height:9px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter .tr>i{display:block;height:100%;background:var(--good)}
+.meter .pc{flex:0 0 3.6rem;text-align:end;font-size:.86rem;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding-inline-start:2.3rem;margin:.6em 0}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.1em;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem;display:grid;place-items:center}
+details.acc{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+details.acc>summary{cursor:pointer;padding:11px 15px;font-weight:700;font-family:var(--f-display)}
+details.acc>div{padding:0 15px 14px}
+.src{font-size:.78rem;color:var(--ink-3);word-break:break-all}
+.notice{border-inline-start:3px solid var(--accent);padding:2px 0 2px 0;padding-inline-start:13px;margin:12px 0;color:var(--ink-2);font-size:.93rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <div class="brand"><b>מסלול אמירנ"ט</b><span>הכנה, תרגול וסימולציה</span></div>
+    <nav class="tabs" id="tabs" aria-label="ניווט ראשי"></nav>
+    <button class="iconbtn" id="themeBtn" title="מצב תצוגה">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-roadmap"></section>
+  <section class="view" id="v-exam"></section>
+  <section class="view" id="v-learn"></section>
+  <section class="view" id="v-practice"></section>
+  <section class="view" id="v-sim"></section>
+  <section class="view" id="v-vocab"></section>
+  <section class="view" id="v-progress"></section>
+</main>
+
+<script>
+/* תוכן לימודי + עובדות הבחינה. כל עובדה נושאת מקור. */
+
+window.EXAM = {
+  updated: "דצמבר 2026",
+  sections: [
+    {n:1, name:"השלמת משפטים", en:"Sentence Completion", q:4, min:4},
+    {n:2, name:"השלמת משפטים", en:"Sentence Completion", q:4, min:4},
+    {n:3, name:"הבנת הנקרא", en:"Reading Comprehension", q:5, min:15},
+    {n:4, name:"ניסוח מחדש", en:"Restatement", q:3, min:6},
+    {n:5, name:"ניסוח מחדש", en:"Restatement", q:3, min:6},
+    {n:6, name:"השלמת משפטים", en:"Sentence Completion", q:4, min:4}
+  ],
+  experimental: [
+    {name:"Lecture / Conversation + Questions", min:7, note:"3 קטעי שמע: ~30 שנ' (שאלה אחת), ~60 שנ' (שתיים), ~90 שנ' (שתיים)"},
+    {name:"Listening Text Continuation", min:4, note:"4 קטעי שמע של ~20 שנ'"},
+    {name:"Word Formation", min:3, note:"4 שאלות, דורש הקלדה"},
+    {name:"Grammar in Context", min:4, note:"4 שאלות"},
+    {name:"Writing Task", min:12, note:"מטלת כתיבה אחת, דורשת הקלדה"}
+  ],
+  bands: [
+    {he:"טרום בסיסי א'", from:50, to:69},
+    {he:"טרום בסיסי ב'", from:70, to:84},
+    {he:"בסיסי", from:85, to:99},
+    {he:"מתקדמים א'", from:100, to:119},
+    {he:"מתקדמים ב'", from:120, to:133},
+    {he:"פטור", from:134, to:150}
+  ],
+  facts: [
+    {k:"מה זה", v:"מבחן מיון באנגלית של מאל\"ו (המרכז הארצי לבחינות ולהערכה), ממוחשב ואדפטיבי. בודק הבנת הנקרא ואוצר מילים. החליף את אמיר\"ם (שינוי השם ב-1.5.2024), שהחליף את אמי\"ר הידני.",
+     src:"https://www.nite.org.il/other-tests/amirnet/?lang=en"},
+    {k:"שינוי מהותי — דצמבר 2026", v:"החל ממועד דצמבר 2026 פרק האנגלית הוצא מהבחינה הפסיכומטרית, שהפכה לדו-תחומית (מילולי + כמותי). אמירנ\"ט הוא כעת מבחן האנגלית היחיד, והוא דורש הרשמה נפרדת — אין רישום אוטומטי.",
+     src:"https://www.nite.org.il/two-domain-psychometric-test/general-information/?lang=en"},
+    {k:"אורך", v:"7 או 8 פרקים, כ-50 דקות בסך הכול, ללא הפסקות מתוזמנות. 6 פרקים מנוקדים = 23 שאלות ב-39 דקות.",
+     src:"https://www.nite.org.il/other-tests/amirnet/tips/?lang=en"},
+    {k:"אדפטיביות", v:"ברמת הפרק, לא ברמת השאלה. הפרק הראשון בדרגת קושי בינונית; בסוף כל פרק המערכת מעריכה את הרמה ובוחרת את קושי הפרק הבא. הציון מתוקנן לפי קושי הפרקים שקיבלתם.",
+     src:"https://www.nite.org.il/other-tests/amirnet/tips/?lang=en"},
+    {k:"ניווט", v:"בתוך פרק — אפשר לדלג, לחזור, לשנות תשובות ולסמן שאלות בסיכה. בין פרקים — אי אפשר לחזור לפרק שזמנו נגמר, וזמן שלא נוצל אינו עובר הלאה. אפשר להתקדם מוקדם רק אם כל שאלות הפרק נענו.",
+     src:"https://www.nite.org.il/other-tests/amirnet/tips/?lang=en"},
+    {k:"ניקוד", v:"סולם 50–150. אין הורדת נקודות על תשובה שגויה, ושאלה שלא נענתה נחשבת שגויה — לכן תמיד לנחש. הפרקים הניסיוניים כמעט ואינם משפיעים: תשובה שגויה בהם אינה מורידה, ותשובה נכונה עשויה להוסיף 1–2 נקודות.",
+     src:"https://www.nite.org.il/other-tests/amirnet/tips/?lang=en"},
+    {k:"תוקף ואיזכור", v:"הציון תקף לפחות שבע שנים. אפשר להיבחן שוב בהפרש של 35 יום לפחות מההיבחנות הקודמת; אין תקרה מוצהרת למספר הפעמים, והמוסדות לוקחים בדרך כלל את הציון הגבוה.",
+     src:"https://www.nite.org.il/other-tests/amirnet/faq/?lang=en"},
+    {k:"הרשמה ועלות", v:"הרשמה מקוונת דרך מאל\"ו, ₪315; שינוי מועד ₪142. המבחן נערך במרכזי בחינה של מאל\"ו בפריסה ארצית לאורך כל השנה — אין אפשרות להיבחן מהבית ואין השגחה מרחוק.",
+     src:"https://www.nite.org.il/other-tests/amirnet/registration-procedures/?lang=en"},
+    {k:"קבלת ציון", v:"הציון מופיע באזור האישי באתר מאל\"ו בתוך כ-10 ימים. הציונים אינם נשלחים במייל.",
+     src:"https://www.nite.org.il/other-tests/amirnet/?lang=en"},
+    {k:"תרגול רשמי חינם", v:"מאל\"ו מפרסמת סימולציה אינטראקטיבית בממשק האמיתי ושלושה מבחני תרגול עם מפתחות תשובות. מומלץ לעבור על שלושתם כדי להיחשף לכל סוגי השאלות.",
+     src:"https://www.nite.org.il/other-tests/amirnet/practice-test/?lang=en"}
+  ],
+  links: [
+    {t:"מאל\"ו — דף אמירנ\"ט הרשמי", u:"https://www.nite.org.il/other-tests/amirnet/?lang=en"},
+    {t:"מאל\"ו — הנחיות לנבחן (המקור המדויק ביותר למבנה)", u:"https://www.nite.org.il/other-tests/amirnet/tips/?lang=en"},
+    {t:"מאל\"ו — סימולציה אינטראקטיבית בממשק האמיתי", u:"https://amirnet-practice.nite.org.il/amirnet.html"},
+    {t:"מאל\"ו — דף מבחני התרגול ומפתחות התשובות", u:"https://www.nite.org.il/other-tests/amirnet/practice-test/?lang=en"},
+    {t:"מאל\"ו — מפתח תשובות מבחן תרגול 3 (מרץ 2026)", u:"https://www.nite.org.il/wp-content/uploads/2026/03/amirnet-answer-key-test-3.pdf"},
+    {t:"מאל\"ו — מדריך לנבחן בפרק האנגלית (עם הסברים מלאים)", u:"https://www.nite.org.il/wp-content/uploads/2020/07/English-HE_acc.pdf"},
+    {t:"מאל\"ו — מדריך אמי\"ר (מכיל חמישה מבחני תרגול מלאים עם מפתחות)", u:"https://www.nite.org.il/files/amir/amir_guide.pdf"},
+    {t:"מאל\"ו — שאלות ותשובות על אמירנ\"ט", u:"https://www.nite.org.il/other-tests/amirnet/faq/?lang=en"},
+    {t:"מאל\"ו — הפסיכומטרי הדו-תחומי (הוצאת האנגלית מהבחינה)", u:"https://www.nite.org.il/two-domain-psychometric-test/general-information/?lang=en"}
+  ],
+  caveats: [
+    "סולם הפטור 134+ הוא הנפוץ (תל אביב, בן-גוריון, חיפה, הפתוחה), אך כל מוסד קובע את ספיו בעצמו. הטכניון חורג מהתבנית — רף קבלה 104 ואין אצלו מסלולי \"בסיסי\" ו\"טרום בסיסי\". בדקו תמיד באתר המוסד שלכם.",
+    "מאל\"ו אינה מפרסמת טבלת המרה מציון גולמי לציון סולם. ההערכה באפליקציה הזו היא הערכה בלבד, לא ניבוי ציון.",
+    "אין רשימת מילים רשמית וסגורה של מאל\"ו. רשימת אוצר המילים כאן היא רשימת הכנה שנבנתה ממילים שהופיעו בפועל כאפשרויות תשובה במאגר הרשמי — לא \"המילים שיהיו במבחן\".",
+    "מאל\"ו הודיעה שהמבחן ימשיך להשתנות בשלבים החל מ-2027, עם הודעה מראש באתר."
+  ]
+};
+
+/* מלכודות בניסוח מחדש */
+window.TRAPS = {
+  T1:{n:"היפוך תפקידים",d:"מי עושה למי התהפך. אותם שמות עצם, תפקידים מוחלפים."},
+  T2:{n:"היפוך סיבה ותוצאה",d:"\"A גרם ל-B\" הפך ל-\"B גרם ל-A\"."},
+  T3:{n:"מידע שנוסף",d:"סיבה, השוואה, מספר, מניע או דירוג-על שאינם במשפט המקורי."},
+  T4:{n:"נכון אך לא שקול",d:"אין בו דבר שקרי, אבל הוא אינו אותה אמירה."},
+  T5:{n:"שינוי עוצמה",d:"some→all, many→most, might→is sure to, rarely→never, almost never→never."},
+  T6:{n:"ביטול תנאי או היקף",d:"פסוקית מגבילה נמחקה והטענה הפכה כללית."},
+  T7:{n:"כיסוי חלקי",d:"נכון עד כמה שהוא הולך, אך משמיט אחד משני רכיבים מצומדים. המסיח המסוכן ביותר."},
+  T8:{n:"הזזת זמן",d:"קרה / יקרה / רק הוצע — אי-התאמה בזמן הפועל."},
+  T9:{n:"ויתור הפך לסיבה",d:"\"although\" הפך ל-\"because\"."},
+  T10:{n:"מילה דומה בצליל או בשורש",d:"alone→loneliness, prior→priority, discouraged→disheartened."},
+  T11:{n:"מסיח עשיר במילות מפתח",d:"ממחזר את אוצר המילים של המקור אבל מערבב את המבנה. חפיפת מילים גבוהה היא סימן אזהרה, לא סימן נכונות."},
+  T12:{n:"בלבול תנאי הכרחי ומספיק",d:"\"חיוני\" מול \"מספיק\" מול \"החשוב ביותר\"."},
+  T13:{n:"עיוות בזנב",d:"פתיחה מדויקת, סיום מעוות. חובה לקרוא את האפשרות עד הסוף."}
+};
+
+/* מלכודות בהבנת הנקרא */
+window.RC_TRAPS = [
+  {n:"נכון אך לא נשאל",d:"הטענה נכונה לפי הקטע, אבל אינה התשובה לשאלה הזו. השכיח מכולם: עובדה ברמת פסקה שמוצעת כרעיון של הקטע כולו."},
+  {n:"מהפסקה הלא נכונה",d:"ציטוט נאמן מפסקה שכנה. לפני שבוחרים, ודאו שאתם יכולים להצביע על שורה בתוך הפסקה שנשאלה."},
+  {n:"סותר או הופך יחס",c:"בדקו את כיוון החץ: X→Y או Y→X",d:"מי אמר למי, סיבה מול תוצאה, לפני מול אחרי."},
+  {n:"קיצוני מדי",d:"all, every, only, never, always, proves, impossible. פרוזה אקדמית מגדרת, וגם התשובות הנכונות מגדרות."},
+  {n:"נכון חלקית",d:"אפשרות בשני חלקים שבה רק החלק הראשון נתמך. חצי נכון = שגוי לגמרי."},
+  {n:"הד מילולי",d:"אפשרות שמעתיקה את מילות הקטע מילה במילה היא לרוב מלכודת בשאלות פרט; התשובה הנכונה היא בדרך כלל ניסוח מחדש."},
+  {n:"המשמעות המילונית הראשונה",d:"בשאלות אוצר מילים בהקשר, המילה הנבדקת היא לרוב מילה נפוצה במשמעות משנית (lean, then, why, the total)."},
+  {n:"ידע חיצוני",d:"אפשרות שנכונה בעולם אך אינה נתמכת בטקסט. ההוראה היא \"based on the text\"."}
+];
+
+/* מילות קישור לפי יחס לוגי */
+window.CONNECTORS = [
+  {rel:"ניגוד", he:"שני הצדדים נכונים ומנוגדים", w:["but","however","whereas","while","on the other hand","in contrast","conversely","yet","nevertheless","nonetheless","instead","rather","by contrast","still"], tip:"המילה החסרה חייבת להפוך את הקוטביות מול הפסוקית השנייה."},
+  {rel:"ויתור", he:"A למרות B", w:["although","though","even though","despite","in spite of","while","notwithstanding","regardless of","even so","admittedly"], tip:"despite / in spite of / notwithstanding לוקחים שם עצם או -ing; although לוקח פסוקית שלמה. זו נקודה שנבדקת בפני עצמה."},
+  {rel:"סיבה", he:"B מסביר את A", w:["because","since","as","due to","owing to","on account of","in view of","given that","thanks to"], tip:"because + פסוקית; because of / due to + שם עצם."},
+  {rel:"תוצאה", he:"מה שנובע", w:["therefore","thus","consequently","as a result","hence","accordingly","so","which is why","thereby"], tip:"זו משפחת התשובות בפריט הרשמי על מחירי הנדל\"ן."},
+  {rel:"הוספה", he:"עוד מאותו כיוון", w:["and","also","in addition","moreover","furthermore","besides","as well as","not only... but also","and even","what is more","likewise"], tip:"\"and even\" הוא הוספה מוגברת — המילה החסרה מחזקת ולא סותרת."},
+  {rel:"המחשה", he:"דוגמה לכלל שנאמר", w:["for example","for instance","such as","namely","including","specifically","; (נקודה-פסיק)",": (נקודתיים)"], tip:"נקודה-פסיק פירושה לרוב שהחלק השני ממחיש את הראשון. זה בדיוק הפריט הרשמי על עצי הזית."},
+  {rel:"תנאי", he:"מתי זה מתקיים", w:["if","unless","provided that","as long as","in the event that","otherwise","on condition that"], tip:"unless = if ... not. \"otherwise\" היא מסיח תכוף היכן שנדרשת תוצאה."},
+  {rel:"השוואה", he:"דמיון", w:["likewise","similarly","in the same way","just as... so","equally"], tip:"תכוף פחות, אך מופיע."},
+  {rel:"זמן ורצף", he:"סדר האירועים", w:["after","before","once","until","subsequently","meanwhile","no sooner... than","previously","ultimately"], tip:"מניע את הפריט הרשמי על pioneered."},
+  {rel:"מטרה", he:"לשם מה", w:["in order to","so as to","so that","with a view to"], tip:"\"in order to ___ disapproval\" — הפועל חייב להיות פועל של הבעה."},
+  {rel:"הבהרה מחדש", he:"אותו דבר במילים אחרות", w:["in other words","that is","namely","i.e.","— ... — (מקפים)"], tip:"מקפים כפולים מגדירים לעיתים קרובות את המילה החסרה. זה הפריט הרשמי על ה-abacus."}
+];
+
+/* בניית מילים */
+window.MORPH = {
+  prefixes: [
+    {p:"a-",m:"לא",ex:"amoral, atypical, atheism"},
+    {p:"ab-",m:"הרחק מ-",ex:"abnormal, abstract"},
+    {p:"ante-",m:"לפני",ex:"anteroom, antechamber"},
+    {p:"anti-",m:"נגד",ex:"antibiotic, antidote"},
+    {p:"auto-",m:"עצמי",ex:"autonomy, autodidact"},
+    {p:"bene-",m:"טוב",ex:"beneficial, benevolence"},
+    {p:"bi-",m:"שניים",ex:"bicycle, bilingual"},
+    {p:"co- / com- / con-",m:"יחד, עם",ex:"coexist, compose, context"},
+    {p:"counter-",m:"נגד",ex:"counterattack, countermeasure"},
+    {p:"de-",m:"להסיר, להפוך",ex:"deform, decompose, demystify"},
+    {p:"dis-",m:"היפוך, הסרה",ex:"discover, disarm, disprove"},
+    {p:"en-",m:"לגרום ל-",ex:"ensure, enable"},
+    {p:"ex-",m:"החוצה",ex:"exhale, exterior"},
+    {p:"extra-",m:"מעבר ל-",ex:"extraordinary, extraterrestrial"},
+    {p:"fore-",m:"לפני, קדמי",ex:"foresee, forefathers"},
+    {p:"hyper-",m:"יתר",ex:"hyperactive, hypersensitive"},
+    {p:"hypo-",m:"תת",ex:"hypothermia, hypothesis"},
+    {p:"il- / im- / in- / ir-",m:"לא",ex:"illegal, immature, inadequate, irrational"},
+    {p:"inter-",m:"בין",ex:"international, interject"},
+    {p:"mal-",m:"רע",ex:"malfunction, malpractice"},
+    {p:"mis-",m:"בטעות",ex:"mistake, misnomer"},
+    {p:"mono-",m:"אחד",ex:"monologue, monocle"},
+    {p:"multi-",m:"רבים",ex:"multiply, multilingual"},
+    {p:"non-",m:"לא",ex:"nonsense, nonstop"},
+    {p:"out-",m:"מעבר ל-",ex:"outlaw, outstanding"},
+    {p:"over-",m:"יותר מדי",ex:"overweight, overstated"},
+    {p:"post-",m:"אחרי",ex:"postmortem, postscript"},
+    {p:"pre-",m:"לפני",ex:"premature, predecessor"},
+    {p:"pro-",m:"בעד, קדימה",ex:"proponent, promotion"},
+    {p:"re-",m:"שוב",ex:"recycle, review"},
+    {p:"semi-",m:"חצי",ex:"semifinal, semicircle"},
+    {p:"sub-",m:"מתחת",ex:"subway, subterranean"},
+    {p:"super-",m:"מעל",ex:"supernatural, superhuman"},
+    {p:"sym- / syn-",m:"יחד",ex:"sympathy, synchronized, synonym"},
+    {p:"trans-",m:"מעבר, חוצה",ex:"translation, transform"},
+    {p:"un-",m:"לא, היפוך",ex:"undress, unprecedented"},
+    {p:"under-",m:"מתחת, בחסר",ex:"underground, undermine"},
+    {p:"uni-",m:"אחד",ex:"uniform, unicorn"}
+  ],
+  suffixes: [
+    {s:"-tion / -sion",pos:"שם עצם (תהליך)",ex:"imagination, expression, decision"},
+    {s:"-ment",pos:"שם עצם",ex:"development, announcement"},
+    {s:"-ness",pos:"שם עצם (תכונה)",ex:"eagerness, weakness"},
+    {s:"-ity / -ty",pos:"שם עצם (תכונה)",ex:"purity, safety, necessity"},
+    {s:"-ence / -ance",pos:"שם עצם",ex:"appearance, independence"},
+    {s:"-ship",pos:"שם עצם (מצב, יחס)",ex:"friendship, authorship"},
+    {s:"-ism",pos:"שם עצם (אידאולוגיה)",ex:"alcoholism, nationalism"},
+    {s:"-er / -or",pos:"שם עצם (עושה הפעולה)",ex:"writer, actor, governor"},
+    {s:"-ist",pos:"שם עצם (אדם)",ex:"terrorist, scientist"},
+    {s:"-ee",pos:"שם עצם (מקבל הפעולה)",ex:"employee, nominee"},
+    {s:"-ize / -ify / -en",pos:"פועל",ex:"computerize, simplify, strengthen"},
+    {s:"-ate",pos:"פועל",ex:"illustrate, communicate"},
+    {s:"-able / -ible",pos:"שם תואר (ניתן ל-)",ex:"debatable, sensible, visible"},
+    {s:"-ful",pos:"שם תואר (מלא ב-)",ex:"helpful, careful"},
+    {s:"-less",pos:"שם תואר (ללא)",ex:"painless, hopeless"},
+    {s:"-ous",pos:"שם תואר",ex:"furious, courageous"},
+    {s:"-ive",pos:"שם תואר",ex:"active, persuasive"},
+    {s:"-al / -ic",pos:"שם תואר",ex:"traditional, dramatic"},
+    {s:"-ish",pos:"שם תואר (נוטה ל-)",ex:"childish, reddish"},
+    {s:"-ly",pos:"תואר הפועל — אך על שם עצם יוצר שם תואר",ex:"happily, significantly | costly, friendly, monthly"},
+    {s:"-ward",pos:"תואר כיוון",ex:"backward, upward"},
+    {s:"-wise",pos:"תואר אופן",ex:"clockwise, otherwise"}
+  ],
+  roots: [
+    {r:"spect",m:"להביט",ex:"inspect, spectator, retrospective"},
+    {r:"dict",m:"לומר",ex:"dictate, contradict, edict"},
+    {r:"port",m:"לשאת",ex:"export, portable, transport"},
+    {r:"rupt",m:"לשבור",ex:"erupt, bankrupt, interrupt"},
+    {r:"ject",m:"להשליך",ex:"reject, project, interject"},
+    {r:"tract",m:"למשוך",ex:"attract, extract, intractable"},
+    {r:"cred",m:"להאמין",ex:"credit, incredible, credulous"},
+    {r:"chron",m:"זמן",ex:"chronological, synchronize, chronic"},
+    {r:"path",m:"רגש, סבל",ex:"sympathy, empathy, pathology"},
+    {r:"voc / vok",m:"קול, לקרוא",ex:"vocal, advocate, provoke"},
+    {r:"aud",m:"לשמוע",ex:"audience, audio, inaudible"},
+    {r:"bene / mal",m:"טוב / רע",ex:"benefit, benevolent / malfunction, malign"},
+    {r:"scrib / script",m:"לכתוב",ex:"describe, manuscript, inscription"},
+    {r:"vid / vis",m:"לראות",ex:"evident, visible, revise"},
+    {r:"duc / duct",m:"להוביל",ex:"conduct, induce, reduction"},
+    {r:"fer",m:"לשאת, להביא",ex:"transfer, infer, refer"}
+  ],
+  method: [
+    "מצאו תחילית בתחילת המילה, סופית בסוף, ושורש באמצע.",
+    "שאלו איזה חלק דיבר המשפט דורש — הסופית מחסלת אפשרויות שלמות.",
+    "שאלו מה הכיוון — האם התחילית הופכת, מגבירה, או מוסיפה זמן או מקום.",
+    "כלל עליון: הפירוק נותן השערה, וההקשר מכריע. אל תסמכו על הפירוק לבדו."
+  ]
+};
+
+/* קולוקציות ופעלים מורכבים */
+window.COLLOC = {
+  academic: ["conduct research","draw a conclusion","gather evidence","reach an agreement","raise a concern","play a crucial role","take into account","pose a challenge","lead to a result","make a decision","adopt stricter measures","put into effect","cast doubt on","come to a conclusion","meet a requirement","bear in mind"],
+  phrasal: [
+    {p:"account for",m:"להסביר; להוות חלק מ-"},
+    {p:"carry out",m:"לבצע"},
+    {p:"rule out",m:"לשלול אפשרות"},
+    {p:"point out",m:"להסב תשומת לב"},
+    {p:"set up",m:"להקים"},
+    {p:"look into",m:"לחקור (ולא \"להסתכל פנימה\")"},
+    {p:"bring about",m:"לגרום"},
+    {p:"turn out",m:"להתברר"},
+    {p:"give rise to",m:"להוליד, לגרום"},
+    {p:"come up with",m:"להעלות רעיון"},
+    {p:"do away with",m:"לבטל"},
+    {p:"put up with",m:"לסבול, להשלים עם"}
+  ],
+  preps: ["capable of","prone to","immune to","alert to","native to","fond of","weary of","fluent in","succeed in","dependent on","rely on","compensate for","responsible for","account for","revolve around","alternate between","range from... to","as opposed to","in favor of","in spite of","instead of","irrespective of","apart from","aside from"]
+};
+
+/* אסטרטגיות לפי סוג שאלה */
+window.STRATEGY = {
+  sc: {
+    title:"השלמת משפטים",
+    weight:"12 מתוך 23 השאלות המנוקדות — סוג השאלה הגדול ביותר בבחינה. כ-60 שניות לשאלה.",
+    official:"\"you should always read the entire sentence before examining the possible responses. You can try to fill in the missing part with your own word... After selecting the response, read the entire sentence to make sure that it is logical and coherent.\" — מדריך מאל\"ו",
+    steps:[
+      "קראו את המשפט כולו לפני שאתם מסתכלים באפשרויות. זו ההוראה שחוזרת הכי הרבה פעמים במדריך הרשמי.",
+      "סמנו את סימני המבנה: מילות קישור (although, because, while, and, but), פיסוק (נקודה-פסיק = המחשה, נקודתיים = הרחבה, מקפים כפולים = הגדרה), מבנים קורלטיביים (not only... but also, not X but Y) ומילות שלילה.",
+      "נחשו מילה משלכם — בעברית או באנגלית. לכל הפחות, החליטו על הכיוון: חיובי או שלילי, אותו כיוון או ניגוד.",
+      "חפשו את הנרדפת לניחוש שלכם. בדרך כלל אפשרות אחת קופצת.",
+      "פסלו את שלוש האחרות במפורש, בנימוק מילולי לכל אחת. במדריך הרשמי כל הסבר פוסל כל מסיח בשמו.",
+      "קראו שוב את המשפט המלא עם הבחירה שלכם: הגיון, זמן, ומילת יחס."
+    ],
+    traps:[
+      "קרבה סמנטית — המילה בתחום הנכון אך ביחס הלא נכון (abundance לעצי זית).",
+      "דמיון מורפולוגי — כל האפשרויות באותה תחילית או סופית (encouraged / endured / enriched / enclosed).",
+      "תקין דקדוקית, שגוי לוגית — נכנס למשבצת אך שובר את היחס בין הפסוקיות.",
+      "הפרת מגבלה סמנטית — המילה חלה על סוג ישות אחר (compassion לעצים).",
+      "מילת היחס השגויה — הפועל נכון, המילית לא (corresponds to מול forecasts).",
+      "סבירות עולמית — תשובה שנשמעת נכונה במציאות אך אינה נובעת מהמשפט. הבדיקה היא אך ורק הגיון פנימי."
+    ]
+  },
+  rs: {
+    title:"ניסוח מחדש",
+    weight:"6 מתוך 23 השאלות המנוקדות, בשני פרקים. כ-120 שניות לשאלה.",
+    official:"\"read the original sentence carefully, and then read each of the answers, paying close attention to key words and the relationships between them, as well as to verb tenses.\" — מדריך מאל\"ו",
+    steps:[
+      "שלד. צמצמו את המשפט ל\"מי עשה מה למי\". רוב המלכודות מתות כאן.",
+      "יחס לוגי. נקבו בשם מילת הקישור האחת שנושאת את המשפט: ניגוד / סיבה / תנאי / ויתור / הוספה / השוואה / החרגה. כל אפשרות שמשנה אותו — החוצה.",
+      "סמני עוצמה. רשמו כל כמת וכל מודל: all/most/many/some/few/only/none, must/may/might/will/can.",
+      "זמן. האם זה קרה, קורה, יקרה, או רק הוצע?",
+      "ניחוש. נסחו בעצמכם את המשפט במילים פשוטות — לפני שאתם קוראים אפשרויות.",
+      "פסילה לפי הבדל אחד. קראו את כל הארבע; לכל אחת מצאו את הפער הקטן ביותר ותנו לו שם (\"הופך סיבה\", \"מוסיף דירוג-על\", \"מוחק תנאי\"). פגם אחד ששמו ידוע מספיק כדי לפסול.",
+      "קראו את כל הארבע לפני ההחלטה — הוראה רשמית מפורשת.",
+      "אם שתיים שרדו, הציבו אותן זו לצד זו ומצאו את המילה שבה הן נפרדות. התשובה תמיד נמצאת בנקודת הפיצול."
+    ],
+    traps:[
+      "העדיפו נימוק שלילי (\"זו שגויה כי...\") על פני תחושה (\"זו הכי קרובה\"). בשלוש מארבע יש פגם שניתן לאתר.",
+      "התשובה הנכונה נראית לעיתים קרובות פחות דומה למקור — היא מנסחת מחדש בכבדות. המסיחים הם אלה שממחזרים את אוצר המילים המקורי. חפיפת מילים היא סימן אזהרה.",
+      "אם אפשרות מכניסה שם פרטי, מספר, דירוג-על, סיבה או השוואה שאינם במקור — היא שגויה, נקודה. גם אם היא נכונה בעולם."
+    ]
+  },
+  rc: {
+    title:"הבנת הנקרא",
+    weight:"5 מתוך 23 השאלות המנוקדות, בפרק אחד של 15 דקות. הפרק הארוך ביותר.",
+    official:"\"This part consists of two passages, each followed by several related questions. For each question, choose the most appropriate answer based on the text.\" — מדריך מאל\"ו (הנוסח הנדפס בפסיכומטרי)",
+    key:"הממצא המעשי ביותר: השאלות מסודרות לפי סדר הופעת הנושאים בקטע. למעשה הן סיור מודרך חוזר בקטע, והשאלה האחרונה היא כמעט תמיד כותרת או מסקנה כוללת.",
+    steps:[
+      "קראו את הקטע פעם אחת, כמו שצריך, בקצב (כ-90 שניות). אל תדלגו — בקטע של 300 מילים דילוג כמעט אינו חוסך זמן ועולה בהבנה.",
+      "תוך כדי קריאה, תנו לכל פסקה תווית של 2-3 מילים — מה התפקיד שלה, לא מה התוכן שלה (\"נותנת דוגמאות נגד\", \"מסבירה את הסיבה\", \"מסייגת את הטענה\"). ההרגל הזה לבדו עונה מראש על שאלות תפקיד הפסקה, שהן הסוג השכיח ביותר.",
+      "אחרי הקריאה נסחו את הרעיון המרכזי במשפט אחד — לפני שאתם קוראים שאלה כלשהי. זה עונה מראש על שאלות מטרה וכותרת.",
+      "העיפו מבט בגזעי השאלות כדי לאתר שאלת NOT או שאלת היסק שדורשת תקציב זמן מוגדל.",
+      "עבדו על השאלות לפי הסדר — הסדר מחזיר אתכם דרך הקטע."
+    ],
+    lineref:[
+      "לעולם אל תקראו רק את השורה שהופנתה אליה. קראו את המשפט המכיל אותה, ועוד משפט לפניה ומשפט אחריה.",
+      "במדריך הרשמי, בשאלה על \"the tiny marks mentioned in line 18\", המידע המכריע נמצא בשורות 17-18 — כלומר לפני ההפניה.",
+      "בטווח מצוטט (\"lines 17-19 ('For example ... pouches')\") המילה הראשונה והאחרונה ניתנות בדיוק כדי שתתחמו את הקטע. השתמשו בהן.",
+      "במילות קישור (Nonetheless, Then, However) התשובה נמצאת ביחס שבין שני הצדדים — חייבים לקרוא את שניהם."
+    ],
+    unknown:[
+      "אל תעצרו על מילה לא מוכרת. סיימו את המשפט — המשמעות נפתרת לעיתים קרובות בפסוקית הבאה.",
+      "קבעו חלק דיבר: שם עצם, פועל או שם תואר? זה לבדו פוסל שתי אפשרויות.",
+      "קבעו קוטביות: חיובי או שלילי במשפט הזה? הקוטביות לבדה בוחרת לעיתים קרובות את התשובה.",
+      "חפשו מילות סימון: that is, in other words, such as, for example, מקף או סוגריים — הן מגדירות את המילה במקום.",
+      "פרקו מורפולוגית: תחילית, שורש, סופית. דוברי עברית יכולים להישען על מילים בינלאומיות (monument, diameter, document).",
+      "רק אם המילה היא נושא השאלה — השקיעו בה זמן אמיתי."
+    ],
+    qtypes:[
+      {k:"main-idea",n:"רעיון מרכזי / מטרה / כותרת",tier:"שכיח ביותר",how:"ענו מתוך סיכום של משפט אחד שניסחתם לפני שהסתכלתם באפשרויות. התשובה חייבת לכסות את כל הקטע. בדקו את הפועל: describe / explain / discuss מול prove / criticize — קטעים בבחינה כמעט אף פעם לא \"מוכיחים\" ולא \"מבקרים\"."},
+      {k:"purpose-para",n:"תפקיד הפסקה",tier:"סימן ההיכר של הבחינה",how:"קראו מחדש רק את אותה פסקה ושאלו: למה המחבר שם אותה כאן, בקטע הזה? פסלו אפשרויות שהן אמירות מדויקות מפסקה שכנה — זו המלכודת מספר אחת בסוג הזה."},
+      {k:"detail",n:"פרט ספציפי / According to",tier:"תכוף",how:"זו שאלת איתור, לא חשיבה. מצאו את המשפט; התשובה הנכונה היא ניסוח מחדש שלו, כמעט אף פעם לא אותן מילים. אפשרות שחוזרת על המילים המדויקות היא לרוב המלכודת."},
+      {k:"inference",n:"היסק / מסקנה",tier:"תכוף",how:"התשובה היא צעד קטן אחד מעבר לטקסט, לא קפיצה. בדקו כל אפשרות בשאלה: \"האם אני יכול להצביע על השורות שמחייבות את זה?\" אם צריך ידע חיצוני או שתי הנחות — היא שגויה. העדיפו ניסוח מגודר."},
+      {k:"vocab",n:"אוצר מילים בהקשר",tier:"אחת בכל קטע, מובטחת",how:"כסו את המילה, קראו את המשפט, אמרו מילה משלכם, ורק אז התאימו. המילה הנבדקת היא לעיתים קרובות מילה נפוצה במשמעות משנית — המשמעות המילונית הראשונה היא המלכודת."},
+      {k:"function",n:"X מוזכר כדי ל-",tier:"ייחודי לבחינה",how:"השאלה היא על תפקיד רטורי, לא על תוכן. התרוממו רמה אחת: האם זו דוגמה, ראיה, ניגוד, חריג, ויתור, או וו פתיחה? הסתכלו במשפט שלפני האזכור — הוא בדרך כלל מנסח את הטענה הכללית שהאזכור ממחיש."},
+      {k:"not",n:"שאלות NOT / EXCEPT",tier:"נדירות אך מפסידות נקודות",how:"בבחינה האמיתית המילה NOT אינה מודגשת, ולכן מפספסים אותה. הפכו את המשימה: אמתו את שלוש האפשרויות הנתמכות וסמנו אותן; הנותרת היא התשובה. תקציבו זמן נוסף — זו שאלה של שלושה איתורים."},
+      {k:"applied",n:"היסק יישומי / היפותטי",tier:"הקשה ביותר",how:"חלצו את העיקרון מהקטע במילים שלכם, ואז בדקו כל אפשרות מול העיקרון — לא מול ניסוח הקטע."}
+    ]
+  }
+};
+
+/* תוכנית לימוד */
+window.PLAN = {
+  note:"אין נתונים מחקריים שמאפשרים להבטיח שיפור בציון, ואף מקור רציני אינו מבטיח מספר. מה שכן עולה מכל המקורות בעקביות: 10–20 מילים חדשות ביום, 20–45 דקות ביום, חזרה מרווחת ביום +1, +3 ו-+7, לאורך 3–8 שבועות. ההפרש המינימלי של 35 יום בין היבחנויות מתאים בדיוק למחזור של 4–5 שבועות.",
+  weeks:[
+    {w:1,title:"בסיס: אוצר מילים והשלמת משפטים",
+     days:[
+      "יום 1 — קראו את \"מה זה המבחן\" כולו. עברו את השיעור על השלמת משפטים. 20 מילים חדשות מרמה A.",
+      "יום 2 — 20 מילים (A). 12 פריטי השלמת משפטים ברמה קלה. קראו את ההסבר של כל פריט, גם של אלה שעניתם נכון.",
+      "יום 3 — 20 מילים (A). שיעור מילות קישור. 12 פריטי השלמת משפטים ברמה קלה, מתוכם לפחות 4 מסוג מילות קישור.",
+      "יום 4 — 20 מילים (A). שיעור תחיליות וסופיות + תרגול בניית מילים.",
+      "יום 5 — 20 מילים (A). 15 פריטי השלמת משפטים ברמה בינונית.",
+      "יום 6 — חזרה בלבד על כל המילים של השבוע. ללא מילים חדשות. 10 פריטים מעורבים.",
+      "יום 7 — מנוחה."
+     ]},
+    {w:2,title:"ניסוח מחדש",
+     days:[
+      "יום 1 — שיעור ניסוח מחדש כולו, כולל טבלת 13 המלכודות. 20 מילים חדשות (B).",
+      "יום 2 — 20 מילים (B). 8 פריטי ניסוח מחדש ברמה קלה. לכל מסיח שפסלתם — נקבו בשם המלכודת.",
+      "יום 3 — 20 מילים (B). 8 פריטים ברמה קלה-בינונית. תרגלו את השיטה: שלד → יחס → עוצמה → זמן.",
+      "יום 4 — 20 מילים (B). שיעור קולוקציות ופעלים מורכבים. 8 פריטי ניסוח מחדש בינוני.",
+      "יום 5 — 20 מילים (B). 10 פריטי ניסוח מחדש בינוני. בדקו בדוח ההתקדמות אילו מלכודות תופסות אתכם.",
+      "יום 6 — חזרה. תרגול ממוקד רק במלכודת אחת שבה נכשלתם הכי הרבה.",
+      "יום 7 — מנוחה."
+     ]},
+    {w:3,title:"הבנת הנקרא",
+     days:[
+      "יום 1 — שיעור הבנת הנקרא כולו, כולל טקסונומיית סוגי השאלות. 20 מילים חדשות (C).",
+      "יום 2 — קטע אחד ברמה קלה, עם תיוג תפקיד לכל פסקה לפני השאלות. 20 מילים (C).",
+      "יום 3 — קטע אחד ברמה קלה-בינונית. התאמנו על הפניות לשורות: תמיד משפט לפני ומשפט אחרי. 20 מילים (C).",
+      "יום 4 — קטע בינוני עם שעון: 15 דקות לקטע ו-5 שאלות. 20 מילים (C).",
+      "יום 5 — שני קטעים בינוניים ברצף, עם שעון.",
+      "יום 6 — קטע ברמה קשה. חזרה על כל המילים שסומנו \"קשה\".",
+      "יום 7 — מנוחה."
+     ]},
+    {w:4,title:"אינטגרציה וסימולציות",
+     days:[
+      "יום 1 — סימולציה מלאה ראשונה באפליקציה, בתנאי זמן אמיתיים.",
+      "יום 2 — ניתוח הסימולציה: איזה סוג שאלה ואיזו מלכודת הפילו אתכם. תרגול ממוקד בסוג החלש ביותר בלבד.",
+      "יום 3 — הסימולציה הרשמית של מאל\"ו, בממשק האמיתי. זה היום שבו לומדים את הכלים: סיכה, הסתרת שעון, הסתרת שאלות.",
+      "יום 4 — תרגול ממוקד בסוג השני בחולשתו. חזרה על מילים.",
+      "יום 5 — סימולציה מלאה שנייה באפליקציה.",
+      "יום 6 — חזרה קלה בלבד: מילות קישור, מלכודות, והמילים המסומנות. בלי פריטים חדשים.",
+      "יום 7 — מנוחה לפני המבחן."
+     ]}
+  ],
+  examday:[
+    "הגיעו מוקדם. מי שמאחר אינו נבחן; מי שמגיע בתוך 15 דקות עשוי להיכנס אם יש מקום.",
+    "הפרק הראשון בדרגת קושי בינונית והוא קובע את קושי הפרק הבא. אל תבזבזו אותו — אבל גם אל תיבהלו ממנו.",
+    "בתוך פרק: ענו על הכול, סמנו בסיכה מה שלא בטוח, וחזרו עם הזמן שנשאר.",
+    "לפני שאתם עוזבים פרק — ודאו שאין שאלה ריקה. אין פגיעה על תשובה שגויה, ושאלה ריקה נחשבת שגויה.",
+    "אי אפשר לחזור לפרק שזמנו נגמר. התייחסו לכל פרק כסופי.",
+    "זמן שלא ניצלתם אינו עובר לפרק הבא. אם סיימתם מוקדם ובטוחים — בדקו שוב.",
+    "אם קיבלתם פרק שנראה קשה במיוחד, זה בדרך כלל סימן טוב: המערכת העלתה לכם את הרמה.",
+    "הפרקים הניסיוניים בסוף כמעט ואינם משפיעים על הציון. אל תיתנו להם לשבור אתכם."
+  ]
+};
+
+</script>
+<script>
+/* השלמת משפטים — Sentence Completions
+   src:"official" = פריט שפורסם במדריך הרשמי של מאל"ו (מצוטט עם ההסבר הרשמי).
+   src:"original" = פריט מקורי שנכתב לפי אותה מפרט מדויק (אורך, רישום, 4 מסיחים).
+   lv: 1=קל 2=בינוני 3=קשה | p: סוג התבנית */
+window.SC = [
+/* ---------- דוגמאות רשמיות (מאל"ו) ---------- */
+{src:"official",lv:1,p:"vocab",
+ t:"Most psychologists today believe that adopted children should be permitted and even ____ to learn about their biological parents.",
+ o:["encouraged","endured","enriched","enclosed"],a:0,
+ e:"החלק הקובע הוא הצירוף \"and even\": הוא מסמן שהמילה החסרה אינה סותרת את \"permitted\" אלא מחזקת אותה. שלושת המסיחים פותחים ב-en- כדי לפתות זיהוי שטחי (מלכודת: מילים דומות מורפולוגית)."},
+{src:"official",lv:2,p:"vocab",
+ t:"Olive trees are noted for their ____ ; some are over 2,000 years old.",
+ o:["longevity","abundance","compassion","magnitude"],a:0,
+ e:"הנקודה-פסיק מסמנת שהחלק השני ממחיש את התכונה שבחלק הראשון. \"over 2,000 years old\" מצביע על גיל — longevity. \"abundance\" נכון לגבי זיתים בכלל אבל אינו מודגם בגיל; \"compassion\" מופנה לבני אדם ולא לעצים."},
+{src:"official",lv:2,p:"connector",
+ t:"Real estate prices have soared recently and, ____ , few people can now afford to buy an apartment.",
+ o:["regardless","otherwise","consequently","remarkably"],a:2,
+ e:"ה-\"and\" מראה ששתי הפסוקיות אינן סותרות; הקשר היחיד ההגיוני הוא סיבה→תוצאה. כל מסיח מייצג יחס לוגי אחר: ויתור, חלופה, הערכה."},
+{src:"official",lv:2,p:"collocation",
+ t:"The abacus — a counting ____ invented thousands of years ago — is still widely used in Asia.",
+ o:["barrier","hazard","outlet","device"],a:3,
+ e:"אין צורך לדעת מהו abacus. די להבין מהמקפים שמדובר במשהו המשמש לספירה. הצירוף הקבוע הוא \"counting device\"."},
+{src:"official",lv:2,p:"vocab",
+ t:"After an American firm called Peapod ____ the sale of groceries over the Internet, many other companies began to offer the service.",
+ o:["pioneered","repaired","disturbed","treasured"],a:0,
+ e:"המבנה אומר שחברה אחת פעלה ואחריה באו אחרות — כלומר היא הייתה הראשונה. המילה חייבת להביע \"הציג דבר חדש\"."},
+{src:"official",lv:2,p:"prep",
+ t:"Many insects and reptiles ____ new surroundings by changing their coloring or appearance.",
+ o:["assist in","collide with","descend from","adapt to"],a:3,
+ e:"\"by changing...\" מתאר כיצד; המילה \"new\" מסמנת שינוי בתגובה לתנאים חדשים. כל ארבע האפשרויות הן פועל+מילת יחס — בדקו קודם את מילת היחס."},
+/* ---------- רמה 1: קל ---------- */
+{src:"original",lv:1,p:"vocab",t:"All doctors, not only dentists, should understand how teeth are ____ by disease.",o:["formed","corrected","affected","explained"],a:2,e:"המשפט עוסק במה שהמחלה עושה לשיניים. \"affected by\" הוא הצירוף הסטנדרטי להשפעה של גורם חיצוני."},
+{src:"original",lv:1,p:"vocab",t:"The judge refused to ____ the evidence to be presented in court, stating that it was not relevant to the case.",o:["pardon","silence","restrict","allow"],a:3,e:"\"refused to ___ the evidence to be presented\" — השופט מנע הצגה, כלומר לא התיר. רק allow מתאים דקדוקית וגם הגיונית למבנה \"allow X to be presented\"."},
+{src:"original",lv:1,p:"vocab",t:"Punctuation marks are used to ____ the meaning of written language.",o:["originate","clarify","translate","distribute"],a:1,e:"תפקידם של סימני פיסוק הוא להבהיר. שאר האפשרויות מתארות פעולות שאינן נוגעות למשמעות הכתוב."},
+{src:"original",lv:1,p:"vocab",t:"Among women, cancer of the colon is the second most ____ type of cancer after breast cancer.",o:["recent","common","definite","available"],a:1,e:"\"the second most ___ ... after\" הוא מבנה של דירוג שכיחות. רק common משתלב בדירוג כזה."},
+{src:"original",lv:1,p:"vocab",t:"One of the most impressive ____ of ancient monuments is their extraordinary size.",o:["satisfactions","arguments","limitations","characteristics"],a:3,e:"\"size\" הוא תכונה של מבנה, ולכן המילה החסרה חייבת להיות שם כולל לתכונות. \"limitations\" הוא ההפך משבח."},
+{src:"original",lv:1,p:"vocab",t:"Scientists have ____ that the ice sheet is melting far faster than earlier models suggested.",o:["refused","confirmed","delayed","borrowed"],a:1,e:"\"that\"-clause אחרי הפועל, בצירוף \"far faster than ... suggested\", מחייב פועל של קביעה או אישור ממצא."},
+{src:"original",lv:1,p:"vocab",t:"The new bridge was built in order to ____ traffic congestion in the city center.",o:["reduce","collect","observe","announce"],a:0,e:"\"in order to\" מציין מטרה; המטרה של גשר חדש היא להפחית עומס. שאר הפעלים אינם פותרים עומס."},
+{src:"original",lv:1,p:"vocab",t:"Although the museum is small, its collection of Roman coins is remarkably ____ .",o:["narrow","costly","extensive","absent"],a:2,e:"\"Although\" יוצר ניגוד לקוטן המוזיאון, ולכן נדרשת מילה חיובית המציינת היקף גדול."},
+{src:"original",lv:1,p:"connector",t:"The equipment was delivered on time; ____ , the installation took three weeks longer than planned.",o:["however","therefore","similarly","moreover"],a:0,e:"החלק הראשון חיובי והשני שלילי — יחס של ניגוד. \"therefore\" ו-\"moreover\" היו דורשים המשך באותו כיוון."},
+{src:"original",lv:1,p:"grammar",t:"\"Insanity\" is not a medical term, ____ a legal one.",o:["and","but","then","of"],a:1,e:"מבנה קורלטיבי קבוע: not X but Y. זהו פריט דקדוקי טהור — ברגע שמזהים את המסגרת, הפתרון מיידי."},
+{src:"original",lv:1,p:"vocab",t:"In classic folk tales, fairies are referred to as \"the good people\" and are described as ____ , gentle creatures.",o:["loud","ill","kind","dry"],a:2,e:"\"the good people\" ו-\"gentle\" קובעים את הכיוון: תכונה חיובית התואמת ל-gentle."},
+{src:"original",lv:1,p:"vocab",t:"The report was rejected because its conclusions were not ____ by the data presented in it.",o:["supported","repeated","translated","shortened"],a:0,e:"יחס בין מסקנות לנתונים: נתונים \"תומכים\" במסקנות. \"not supported by the data\" הוא צירוף סטנדרטי."},
+{src:"original",lv:1,p:"collocation",t:"The oldest piece of jewelry found at the site is currently ____ at the national museum.",o:["on account","on display","in command","in effect"],a:1,e:"ביטוי קבוע: on display = מוצג לקהל. כל האפשרויות בנויות באותה תבנית מילת-יחס+שם עצם כדי לבדוק ידיעת ביטוי."},
+{src:"original",lv:1,p:"vocab",t:"Heavy rainfall in March ____ the harvest by nearly a month.",o:["delayed","invented","admired","measured"],a:0,e:"\"by nearly a month\" מציין פער זמן, ולכן נדרש פועל שמשנה עיתוי."},
+{src:"original",lv:1,p:"vocab",t:"Because the two witnesses gave ____ accounts of the accident, the investigation was reopened.",o:["identical","conflicting","lengthy","formal"],a:1,e:"\"Because ... the investigation was reopened\" — פתיחה מחדש נובעת מבעיה. רק עדויות סותרות מסבירות זאת; \"identical\" היה סוגר את החקירה."},
+{src:"original",lv:1,p:"vocab",t:"The committee met three times but failed to ____ an agreement on the budget.",o:["reach","collect","borrow","repeat"],a:0,e:"צירוף קבוע: reach an agreement. \"failed to\" מאשר שמדובר בניסיון שלא צלח."},
+{src:"original",lv:1,p:"connector",t:"Public transport in the city is cheap and frequent; ____ , most residents still travel by car.",o:["as a result","nevertheless","in addition","for example"],a:1,e:"מצב חיובי מול התנהגות הפוכה — ויתור/ניגוד. \"as a result\" היה דורש שהתושבים כן ישתמשו בתחבורה ציבורית."},
+{src:"original",lv:1,p:"vocab",t:"The medicine is effective, but it must be taken in small ____ to avoid side effects.",o:["doses","copies","shapes","markets"],a:0,e:"\"small ___ ... side effects\" — ההקשר רפואי וכמותי. doses היא המילה הממוקדת לכמות תרופה."},
+{src:"original",lv:1,p:"vocab",t:"Early maps of the coast were highly ____ , and ships frequently ran aground.",o:["detailed","inaccurate","expensive","modern"],a:1,e:"ה-\"and\" מחבר סיבה לתוצאה: ספינות עלו על שרטון. מפה לא מדויקת מסבירה זאת; מפה מפורטת סותרת."},
+{src:"original",lv:1,p:"vocab",t:"Volunteers were asked to ____ the questionnaire anonymously.",o:["complete","conclude","compose","compare"],a:0,e:"צירוף קבוע: complete a questionnaire. ארבע האפשרויות חולקות את התחילית com- — מלכודת דמיון מורפולוגי."},
+{src:"original",lv:1,p:"vocab",t:"The village has no electricity and ____ on solar panels for its entire power supply.",o:["relies","insists","decides","consists"],a:0,e:"מילת היחס \"on\" מכריעה: rely on. \"insist on\" קיים אך אינו מתאים למשמעות; \"consist of\" דורש of."},
+{src:"original",lv:1,p:"vocab",t:"Although it was written over a century ago, the novel remains surprisingly ____ to readers today.",o:["relevant","ancient","hidden","silent"],a:0,e:"\"Although ... over a century ago\" + \"surprisingly\" מחייבים תכונה שמנוגדת לגיל הטקסט — רלוונטיות."},
+{src:"original",lv:1,p:"grammar",t:"Not only did the storm destroy the harbor, ____ it also cut off the island for a week.",o:["and","but","so","yet"],a:1,e:"מסגרת קורלטיבית: Not only ... but also. ההיפוך בפתיחה (did the storm) הוא סימן הזיהוי."},
+/* ---------- רמה 2: בינוני ---------- */
+{src:"original",lv:2,p:"connector",t:"____ it is known when gunpowder was first used in warfare, it is not known when it was invented.",o:["Since","Before","While","Whenever"],a:2,e:"שתי הפסוקיות מנוגדות (ידוע / לא ידוע) — נדרשת מילת ויתור. ל-While יש שימוש של ויתור בנוסף לשימוש הזמני, ולכן היא מתאימה; Since הייתה הופכת את היחס לסיבתי."},
+{src:"original",lv:2,p:"vocab",t:"International banks are occasionally forced to close branches because of political ____ in host countries.",o:["modesty","unrest","identities","appearances"],a:1,e:"צירוף קבוע: political unrest. רק הוא מסביר סגירת סניפים."},
+{src:"original",lv:2,p:"vocab",t:"A series of maritime disasters has forced governments to adopt stricter ____ to improve safety on cargo ships.",o:["measures","accusations","referrals","destinations"],a:0,e:"צירוף קבוע: adopt stricter measures. יתר האפשרויות אינן משתלבות עם adopt במשמעות של צעדי מדיניות."},
+{src:"original",lv:2,p:"vocab",t:"If it is written by a famous scientist, a research paper may automatically be granted ____ and not examined critically.",o:["intimidation","abstinence","harassment","credibility"],a:3,e:"ה-\"and not examined critically\" מסביר את המילה החסרה: מעניקים לה אמון מראש."},
+{src:"original",lv:2,p:"vocab",t:"Scientists believe that the world's ____ frog populations could still be saved from extinction.",o:["dwindling","invigorating","aspiring","discriminating"],a:0,e:"\"saved from extinction\" קובע כיוון שלילי לאוכלוסייה — מצטמצמת. שלוש האחרות הן בינוניות פועל בעלות משמעות חיובית או בלתי רלוונטית."},
+{src:"original",lv:2,p:"prep",t:"Etruria, which ____ roughly to the modern region of Tuscany, was the heartland of the Etruscan people.",o:["forecasts","maintains","corresponds","proceeds"],a:2,e:"מילת היחס \"to\" מכריעה: correspond to = מקביל ל-. בדיקת מילת היחס מחסלת שלוש אפשרויות בשנייה."},
+{src:"original",lv:2,p:"vocab",t:"Although the amateur actors had only a short time in which to ____ , they gave a polished, competent performance.",o:["confide","rehearse","deflate","presume"],a:1,e:"\"Although ... only a short time\" מול \"polished performance\" — הפועל חייב להיות ההכנה שקוצרה: חזרות."},
+{src:"original",lv:2,p:"vocab",t:"Coleridge's daughter Sara was herself a successful author but became known ____ as the editor of her father's works.",o:["implicitly","primarily","annually","concisely"],a:1,e:"ה-\"but\" מנגיד בין הישגיה שלה לבין מה שבעיקר מזוהה איתה. נדרש תואר פועל של דירוג חשיבות."},
+{src:"original",lv:2,p:"vocab",t:"In the English ritual known as \"rough music,\" members of a community would bang pots and pans in order to ____ disapproval of their neighbors.",o:["express","respect","insult","confuse"],a:0,e:"\"in order to ___ disapproval\" — הרעש הוא אמצעי הבעה. \"insult\" היה דורש מושא אנושי ולא את המילה disapproval."},
+{src:"original",lv:2,p:"vocab",t:"An organization called Water Aid has financed the construction of low-cost water and sanitation ____ in many African villages.",o:["facilities","surpluses","donations","boundaries"],a:0,e:"\"the construction of ... water and sanitation ___\" מחייב מתקנים. רק facilities נבנה."},
+{src:"original",lv:2,p:"connector",t:"The vaccine was developed in record time; ____ , its distribution in low-income countries took almost two years.",o:["accordingly","by contrast","for instance","in short"],a:1,e:"מהירות הפיתוח מול איטיות ההפצה — ניגוד מפורש בין שני צדדים. \"accordingly\" היה מחייב המשך תואם."},
+{src:"original",lv:2,p:"vocab",t:"The painting was long attributed to Rembrandt, but recent analysis has cast ____ on that identification.",o:["doubt","light","order","praise"],a:0,e:"\"but ... that identification\" מסמן ערעור. cast doubt on הוא הצירוף הקבוע; שימו לב ש-cast light on היה מחזק ולא מערער."},
+{src:"original",lv:2,p:"vocab",t:"Desert plants have evolved shallow root systems that ____ rainwater before it evaporates.",o:["absorb","release","resemble","postpone"],a:0,e:"\"before it evaporates\" מגדיר מרוץ נגד אידוי — השורשים קולטים. \"release\" הוא בדיוק ההפך."},
+{src:"original",lv:2,p:"vocab",t:"The committee's recommendations were ____ : they addressed funding, staffing and equipment alike.",o:["tentative","comprehensive","ambiguous","premature"],a:1,e:"הנקודתיים מציגות הדגמה — שלושה תחומים שונים, כלומר המלצות מקיפות. זהו בדיוק דפוס \"נקודתיים = המחשה\"."},
+{src:"original",lv:2,p:"vocab",t:"Early accounts of the expedition were ____ by later researchers, who found no trace of the camp described in them.",o:["endorsed","disputed","quoted","admired"],a:1,e:"\"found no trace\" הוא הפרכה; הפועל חייב לבטא ערעור. \"quoted\" נכון עובדתית אך אינו נובע מהממצא."},
+{src:"original",lv:2,p:"collocation",t:"Few of the proposed reforms were ever ____ into effect, largely because of the cost involved.",o:["put","taken","made","held"],a:0,e:"ביטוי קבוע: put into effect. כאן המשמעות ברורה והמבחן הוא ידיעת הצירוף בלבד."},
+{src:"original",lv:2,p:"vocab",t:"The species is ____ to this single valley and is found nowhere else in the world.",o:["peculiar","superior","indifferent","parallel"],a:0,e:"\"found nowhere else\" מגדיר ייחודיות למקום. peculiar to = ייחודי ל-. שימו לב שזו משמעות משנית של המילה, לא \"מוזר\"."},
+{src:"original",lv:2,p:"connector",t:"Bhutan limits the number of tourists it admits each year; ____ , Nepal has encouraged mass tourism since the 1970s.",o:["likewise","conversely","consequently","namely"],a:1,e:"שתי מדיניות הפוכות זו לזו — ניגוד. \"likewise\" היה דורש מדיניות זהה."},
+{src:"original",lv:2,p:"vocab",t:"Although the treatment relieves the symptoms, it does not ____ the underlying infection.",o:["eliminate","describe","postpone","resemble"],a:0,e:"ניגוד בין הקלה בסימפטומים לבין הסיבה עצמה: מקל אך לא מחסל."},
+{src:"original",lv:2,p:"vocab",t:"Because the manuscript was copied by hand, small errors ____ with every new edition.",o:["accumulated","vanished","hesitated","competed"],a:0,e:"העתקה ידנית חוזרת מוסיפה שגיאות — הן נצברות. \"vanished\" הוא הכיוון ההפוך."},
+{src:"original",lv:2,p:"prep",t:"The island's economy is almost entirely ____ on a single export crop.",o:["dependent","responsible","capable","typical"],a:0,e:"מילת היחס \"on\" מחייבת dependent on. responsible for, capable of, typical of — כולן דורשות מילת יחס אחרת."},
+{src:"original",lv:2,p:"vocab",t:"The new law was passed quickly, with ____ debate in parliament.",o:["minimal","generous","eventual","mutual"],a:0,e:"\"quickly\" קובע שהדיון היה מועט. minimal היא המילה הכמותית היחידה המתאימה."},
+{src:"original",lv:2,p:"vocab",t:"Critics argued that the biography ____ the writer's later years and focused too heavily on his childhood.",o:["neglected","exaggerated","established","rewarded"],a:0,e:"ה-\"and\" מחבר שתי צדדים של אותה ביקורת: התמקדות יתר בילדות מול הזנחה של השנים המאוחרות."},
+{src:"original",lv:2,p:"vocab",t:"The two accounts of the battle are so different that they can hardly be ____ .",o:["reconciled","translated","published","remembered"],a:0,e:"\"so different that\" מוביל למסקנה שאי אפשר ליישב ביניהן. reconcile = ליישב סתירה."},
+{src:"original",lv:2,p:"connector",t:"The drug proved effective in laboratory tests; ____ , it has not yet been approved for human use.",o:["thus","still","hence","indeed"],a:1,e:"הצלחה מול חוסר אישור — ויתור. \"thus\" ו-\"hence\" מסמנות תוצאה; \"indeed\" מחזקת."},
+/* ---------- רמה 3: קשה ---------- */
+{src:"original",lv:3,p:"vocab",t:"The marble carvings on the sarcophagus ____ a Roman battle scene in extraordinary detail.",o:["depict","eliminate","resent","restrain"],a:0,e:"יצירת אמנות מציגה סצנה — depict. שלוש האחרות הן פעלים של פעולה על בני אדם ואינן מתיישבות עם \"scene\"."},
+{src:"original",lv:3,p:"vocab",t:"The author's account of the siege is vivid but ____ : almost none of the events he describes can be verified.",o:["unsubstantiated","unprecedented","indispensable","interchangeable"],a:0,e:"הנקודתיים מגדירות את המילה: אי אפשר לאמת דבר. \"unprecedented\" נשמע דומה אך פירושו \"חסר תקדים\"."},
+{src:"original",lv:3,p:"vocab",t:"Far from being a sign of weakness, the treaty's flexibility proved ____ to its survival for over a century.",o:["detrimental","instrumental","incidental","sentimental"],a:1,e:"\"Far from being a sign of weakness\" הופך את הקוטביות לחיובית, ולכן נדרשת מילה חיובית. ארבע האפשרויות מסתיימות ב--mental — מלכודת דמיון צליל קלאסית."},
+{src:"original",lv:3,p:"vocab",t:"Although the reform was announced with great ceremony, its effects on rural schools were ____ .",o:["negligible","inevitable","exhaustive","perpetual"],a:0,e:"ה-\"Although\" מנגיד טקס מרשים לתוצאה — ולכן התוצאה זניחה. שימו לב ש-negligible אינו negligent."},
+{src:"original",lv:3,p:"vocab",t:"The curator's reluctance to lend the panel was ____ : two similar works had been damaged in transit the previous year.",o:["arbitrary","understandable","excessive","unfounded"],a:1,e:"הנקודתיים מספקות נימוק מוצק לחשש, ולכן ההיסוס מוצדק. \"arbitrary\" ו-\"unfounded\" הן בדיוק ההפך מנימוק."},
+{src:"original",lv:3,p:"vocab",t:"Unless the pathogen ____ its mode of transmission, it is unlikely to spread beyond a single herd.",o:["alters","conceals","inherits","tolerates"],a:0,e:"\"Unless\" = אם לא; התנאי להתפשטות הוא שינוי דרך ההדבקה. זהו פריט שמחבר ידיעת מילה עם ניתוח תנאי."},
+{src:"original",lv:3,p:"vocab",t:"The dispute over the border has ____ for so long that neither side now remembers how it began.",o:["persisted","erupted","collapsed","subsided"],a:0,e:"\"for so long\" מחייב פועל של המשכיות. erupt ו-collapse הם אירועים נקודתיים; subside הוא דעיכה."},
+{src:"original",lv:3,p:"connector",t:"____ prestigious the prize and however distinguished its recipients, it has never attracted much public attention.",o:["Whatever","However","Whenever","Wherever"],a:1,e:"מבנה ויתור מהופך: However + שם תואר + שם עצם. ה-\"however distinguished\" השני בשורה הוא סימן ההיכר לתבנית."},
+{src:"original",lv:3,p:"vocab",t:"Early critics dismissed the composer's late quartets as formless; today they are regarded as the ____ of his achievement.",o:["pretext","culmination","remainder","substitute"],a:1,e:"הנקודה-פסיק מציבה ניגוד בין דחייה מוקדמת להערכה גבוהה היום — ולכן נדרשת מילה של שיא."},
+{src:"original",lv:3,p:"vocab",t:"The evidence against the defendant was ruled ____ because it had been obtained without a warrant.",o:["inadmissible","indisputable","inconsiderate","indivisible"],a:0,e:"ראיה שהושגה ללא צו נפסלת — inadmissible. כל האפשרויות פותחות ב-in- ונבדלות בשורש; זה בדיוק מה שתבנית התחיליות באה לבדוק."},
+{src:"original",lv:3,p:"vocab",t:"The committee's report was criticized for ____ the very problem it had been appointed to examine.",o:["magnifying","obscuring","inheriting","anticipating"],a:1,e:"\"criticized for\" + \"the very problem it was appointed to examine\" — הביקורת היא שהדוח טשטש במקום לחשוף."},
+{src:"original",lv:3,p:"vocab",t:"Her argument rests on a ____ distinction between what the law requires and what it merely permits.",o:["careless","crucial","casual","curious"],a:1,e:"\"rests on\" מסמן שההבחנה היא היסוד של הטיעון, ולכן היא מכרעת. שלוש האפשרויות האחרות פותחות ב-c ונשמעות דומות."},
+{src:"original",lv:3,p:"prep",t:"The settlement is ____ to flooding, and residents have been relocated twice in a decade.",o:["immune","prone","hostile","parallel"],a:1,e:"מילת היחס \"to\" מתאימה לכל ארבע, ולכן ההכרעה לוגית: שני פינויים בעשור מחייבים נטייה להצפה. \"immune to\" הוא ההפך הגמור."},
+{src:"original",lv:3,p:"vocab",t:"What began as a local protest soon ____ into a national movement that forced the government to resign.",o:["dissolved","hesitated","escalated","declined"],a:2,e:"\"What began as ... soon ___ into\" מתאר התרחבות. dissolve ו-decline הם כיוונים הפוכים."},
+{src:"original",lv:3,p:"vocab",t:"The manuscript's value lies less in its content than in its ____ : only three copies are known to exist.",o:["clarity","rarity","brevity","piety"],a:1,e:"הנקודתיים מגדירות: שלושה עותקים בלבד — נדירות. ארבע האפשרויות מסתיימות ב--ity כדי לנטרל זיהוי לפי סיומת."},
+{src:"original",lv:3,p:"vocab",t:"Attempts to ____ the two rival accounts of the event have so far produced only a longer list of contradictions.",o:["reconcile","recollect","reclaim","recite"],a:0,e:"\"list of contradictions\" מצביע על ניסיון ליישב סתירות. ארבע האפשרויות פותחות ב-re- ומחייבות ידיעת השורש."},
+{src:"original",lv:3,p:"vocab",t:"Although the technique is now standard, it was considered ____ when first proposed in 1908.",o:["conventional","preliminary","outrageous","obligatory"],a:2,e:"\"Although ... now standard\" מחייב הפוך גמור בעבר: נחשב מקומם. \"conventional\" היה חוזר על standard במקום להנגיד."},
+{src:"original",lv:3,p:"vocab",t:"The poet's letters reveal a man ____ by self-doubt, a quality entirely absent from his confident public verse.",o:["tormented","celebrated","distinguished","compensated"],a:0,e:"\"self-doubt\" + ניגוד ל-\"confident public verse\" מחייבים מילה של סבל פנימי."},
+{src:"original",lv:3,p:"vocab",t:"The new regulations were drafted so broadly that they can be ____ to almost any form of online activity.",o:["applied","appealed","appointed","appraised"],a:0,e:"\"so broadly that\" מוביל לתחולה רחבה; מילת היחס \"to\" מתאימה ל-applied to. ארבע האפשרויות פותחות ב-app- — מלכודת דמיון."},
+{src:"original",lv:3,p:"connector",t:"The island was settled twice and abandoned twice; ____ , archaeologists still disagree about why either settlement failed.",o:["as a result","even so","for this reason","in particular"],a:1,e:"העובדות ידועות אך המחלוקת נותרת — יחס של ויתור. \"as a result\" ו-\"for this reason\" מסמנות תוצאה שאינה מתקיימת כאן."},
+{src:"original",lv:3,p:"vocab",t:"Far from being ____ , the author's digressions are the means by which the book's central argument is built.",o:["essential","incidental","deliberate","elaborate"],a:1,e:"\"Far from being ___ ... are the means by which\" הופך את הקוטביות: נדרשת מילה שפירושה \"שולי\", כדי שהניגוד יעבוד."},
+{src:"original",lv:3,p:"vocab",t:"The drought of 1934 ____ an agricultural crisis that had been developing for more than a decade.",o:["averted","precipitated","inherited","simulated"],a:1,e:"\"that had been developing\" מראה שהמשבר התבשל והבצורת החישה אותו. precipitate = להחיש/לזרז. \"averted\" הוא מניעה — הפוך."},
+{src:"original",lv:3,p:"vocab",t:"Because the two species are nearly ____ in appearance, they were classified as one until genetic testing separated them.",o:["identical","adjacent","sufficient","deliberate"],a:0,e:"סיווג כמין אחד נובע מדמיון מוחלט במראה. \"adjacent\" נוגע למיקום ולא למראה."},
+{src:"original",lv:3,p:"vocab",t:"The minister's statement was deliberately ____ , allowing both supporters and opponents to claim it as their own.",o:["ambiguous","exhaustive","redundant","unanimous"],a:0,e:"אם שני צדדים מנוגדים יכולים לאמץ אותה הצהרה, היא דו-משמעית. זהו ההסבר שנמצא בהמשך המשפט עצמו."},
+{src:"original",lv:3,p:"vocab",t:"Although written for a specialist audience, the study has had an influence far ____ its narrow subject matter.",o:["beneath","beyond","within","toward"],a:1,e:"\"Although ... specialist\" מול \"influence far ___ its narrow subject\" מחייב מילת יחס של חריגה מעבר לתחום."},
+{src:"original",lv:3,p:"vocab",t:"Critics have long ____ the novel for its sentimentality, yet it has never been out of print.",o:["disparaged","championed","recounted","reprinted"],a:0,e:"ה-\"yet\" מנגיד בין יחס הביקורת להצלחה המסחרית, ולכן נדרש פועל שלילי. שימו לב ש-\"reprinted\" חוזר על \"in print\" במקום להנגיד."}
+];
+
+</script>
+<script>
+/* ניסוח מחדש — Restatements
+   tr: תיוג מלכודת לכל מסיח (ריק = התשובה הנכונה). קודי המלכודות מוגדרים ב-content.js
+   lv: 1=קל 2=בינוני 3=קשה */
+window.RS = [
+/* ---------- רמה 1 ---------- */
+{lv:1,
+ t:"The new bridge was opened in 1962, three years later than originally planned.",
+ o:["The bridge took three years to build, and was opened in 1962.",
+    "The bridge was opened in 1962, although it was supposed to have been opened in 1959.",
+    "Because the bridge was opened three years late, it was not used until 1962.",
+    "Plans to open the bridge in 1962 were delayed by three years."],
+ a:1,tr:["T3","","T2","T8"],
+ e:"השלד: נפתח ב-1962, באיחור של שלוש שנים מול התכנון — כלומר התכנון היה 1959. (1) מוסיף משך בנייה שלא נזכר. (3) הופך את כיוון הסיבתיות: האיחור אינו הסיבה לפתיחה ב-1962, הוא אותה עובדה. (4) מזיז את מסגרת הזמן: לפיה הפתיחה בפועל ב-1965."},
+{lv:1,
+ t:"Although the drug relieves pain quickly, it must not be taken for more than ten days.",
+ o:["The drug relieves pain quickly because it is taken for a short period.",
+    "The drug should be taken for up to ten days, since it works quickly.",
+    "The drug works quickly, but its use is limited to ten days.",
+    "Patients who take the drug for over ten days feel no relief from pain."],
+ a:2,tr:["T9","T9","","T3"],
+ e:"היחס הלוגי הוא ויתור: יתרון מול הגבלה. (1) ו-(2) הופכות ויתור לסיבה. (4) ממציאה טענה על חוסר הקלה שלא נאמרה."},
+{lv:1,
+ t:"Most of the city's residents were evacuated before the hurricane arrived.",
+ o:["The hurricane arrived after most residents had already left the city.",
+    "All of the city's residents left before the hurricane arrived.",
+    "Residents were evacuated because the hurricane had already arrived.",
+    "The hurricane forced most residents to leave the city after it arrived."],
+ a:0,tr:["","T5","T8","T8"],
+ e:"שתי המילים הקובעות: \"most\" ו-\"before\". (2) הופכת most ל-all. (3) ו-(4) מזיזות את הפינוי לאחרי ההוריקן."},
+{lv:1,
+ t:"The museum charges no entrance fee on Tuesdays.",
+ o:["Entrance to the museum is free only on Tuesdays.",
+    "On Tuesdays, visitors do not have to pay to enter the museum.",
+    "The museum is open to the public on Tuesdays.",
+    "The museum reduces its entrance fee on Tuesdays."],
+ a:1,tr:["T3","","T4","T5"],
+ e:"(1) מוסיפה את המילה \"only\" — המשפט אינו אומר שביום שלישי בלבד אין תשלום. (3) נכונה אולי בעולם אך אינה אותו מידע. (4) מחלישה: הנחה אינה פטור."},
+{lv:1,
+ t:"The report was written by two economists who had never worked together before.",
+ o:["Two economists who had worked together in the past wrote the report.",
+    "The report was the first joint work of the two economists who wrote it.",
+    "The two economists wrote their first report together.",
+    "Two economists were asked to write a report together for the first time."],
+ a:1,tr:["T1","","T4","T3"],
+ e:"(1) הופכת את העובדה. (3) משנה משמעות: \"הדוח הראשון שלהם יחד\" אינו זהה ל\"העבודה המשותפת הראשונה\". (4) מוסיפה שמישהו ביקש מהם."},
+{lv:1,
+ t:"Fewer accidents occurred on the highway after the speed limit was lowered.",
+ o:["Lowering the speed limit was followed by a drop in the number of accidents.",
+    "The speed limit was lowered because there were fewer accidents.",
+    "After the speed limit was lowered, the highway became completely safe.",
+    "The number of accidents on the highway fell, and the speed limit was then lowered."],
+ a:0,tr:["","T2","T5","T2"],
+ e:"(2) ו-(4) הופכות את סדר הסיבה והתוצאה. (3) מחריפה מ\"פחות תאונות\" ל\"בטוח לחלוטין\". שימו לב ש-(1) אומרת \"followed by\" ולא \"caused\" — בדיוק מה שהמקור אומר."},
+{lv:1,
+ t:"The company agreed to repair the damage, but refused to admit responsibility for it.",
+ o:["The company admitted responsibility for the damage and agreed to repair it.",
+    "The company repaired the damage without accepting that it was to blame.",
+    "The company refused both to repair the damage and to accept responsibility.",
+    "Because the company was not responsible for the damage, it only agreed to repair it."],
+ a:1,tr:["T1","","T1","T3"],
+ e:"שני מרכיבים מנוגדים: הסכים לתקן / סירב להודות. (1) ו-(3) הופכות אחד מהם. (4) מוסיפה קביעה שהחברה באמת לא אחראית — המשפט אומר רק שסירבה להודות."},
+{lv:1,
+ t:"Only after the war did the government begin to collect statistics on public health.",
+ o:["The government collected health statistics during the war and continued afterwards.",
+    "Before the war, the government had not collected statistics on public health.",
+    "Public health improved only after the government began collecting statistics.",
+    "The war prevented the government from improving public health."],
+ a:1,tr:["T1","","T3","T3"],
+ e:"ההיפוך \"Only after the war did...\" פירושו: לפני המלחמה — לא. (3) ו-(4) מוסיפות טענות על בריאות הציבור עצמה, שאינן במשפט."},
+{lv:1,
+ t:"The festival attracts visitors from all over the country, not only from the region itself.",
+ o:["Visitors come to the festival from the region and from other parts of the country as well.",
+    "Most visitors to the festival come from outside the region.",
+    "The festival is no longer of interest to people living in the region.",
+    "Visitors from all over the country prefer this festival to local ones."],
+ a:0,tr:["","T5","T1","T3"],
+ e:"\"not only from X\" פירושו X ועוד — ולא \"בעיקר לא X\". (2) מוסיפה דירוג כמותי. (3) הופכת. (4) מוסיפה העדפה."},
+{lv:1,
+ t:"The device can be operated by a single person, provided that it has been properly assembled.",
+ o:["A single person can operate the device if it is assembled correctly.",
+    "The device must be assembled by one person before it can be operated.",
+    "One person can always operate the device, whatever its condition.",
+    "Only one person is able to operate the device."],
+ a:0,tr:["","T1","T6","T3"],
+ e:"\"provided that\" הוא תנאי. (3) מוחקת את התנאי ומכלילה. (2) מעבירה את האדם היחיד מההפעלה להרכבה. (4) מוסיפה \"only\"."},
+{lv:1,
+ t:"Unless the weather improves, the race will be postponed.",
+ o:["The race will be postponed even if the weather improves.",
+    "If the weather does not improve, the race will not take place as planned.",
+    "The race was postponed because of the weather.",
+    "The weather will improve, so the race will take place."],
+ a:1,tr:["T6","","T8","T1"],
+ e:"unless = if ... not. זה הציר של הפריט. (3) מעבירה לעבר ומציגה את הדחייה כעובדה. (4) הופכת את התנאי לקביעה."},
+{lv:1,
+ t:"Both of the proposed routes would require the removal of several hundred trees.",
+ o:["Several hundred trees would have to be removed whichever route is chosen.",
+    "One of the two routes would require removing several hundred trees.",
+    "Several hundred trees were removed to build the two routes.",
+    "The two routes differ in the number of trees that would have to be removed."],
+ a:0,tr:["","T7","T8","T1"],
+ e:"\"Both\" פירושו שהתנאי חל על שתיהן. (2) מכסה רק חלק. (3) משנה זמן. (4) טוענת להבדל, בעוד המקור טוען לזהות."},
+/* ---------- רמה 2 ---------- */
+{lv:2,
+ t:"Although hippopotamuses are generally docile when properly trained, they can become extremely dangerous if startled.",
+ o:["Hippopotamuses are docile because they are properly trained, and dangerous when they are not.",
+    "A startled hippopotamus becomes dangerous, and a dangerous hippopotamus cannot be trained.",
+    "Hippopotamuses are the most dangerous of all trained animals when they are frightened.",
+    "Even a well-trained hippopotamus may become very dangerous when it is frightened."],
+ a:3,tr:["T9","T1","T5",""],
+ e:"תבנית ויתור קלאסית: אילוף אינו מבטל את הסכנה. (1) הופכת ויתור לסיבה. (2) מחליפה את היחס בין האילוף לסכנה. (3) מוסיפה דירוג-על (\"the most dangerous of all\") שאינו במקור. זהו הדפוס האופייני: כל מסיח נושא מלכודת מסוג אחר."},
+{lv:2,
+ t:"The gallery's collection was assembled almost entirely by a single family over four generations.",
+ o:["Four generations of a single family were needed to assemble the gallery's collection.",
+    "Almost the whole collection was put together by one family, over a period of four generations.",
+    "The gallery was founded by a family that collected art for four generations.",
+    "Members of one family contributed most of the works in the gallery, which they had collected over four generations."],
+ a:1,tr:["T4","","T3","T4"],
+ e:"(1) משנה את הטענה מ\"נאסף על ידי\" ל\"נדרשו ארבעה דורות\" — טענת צורך, לא עובדה. (3) מוסיפה הקמה של הגלריה. (4) \"contributed most of the works\" אינו \"assembled the collection\", והיא מוסיפה שהם תרמו לגלריה קיימת."},
+{lv:2,
+ t:"The treaty was signed only after both sides had agreed to withdraw their forces from the disputed valley.",
+ o:["The withdrawal of forces from the valley preceded the signing of the treaty.",
+    "The treaty required both sides to withdraw their forces from the valley.",
+    "Both sides agreed to leave the valley once the treaty had been signed.",
+    "The two sides signed a treaty in order to end the dispute over the valley."],
+ a:0,tr:["","T4","T8","T3"],
+ e:"\"agreed to withdraw\" הוא הסכמה שקדמה לחתימה. (2) הופכת זאת לדרישה של ההסכם עצמו. (3) הופכת את סדר הזמנים. (4) מוסיפה מטרה."},
+{lv:2,
+ t:"Few economists would contest the claim that the reform reduced unemployment in the short term.",
+ o:["Most economists accept that the reform lowered unemployment for a while.",
+    "Economists rarely claim that the reform reduced unemployment.",
+    "The reform reduced unemployment permanently, as most economists agree.",
+    "Only a few economists believe that the reform reduced unemployment."],
+ a:0,tr:["","T1","T5","T1"],
+ e:"ליטוטס: \"few would contest\" = כמעט כולם מסכימים. (2) ו-(4) קוראות אותו כ\"מעטים טוענים\" — היפוך מוחלט. (3) מוחקת את \"in the short term\" ומחריפה ל-permanently."},
+{lv:2,
+ t:"The painter's early works are rarely exhibited, not because they are of poor quality, but because so few of them survive.",
+ o:["The painter's early works are seldom shown, since most of them no longer exist.",
+    "The painter's early works are of poor quality, which is why they are rarely exhibited.",
+    "Few of the painter's early works have survived, and those that have are of poor quality.",
+    "The painter's early works are rarely exhibited and are considered inferior to his later ones."],
+ a:0,tr:["","T1","T3","T3"],
+ e:"המבנה \"not because X but because Y\" דוחה במפורש הסבר אחד ומאשר אחר. (2) בוחרת דווקא את ההסבר שנדחה. (3) ו-(4) מחזירות את טענת האיכות הירודה מהדלת האחורית."},
+{lv:2,
+ t:"Had the city's drainage system been enlarged in the 1970s, the flooding of 2019 might have been far less severe.",
+ o:["The drainage system was enlarged in the 1970s, which made the 2019 flooding less severe.",
+    "Because the drainage system was not enlarged in the 1970s, the 2019 flooding was certain to be severe.",
+    "The 2019 flooding would probably have caused less damage if the drainage system had been expanded decades earlier.",
+    "Enlarging the drainage system in the 1970s would have prevented the flooding of 2019."],
+ a:2,tr:["T1","T5","","T5"],
+ e:"תנאי בטל מהופך (type 3) בלי if. (1) הופכת את ההיפותטי לעובדה. (2) מחליפה \"might\" ב-\"certain\". (4) מחריפה מ\"פחות חמורה\" ל\"היתה נמנעת\"."},
+{lv:2,
+ t:"The institute's funding comes not from the state but from private donations, which fluctuate from year to year.",
+ o:["State funding of the institute varies from year to year, unlike private donations.",
+    "The institute is financed by private donors, and the sums involved are not stable.",
+    "The institute receives money from both the state and private donors.",
+    "Private donations to the institute have fallen in recent years."],
+ a:1,tr:["T1","","T7","T3"],
+ e:"(1) מצמידה את התנודתיות למקור הלא נכון. (3) מתעלמת מ-\"not from the state\". (4) מוסיפה כיוון מגמה — תנודתיות אינה ירידה."},
+{lv:2,
+ t:"Analysts attribute the airline's recovery less to the new management than to the sharp fall in fuel prices.",
+ o:["According to analysts, cheaper fuel did more for the airline's recovery than its new management did.",
+    "Analysts believe the new management brought about the airline's recovery by cutting fuel costs.",
+    "The airline recovered because fuel prices fell, and not because of its management at all.",
+    "Analysts claim that the airline's new management lowered fuel prices."],
+ a:0,tr:["","T1","T5","T1"],
+ e:"\"less A than B\" הוא דירוג יחסי, לא שלילה מוחלטת. (3) הופכת אותו ל\"כלל לא\" — החרפה. (2) ו-(4) הופכות את התפקידים בין ההנהלה למחירי הדלק."},
+{lv:2,
+ t:"The law requires that every new building be inspected before it is occupied.",
+ o:["Every new building must undergo inspection prior to being lived in.",
+    "The law recommends inspecting new buildings before people move into them.",
+    "New buildings are inspected after their first occupants move in.",
+    "Buildings that have been inspected may be occupied by anyone."],
+ a:0,tr:["","T5","T8","T4"],
+ e:"(2) מחלישה \"requires\" ל-\"recommends\". (3) הופכת את סדר הזמנים. (4) נכונה אולי אך אינה אותו מידע. שימו לב למבנה הסובז'ונקטיב \"that every new building be inspected\"."},
+{lv:2,
+ t:"The virus spreads easily among birds but is almost never transmitted to humans.",
+ o:["The virus is transmitted to humans only by birds.",
+    "Humans are rarely infected by the virus, which moves readily between birds.",
+    "Birds and humans are equally likely to be infected by the virus.",
+    "The virus cannot be transmitted from birds to humans."],
+ a:1,tr:["T4","","T1","T5"],
+ e:"(4) הופכת \"almost never\" ל\"never\" — מלכודת עוצמה קלאסית. (1) משנה את כיוון ההדבקה לטענה אחרת. (3) מבטלת את ההבדל שעליו בנוי המשפט."},
+{lv:2,
+ t:"The expedition failed to reach the summit, but it produced the first accurate map of the mountain's eastern face.",
+ o:["The expedition mapped the eastern face accurately, although it did not reach the top.",
+    "The expedition reached the summit and mapped the eastern face for the first time.",
+    "The expedition's only purpose was to map the mountain's eastern face.",
+    "The first accurate map of the mountain was made after the summit had been reached."],
+ a:0,tr:["","T1","T3","T8"],
+ e:"ניגוד בין כישלון להישג. (2) מוחקת את הכישלון. (3) מוסיפה טענה על מטרת המשלחת. (4) הופכת את סדר האירועים."},
+{lv:2,
+ t:"Nearly half of the species recorded in the survey had not been documented in the region before.",
+ o:["About 50 percent of the species found were new to the region's records.",
+    "Half of the species in the region were recorded for the first time.",
+    "The survey recorded nearly twice as many species as any earlier study.",
+    "Most of the species in the survey were already known in the region."],
+ a:0,tr:["","T5","T3","T1"],
+ e:"(2) מרחיבה מ\"מהמינים שנרשמו בסקר\" ל\"מהמינים באזור\" — הכללה. (3) ממציאה השוואה כמותית. (4) הופכת את הממצא."},
+{lv:2,
+ t:"The composer destroyed most of his early manuscripts, apparently because he considered them imitative.",
+ o:["The composer's early manuscripts were imitative, and so he destroyed them all.",
+    "It seems that the composer destroyed most of his early manuscripts because he thought they lacked originality.",
+    "The composer destroyed his early manuscripts after critics called them imitative.",
+    "Most of the composer's early manuscripts were lost, and those that survive are imitative."],
+ a:1,tr:["T5","","T3","T4"],
+ e:"\"apparently\" הוא גידור — \"it seems\". (1) מוחקת אותו וגם הופכת most ל-all. (3) מוסיפה מבקרים. (4) מחליפה \"destroyed\" ב\"lost\"."},
+{lv:2,
+ t:"The reform benefited large farms considerably, while leaving the position of smallholders essentially unchanged.",
+ o:["Smallholders gained little from the reform, which was of substantial benefit to large farms.",
+    "Both large farms and smallholders benefited from the reform, though to different degrees.",
+    "The reform harmed smallholders in order to benefit large farms.",
+    "Large farms benefited from the reform because smallholders did not oppose it."],
+ a:0,tr:["","T5","T5","T3"],
+ e:"\"essentially unchanged\" אינו \"נפגעו\" ואינו \"הרוויחו מעט\". (2) מייחסת תועלת גם לקטנים. (3) מוסיפה נזק. (4) ממציאה סיבתיות."},
+/* ---------- רמה 3 ---------- */
+{lv:3,
+ t:"Notwithstanding the acclaim his later novels received, it was the early stories that established the reputation on which that acclaim rested.",
+ o:["His later novels were praised because his early stories had already made him famous.",
+    "His early stories were more highly acclaimed than the novels he wrote later.",
+    "The praise given to his later novels depended on a reputation built by the early stories, however celebrated those novels were.",
+    "Although his early stories were praised, his reputation came from his later novels."],
+ a:2,tr:["T4","T4","","T1"],
+ e:"המשפט אומר שני דברים: הרומנים זכו לשבחים, והמוניטין שעליו נשענו השבחים נבנה בסיפורים. (1) מצמצמת ומהפכת את הניסוח. (2) משווה עוצמת שבחים — השוואה שלא נטענה. (4) מחליפה את התפקידים בין המוקדם למאוחר."},
+{lv:3,
+ t:"That the technique is now used in every major laboratory should not obscure the fact that it was dismissed as unworkable for almost a decade.",
+ o:["The technique was dismissed as unworkable for a decade, and is therefore still not used in every laboratory.",
+    "Although the technique is used everywhere today, it was rejected as impractical for nearly ten years.",
+    "Laboratories that once rejected the technique now use it because it has been improved.",
+    "The technique's present popularity proves that those who dismissed it were wrong."],
+ a:1,tr:["T1","","T3","T4"],
+ e:"\"should not obscure the fact that\" הוא דרך לומר: למרות א', זכרו את ב'. (1) סותרת את הרישא. (3) מוסיפה שיפור. (4) מוסיפה טענת הוכחה."},
+{lv:3,
+ t:"Irrespective of how the vote goes, the committee will have to reconvene before the end of the month.",
+ o:["The committee will meet again this month only if the vote goes a certain way.",
+    "The outcome of the vote will determine when the committee reconvenes.",
+    "The committee must meet again before the month ends, whatever the result of the vote.",
+    "The committee will reconvene after the vote has been held."],
+ a:2,tr:["T6","T1","","T4"],
+ e:"\"Irrespective of\" מנתק את התוצאה מהתנאי. (1) ו-(2) מחזירות תלות בתוצאה. (4) קובעת סדר זמנים שלא נטען."},
+{lv:3,
+ t:"The higher the altitude at which the seeds are collected, the more resistant to frost the resulting plants prove to be.",
+ o:["Plants grown from seeds collected at great altitude are more frost-resistant than those grown from seeds collected lower down.",
+    "Seeds collected at high altitude produce plants that resist frost, while those collected low down do not.",
+    "Frost resistance in plants increases the altitude at which their seeds can be collected.",
+    "The most frost-resistant plants are those grown at the highest altitudes."],
+ a:0,tr:["","T5","T2","T4"],
+ e:"מבנה קורלטיבי \"the more ... the more\" = קשר רציף. (2) הופכת אותו לדיכוטומיה. (3) הופכת את כיוון הסיבתיות. (4) מעבירה את הגובה מאיסוף הזרעים לגידול הצמחים."},
+{lv:3,
+ t:"It was not the scale of the earthquake but the city's building regulations that accounted for the relatively small number of casualties.",
+ o:["The earthquake was relatively small, and the city's building regulations kept casualties low.",
+    "The low casualty figures are explained by the city's building regulations rather than by the earthquake's size.",
+    "The city's building regulations were designed to reduce casualties in earthquakes of this scale.",
+    "The earthquake caused few casualties because it was smaller than expected."],
+ a:1,tr:["T1","","T3","T1"],
+ e:"מבנה cleft: \"It was not A but B that...\". ההסבר הוא התקנות, לא עוצמת הרעש. (1) ו-(4) מחזירות את גודל הרעש כהסבר. (3) מוסיפה כוונת תכנון."},
+{lv:3,
+ t:"While the drug is effective against the bacterium in laboratory conditions, no trial has yet shown that it is of any benefit to patients.",
+ o:["The drug works on the bacterium in the laboratory, but it has not been proved to help patients.",
+    "The drug has been shown to help patients, although it is less effective in the laboratory.",
+    "Trials have shown that the drug is of no benefit to patients.",
+    "Because the drug works in the laboratory, it is expected to benefit patients."],
+ a:0,tr:["","T1","T5","T3"],
+ e:"המלכודת המרכזית: (3) הופכת \"לא הוכח שמועיל\" ל\"הוכח שאינו מועיל\" — שתי טענות שונות לגמרי. (2) מהפכת. (4) מוסיפה ציפייה."},
+{lv:3,
+ t:"The agreement obliges each government to reduce emissions by 2030, but provides no mechanism for enforcing the reduction.",
+ o:["Governments are required by the agreement to cut emissions by 2030, yet the agreement cannot compel them to do so.",
+    "The agreement recommends that governments reduce emissions by 2030, without saying how.",
+    "Since the agreement cannot be enforced, governments are not obliged to reduce emissions.",
+    "The agreement sets a 2030 deadline that most governments are unlikely to meet."],
+ a:0,tr:["","T5","T1","T3"],
+ e:"חובה ללא אכיפה — שני מרכיבים שחייבים להישמר. (2) מחלישה \"obliges\" ל-\"recommends\". (3) גוזרת מהעדר אכיפה שאין חובה — טעות לוגית. (4) מוסיפה תחזית."},
+{lv:3,
+ t:"Aside from a brief period in the 1930s, the party has been in opposition for almost the whole of its history.",
+ o:["The party has never held power except for a short time in the 1930s.",
+    "The party was in opposition throughout its history, including the 1930s.",
+    "The party governed during the 1930s and has been in opposition ever since.",
+    "For most of its history the party has been in opposition, apart from the 1930s, when it was divided."],
+ a:0,tr:["","T1","T3","T3"],
+ e:"\"Aside from X\" מחריג את X. (2) מבטלת את ההחרגה. (3) מוסיפה שהמפלגה שלטה ומקבעת רצף שלא נטען. (4) מוסיפה פילוג."},
+{lv:3,
+ t:"Dickens's influence on the Victorian novel was matched, if not exceeded, by that of Thackeray.",
+ o:["Thackeray influenced the Victorian novel at least as much as Dickens did.",
+    "Dickens had a greater influence on the Victorian novel than Thackeray.",
+    "Thackeray's influence on the Victorian novel exceeded that of Dickens.",
+    "Dickens and Thackeray had exactly the same influence on the Victorian novel."],
+ a:0,tr:["","T1","T5","T5"],
+ e:"\"matched, if not exceeded\" = לפחות שווה, אולי יותר. (3) מחליטה לטובת האפשרות החזקה. (4) מקבעת שוויון מדויק. (2) הופכת. פריט שכולו דיוק בעוצמת ההשוואה."},
+{lv:3,
+ t:"The settlement could not have survived the winter of 1609 had a relief ship not arrived in the spring.",
+ o:["A relief ship arrived in the spring, and without it the settlement would not have survived that winter.",
+    "The settlement survived the winter of 1609 because a relief ship arrived before it began.",
+    "The relief ship that arrived in the spring of 1609 saved the settlement from a harsh winter.",
+    "Had no relief ship arrived, the settlement would have been abandoned in the spring of 1609."],
+ a:0,tr:["","T8","T3","T4"],
+ e:"תנאי בטל מהופך (had ... not). (2) מקדימה את הספינה לפני החורף. (3) מוסיפה שהחורף היה קשה. (4) מחליפה \"לא היה שורד\" ב\"היה ננטש\"."},
+{lv:3,
+ t:"What distinguishes the second edition is not the new material it contains but the thoroughness with which the original text was revised.",
+ o:["The second edition is notable above all for how carefully the original text was rewritten, rather than for its new material.",
+    "The second edition contains no new material, only a revised version of the original text.",
+    "The new material in the second edition is more important than the revisions to the original text.",
+    "Both the new material and the revisions make the second edition superior to the first."],
+ a:0,tr:["","T6","T1","T3"],
+ e:"\"not A but B\" מדרג בין שני דברים הקיימים שניהם. (2) מסיקה שאין חומר חדש כלל. (3) הופכת את הדירוג. (4) מוסיפה שיפוט ערך ביחס למהדורה הראשונה."},
+{lv:3,
+ t:"Although it is widely believed that the practice originated in Persia, the earliest unambiguous evidence for it comes from Egypt.",
+ o:["The practice began in Egypt, as most scholars now believe.",
+    "The practice is thought to have begun in Persia, but the first clear evidence of it is Egyptian.",
+    "There is no evidence that the practice originated in Persia rather than in Egypt.",
+    "Evidence from Egypt proves that the practice did not begin in Persia."],
+ a:1,tr:["T1","","T4","T5"],
+ e:"ראיה מוקדמת אינה הוכחת מקור. (4) עושה בדיוק את הקפיצה הזו. (1) הופכת את האמונה הרווחת. (3) טענה שונה: המשפט אינו אומר שאין ראיות פרסיות."},
+{lv:3,
+ t:"Not until the archive was catalogued in 1998 did scholars realize how much of the correspondence had been destroyed.",
+ o:["Scholars learned the extent of the destruction of the correspondence only when the archive was catalogued in 1998.",
+    "The correspondence was destroyed in 1998, when the archive was catalogued.",
+    "Scholars catalogued the archive in 1998 in order to discover how much had been destroyed.",
+    "Before 1998 scholars knew that the correspondence had been destroyed, but not why."],
+ a:0,tr:["","T8","T3","T4"],
+ e:"היפוך שלילי: \"Not until X did Y\" = רק כש-X קרה, Y. (2) הופכת את הקטלוג למועד ההשמדה. (3) מוסיפה כוונה. (4) משנה את מה שלא היה ידוע."},
+{lv:3,
+ t:"The success of the programme depended less on its budget, which was modest, than on the willingness of local authorities to cooperate.",
+ o:["The programme succeeded mainly because local authorities were prepared to cooperate, and not because it was well funded.",
+    "The programme had a modest budget, which is why local authorities were willing to cooperate.",
+    "Local authorities cooperated with the programme because its budget was small.",
+    "Had the programme's budget been larger, local authorities would have cooperated more readily."],
+ a:0,tr:["","T2","T2","T3"],
+ e:"\"which was modest\" הוא פסוקית לוואי — עובדת אגב על התקציב, לא הסיבה לשיתוף הפעולה. (2) ו-(3) הופכות אותה לסיבה. (4) ממציאה תנאי בטל."},
+{lv:3,
+ t:"The court ruled that the company was liable for the damage, irrespective of whether it had known of the defect.",
+ o:["The company was found liable, and its knowledge of the defect made no difference to that ruling.",
+    "The court found the company liable because it had known of the defect.",
+    "The company would not have been liable had it not known of the defect.",
+    "The court could not determine whether the company had known of the defect."],
+ a:0,tr:["","T3","T6","T4"],
+ e:"\"irrespective of whether\" מנתק את האחריות מן הידיעה. (2) ו-(3) מחזירות את הידיעה כתנאי. (4) טוענת שבית המשפט לא הכריע — המשפט אומר שזה לא רלוונטי."},
+{lv:3,
+ t:"A larger sample would not necessarily have produced a different result, though it would have made the finding more reliable.",
+ o:["A bigger sample would have given the same result, but with greater confidence.",
+    "With a larger sample the result might well have been the same, and the finding would have been more dependable.",
+    "A larger sample would have changed the result and made it more reliable.",
+    "The finding is unreliable because the sample was too small to produce a valid result."],
+ a:1,tr:["T5","","T1","T5"],
+ e:"\"would not necessarily have\" הוא גידור כפול: ייתכן שכן, ייתכן שלא. (1) מקבעת תוצאה זהה בוודאות. (3) הופכת. (4) מחריפה מ\"פחות אמין\" ל\"בלתי תקף\"."},
+{lv:3,
+ t:"The policy was abandoned in 1974, not because it had failed, but because the government that introduced it had fallen.",
+ o:["The policy was dropped in 1974 following the fall of the government that had introduced it, rather than because it had not worked.",
+    "The policy failed, and the government that introduced it fell in 1974.",
+    "The government fell in 1974 because its policy had been abandoned.",
+    "The policy was abandoned in 1974 because it had proved unsuccessful."],
+ a:0,tr:["","T1","T2","T1"],
+ e:"המבנה דוחה הסבר אחד במפורש. (2) ו-(4) מאמצות דווקא את ההסבר שנדחה. (3) הופכת את כיוון הסיבתיות."},
+{lv:3,
+ t:"Virtually no trace of the original settlement survives above ground, although its street plan can still be made out from the air.",
+ o:["Almost nothing of the original settlement is visible on the ground, yet its layout of streets is still discernible from above.",
+    "No trace of the original settlement survives, either on the ground or from the air.",
+    "The street plan of the original settlement has been reconstructed from aerial photographs taken before it was destroyed.",
+    "Although nothing survives above ground, the settlement's buildings can still be seen from the air."],
+ a:0,tr:["","T1","T3","T5"],
+ e:"\"Virtually no trace\" אינו \"no trace\" — ו-(2) גם מוחקת את החלק השני. (3) מוסיפה צילומים מלפני ההרס. (4) מחליפה \"street plan\" ב\"buildings\"."}
+];
+
+</script>
+<script>
+/* הבנת הנקרא — Reading Comprehension
+   קטעים מקוריים שנכתבו לפי המפרט שנמדד מהמדריכים הרשמיים:
+   ~280-320 מילים, 3-4 פסקאות, מספור שורות כל 5, 5 שאלות, 4 מסיחים,
+   והשאלות מסודרות לפי סדר הופעת הנושאים בקטע.
+   qt: סוג השאלה (לתצוגה ולסטטיסטיקה) */
+window.RC = [
+{
+ id:"rc1", lv:1, topic:"מדע פופולרי / פסיכולוגיה",
+ title:"Contagious Yawning",
+ lines:[
+ "Everyone knows that yawning is contagious. See someone yawn across a",
+ "room, read the word \"yawn\" on a page, and within seconds your own jaw",
+ "begins to stretch. What is less widely known is that the effect is not",
+ "limited to a single species. In a study published in 2008, researchers at",
+ "the University of London showed that domestic dogs yawn when they see a",
+ "human yawn, and that they do so far more often than when they see the",
+ "same person simply open and close his mouth. Twenty-one of the twenty-nine",
+ "dogs in the study yawned at least once during the experiment.",
+ "",
+ "The finding attracted attention because contagious yawning has long been",
+ "treated as a marker of empathy. In humans it appears at around the age of",
+ "four, which is also when children begin to recognize that other people",
+ "have thoughts of their own. People who score high on tests of emotional",
+ "sensitivity catch yawns more readily, and those on the autistic spectrum",
+ "catch them less readily. If dogs catch yawns from humans, the argument",
+ "ran, they may possess some rudimentary ability to read human states of",
+ "mind — an ability that would have been useful during the long history of",
+ "their domestication.",
+ "",
+ "Not everyone was convinced. Several teams tried to repeat the experiment",
+ "and failed. One group found that the dogs in its sample yawned no more at",
+ "a yawning stranger than at a yawning video of another dog, while another",
+ "reported that the effect disappeared entirely once the animals had grown",
+ "used to the laboratory. Critics also pointed out that yawning is a",
+ "response to mild stress as well as to boredom, and that a dog watching an",
+ "unfamiliar person perform an unfamiliar action might be yawning out of",
+ "unease rather than fellow feeling. Two decades later the question remains",
+ "open. What the dispute has established beyond doubt is how difficult it",
+ "is to read an animal's inner life from a single, simple behaviour."
+ ],
+ qs:[
+ {qt:"detail",
+  t:"According to the first paragraph, the dogs in the 2008 study yawned -",
+  o:["more at a yawning person than at a person moving his mouth",
+     "only when they were watching other dogs",
+     "more often than the humans who were tested with them",
+     "whenever the word \"yawn\" was spoken to them"],
+  a:0,
+  e:"שורות 5-7 קובעות בדיוק את ההשוואה: פיהוק אנושי מול פתיחה וסגירה של הפה. (2) מגיעה מפסקה אחרת לגמרי. (3) ו-(4) אינן בטקסט כלל."},
+ {qt:"purpose-para",
+  t:"The main purpose of the second paragraph is to explain -",
+  o:["how researchers measure emotional sensitivity in children",
+     "why the finding about dogs was considered important",
+     "when human children first begin to yawn",
+     "how dogs were domesticated"],
+  a:1,
+  e:"הפסקה נפתחת ב-\"The finding attracted attention because\" — כל תפקידה הוא להסביר מדוע הממצא חשוב. (1) ו-(3) הן פרטים בתוך הפסקה ולא תפקידה; (4) מוזכר במשפט אחד בלבד."},
+ {qt:"inference",
+  t:"It can be inferred from the second paragraph that children under the age of four -",
+  o:["yawn more frequently than older children",
+     "are not usually tested for emotional sensitivity",
+     "do not catch yawns from the people around them",
+     "cannot recognize the faces of their parents"],
+  a:2,
+  e:"אם התופעה \"appears at around the age of four\", אז לפני כן אינה קיימת. זהו צעד קטן אחד מעבר לטקסט — בדיוק מה ששאלת היסק דורשת. (1) ו-(4) מצריכות ידע חיצוני."},
+ {qt:"vocab",
+  t:"In line 27, \"unease\" could be replaced by -",
+  o:["exhaustion","discomfort","curiosity","affection"],
+  a:1,
+  e:"המשפט מעמיד את \"unease\" מול \"fellow feeling\" ומקשר אותו ל-\"mild stress\" שבשורה 26. אי-נוחות היא ההחלפה היחידה ששומרת על הניגוד הזה."},
+ {qt:"title",
+  t:"A good title for the text would be -",
+  o:["Why Dogs Yawn When They Are Bored",
+     "Empathy in Domestic Animals: The Evidence",
+     "A Contested Clue to What Dogs Understand",
+     "How Yawning Spreads Through a Crowd"],
+  a:2,
+  e:"הקטע כולו בנוי כמחלוקת שלא הוכרעה: ממצא, פרשנות, הפרכות, ושאלה פתוחה. (2) מבטיחה ראיות חד-משמעיות שהקטע דווקא שולל. (1) ו-(4) הן תת-נושאים של פסקה אחת."}
+ ]
+},
+{
+ id:"rc2", lv:1, topic:"היסטוריה של הטכנולוגיה",
+ title:"The Safety Elevator",
+ lines:[
+ "Elevators are older than most people assume. Hoists worked by animals or",
+ "by hand were lifting cargo in Roman mines, and by the 1840s steam-driven",
+ "platforms were common in British factories. What did not exist was an",
+ "elevator that anyone would willingly ride. The ropes were made of hemp,",
+ "they frayed invisibly from the inside, and when one broke the platform",
+ "fell the full height of the shaft. Freight could be replaced; passengers",
+ "could not. For this reason the buildings of the 1840s remained low, and",
+ "the upper floors of those that were tall were rented cheaply to tenants",
+ "who had no choice.",
+ "",
+ "The man who changed this was not an inventor of elevators but a mechanic",
+ "named Elisha Otis, who had been asked to clear out a disused factory. The",
+ "device he built to lift debris included a simple addition: a wagon spring",
+ "attached to the top of the platform, held under tension by the weight of",
+ "the hoisting rope. If the rope went slack — which is what happens the",
+ "instant it snaps — the spring expanded and drove two iron bars into",
+ "notched rails on either side of the shaft. The platform stopped where it",
+ "was. Otis did not consider the mechanism particularly interesting and",
+ "sold only a handful in three years.",
+ "",
+ "What sold it was theatre. At the New York Crystal Palace exhibition of",
+ "1854, Otis had himself hoisted high above the crowd on an open platform",
+ "and ordered an assistant to cut the rope with an axe. The platform",
+ "dropped a few inches and held. Orders followed, and within five years the",
+ "company was selling elevators faster than it could build them. The",
+ "consequence was not merely a safer ride. Once an upper floor could be",
+ "reached without effort or fear, it became the most desirable address in",
+ "the building rather than the least, and architects were free to design",
+ "upward. The skyscraper was made possible less by steel than by a spring."
+ ],
+ qs:[
+ {qt:"detail",
+  t:"According to the first paragraph, the upper floors of tall buildings in the 1840s were -",
+  o:["reserved for the owners of the building",
+     "used only for storing freight",
+     "let at low rents",
+     "reached by steam-driven platforms"],
+  a:2,
+  e:"שורות 7-9 אומרות במפורש \"rented cheaply to tenants who had no choice\". (4) מערבבת מידע מפסקה אחרת — המשטחים הופעלו בבתי חרושת, לא בבניינים אלה."},
+ {qt:"function",
+  t:"The author mentions Roman mines (line 2) in order to -",
+  o:["show that the problem Otis solved was not the lifting itself",
+     "explain how hemp ropes were first produced",
+     "compare Roman engineering with British engineering",
+     "describe the origins of the modern factory"],
+  a:0,
+  e:"זו שאלת תפקיד רטורי, לא תוכן. אזכור המכרות משרת את המשפט \"Elevators are older than most people assume\" ומוביל אל \"What did not exist was an elevator that anyone would willingly ride\" — כלומר הבעיה לא הייתה ההרמה אלא הבטיחות."},
+ {qt:"detail",
+  t:"The spring in Otis's device was held in place by -",
+  o:["the weight of the load on the platform",
+     "two iron bars fixed to the rails",
+     "the tension of the hoisting rope",
+     "an assistant standing beside the shaft"],
+  a:2,
+  e:"שורות 13-14: \"held under tension by the weight of the hoisting rope\". שימו לב ש-(2) הופכת את הכיוון — המוטות הם מה שהקפיץ מפעיל, לא מה שמחזיק אותו."},
+ {qt:"inference",
+  t:"It can be understood from the last paragraph that before 1854 the mechanism -",
+  o:["had never been tested in public",
+     "was known to be unreliable",
+     "was used mainly for passengers",
+     "had been rejected by the exhibition's organizers"],
+  a:0,
+  e:"הפסקה פותחת ב-\"What sold it was theatre\" ומתארת הדגמה פומבית שלאחריה הגיעו ההזמנות; בשילוב עם \"sold only a handful in three years\" בשורה 19 נובע שההמחשה הפומבית היא החידוש. (2) סותרת את הקטע."},
+ {qt:"main-idea",
+  t:"The main point of the text is that -",
+  o:["Elisha Otis invented the first working elevator",
+     "a small safety device, publicly demonstrated, changed how cities were built",
+     "steel construction made tall buildings possible",
+     "exhibitions were an important form of advertising in the 1850s"],
+  a:1,
+  e:"המשפט האחרון מנסח זאת: \"made possible less by steel than by a spring\". (1) סותר את שורה 10 במפורש; (3) הוא בדיוק מה שהקטע ממעיט בערכו; (4) נכון אך מכסה פסקה אחת בלבד."}
+ ]
+},
+{
+ id:"rc3", lv:2, topic:"ארכיאולוגיה / הנדסה עתיקה",
+ title:"The Water of Petra",
+ lines:[
+ "Petra receives about 150 millimetres of rain a year, almost all of it in",
+ "winter storms that arrive as flash floods and vanish within hours. At its",
+ "height the city supported perhaps twenty thousand people, along with the",
+ "caravans that passed through it. How the Nabataeans managed this has",
+ "occupied engineers rather more than it has historians, and the answer",
+ "turns out to have little to do with the monuments for which the site is",
+ "famous.",
+ "",
+ "Surveys carried out since the 1990s have identified more than two hundred",
+ "cisterns cut into the rock, several dozen kilometres of channel, and a",
+ "network of ceramic pipes whose internal diameter varies by less than a",
+ "centimetre along its length. The uniformity matters. A pipe of constant",
+ "bore carries water at a constant velocity, and the Nabataeans appear to",
+ "have calculated the gradients needed to keep the flow just below the",
+ "speed at which air is drawn in and the pipe begins to hammer itself",
+ "apart. Settling basins were placed at intervals to drop out sediment",
+ "before it could block the line. None of this is visible from the valley",
+ "floor, which is one reason it was overlooked for so long.",
+ "",
+ "The system was designed for storms rather than for rivers. Dams diverted",
+ "floodwater away from the narrow gorge that formed the city's entrance and",
+ "into reservoirs on the plateau above, where it could be drawn on through",
+ "the dry season. This made the Nabataeans unusually independent of their",
+ "neighbours, and it has been argued that their long resistance to annexation",
+ "owed as much to their cisterns as to their position on the incense routes.",
+ "When Rome finally absorbed the kingdom in 106 CE, the engineering was",
+ "maintained for a time and then allowed to decay. An earthquake in 363 broke",
+ "several of the main channels. They were never repaired, and within two",
+ "centuries a city that had been built on the management of water was",
+ "abandoned to the desert that surrounds it."
+ ],
+ qs:[
+ {qt:"purpose-para",
+  t:"The main purpose of the first paragraph is to -",
+  o:["describe the monuments that made Petra famous",
+     "set out the problem that the rest of the text explains",
+     "compare Petra's climate with that of other desert cities",
+     "estimate the population of the ancient city"],
+  a:1,
+  e:"הפסקה מציגה פער: מעט מים מול עיר גדולה, ומסתיימת בשאלה \"How the Nabataeans managed this\". זהו תפקידה — הצבת הבעיה. (1) ו-(4) הם פרטים בתוכה."},
+ {qt:"detail",
+  t:"According to the second paragraph, the ceramic pipes are remarkable because of -",
+  o:["the distance they cover",
+     "the material from which they were made",
+     "the consistency of their internal width",
+     "the depth at which they were buried"],
+  a:2,
+  e:"שורות 10-11: \"whose internal diameter varies by less than a centimetre\", ומיד אחר כך \"The uniformity matters\". זו שאלת איתור קלאסית — מצאו את המשפט והתשובה היא ניסוח מחדש שלו."},
+ {qt:"inference",
+  t:"It can be inferred that water moving too quickly through the pipes would have -",
+  o:["damaged the pipes themselves",
+     "carried more sediment into the cisterns",
+     "evaporated before reaching the city",
+     "required a steeper gradient"],
+  a:0,
+  e:"שורות 13-15 מסבירות שמעל מהירות מסוימת נשאב אוויר פנימה והצינור \"begins to hammer itself apart\". (4) הופכת את הכיוון: שיפוע תלול יותר הוא הסיבה למהירות, לא התוצאה."},
+ {qt:"function",
+  t:"The writer mentions the incense routes (line 25) in order to -",
+  o:["explain why Rome wanted to annex the kingdom",
+     "name the second of two explanations for Nabataean independence",
+     "show how the caravans were supplied with water",
+     "date the construction of the reservoirs"],
+  a:1,
+  e:"המשפט בנוי כהשוואה: \"owed as much to their cisterns as to their position on the incense routes\" — שני הסברים, והמסלולים הם ההסבר המוכר שהקטע מציב מולו את המים."},
+ {qt:"not",
+  t:"According to the last paragraph, which of the following did NOT happen after 106 CE?",
+  o:["The engineering was kept up for a period.",
+     "An earthquake damaged some of the main channels.",
+     "The broken channels were rebuilt.",
+     "The city was eventually abandoned."],
+  a:2,
+  e:"שאלת NOT: אמתו את שלוש האפשרויות הנתמכות וסמנו אותן. (1) שורות 25-26, (2) שורות 26-27, (4) שורות 28-30. נותרה (3) — והקטע אומר במפורש \"They were never repaired\". זכרו להקיף את המילה NOT, היא אינה מודגשת במבחן האמיתי."}
+ ]
+},
+{
+ id:"rc4", lv:2, topic:"מדעי החברה",
+ title:"Too Many Visitors",
+ lines:[
+ "In 1950 Venice had about 175,000 permanent residents. Today it has fewer",
+ "than 50,000, and receives roughly thirty million visitors a year. The",
+ "arithmetic of this is easier to state than to solve. A visitor who stays",
+ "one night spends, on average, several times what a day-tripper spends,",
+ "but day-trippers outnumber overnight guests by more than two to one, and",
+ "they arrive in the same few hours, through the same two entry points,",
+ "and walk the same half-kilometre of street.",
+ "",
+ "The costs of this fall unevenly. Rubbish collection, policing and the",
+ "maintenance of bridges and pavements are paid for out of a municipal",
+ "budget funded largely by residents, while the revenue from visitors goes",
+ "mostly to private businesses, many of them registered elsewhere. Housing",
+ "follows the same pattern: an apartment let to tourists for a week earns",
+ "what an apartment let to a family earns in a month, so landlords convert,",
+ "rents rise, and the residents on whom the municipal budget depends leave.",
+ "Each departure makes the next one more likely, because the schools,",
+ "clinics and food shops that make a city liveable close once there are not",
+ "enough people to use them.",
+ "",
+ "Venice's response, after years of argument, was a booking system: on the",
+ "busiest days of the year, day-trippers must reserve a slot in advance and",
+ "pay a small fee. Early figures suggest that it has raised money and",
+ "produced better data on who comes and when, but that it has barely",
+ "changed the number of people in the street. Five euros is not a",
+ "deterrent to someone who has already paid for a flight. Bhutan, which",
+ "charges every visitor a daily fee of a hundred dollars or more, has held",
+ "its numbers down for decades, but it is a country with a border and a",
+ "visa system, not a district of a larger city that anyone may enter. The",
+ "difficulty is not that no one knows how to reduce visitor numbers. It is",
+ "that the tools which work belong to states, and the problem belongs to",
+ "cities."
+ ],
+ qs:[
+ {qt:"detail",
+  t:"According to the first paragraph, day-trippers -",
+  o:["spend more in total than overnight visitors do",
+     "are more numerous than overnight visitors",
+     "stay for an average of one night",
+     "arrive through more entry points than other visitors"],
+  a:1,
+  e:"שורות 5-6: \"day-trippers outnumber overnight guests by more than two to one\". (1) היא בדיוק המלכודת — הקטע אומר שהם מוציאים פחות לאדם, ואינו מחשב סך הכול."},
+ {qt:"purpose-para",
+  t:"The main purpose of the second paragraph is to show that -",
+  o:["tourism is less profitable than it appears",
+     "those who pay the costs of tourism are not those who collect its benefits",
+     "housing in Venice has become too expensive to build",
+     "municipal budgets should be funded by central government"],
+  a:1,
+  e:"הפסקה נפתחת ב-\"The costs of this fall unevenly\" ומפרטת מי משלם מול מי מרוויח. (1) נשמעת קרובה אך הקטע אינו טוען שהתיירות אינה רווחית, אלא שהרווח הולך למקום אחר. (4) היא המלצה שהקטע אינו מעלה."},
+ {qt:"inference",
+  t:"It can be understood from the second paragraph that the departure of residents -",
+  o:["is caused mainly by the noise that visitors make",
+     "tends to accelerate once it has begun",
+     "has been slowed by the conversion of apartments",
+     "began only after the booking system was introduced"],
+  a:1,
+  e:"שורות 15-17: \"Each departure makes the next one more likely\" ואחריו ההסבר על סגירת בתי ספר ומרפאות. זהו מעגל מתחזק. (3) הופכת את הכיוון; (4) סותרת את סדר הזמנים."},
+ {qt:"function",
+  t:"Bhutan is mentioned in the last paragraph because it -",
+  o:["has solved the problem in a way Venice cannot copy",
+     "charges its visitors the same fee that Venice charges",
+     "has a smaller population than Venice",
+     "abandoned its booking system after a few years"],
+  a:0,
+  e:"שוב שאלת תפקיד. בהוטן מובאת כניגוד שמסביר את מסקנת הקטע: \"the tools which work belong to states, and the problem belongs to cities\". (2) סותרת — מאה דולר מול חמישה אירו."},
+ {qt:"main-idea",
+  t:"The writer's main point in the text is that -",
+  o:["Venice should raise its entry fee to the level charged by Bhutan",
+     "mass tourism is destroying the historic centres of European cities",
+     "the measures that could limit visitor numbers are not available to a city",
+     "better data on visitors is the first step towards managing them"],
+  a:2,
+  e:"שני המשפטים האחרונים הם ניסוח ישיר של הנקודה. (1) היא פתרון שהקטע דווקא שולל; (2) רחבה מדי — הקטע עוסק במקרה אחד ובמנגנון אחד; (4) היא פרט מתוך הפסקה האחרונה."}
+ ]
+},
+{
+ id:"rc5", lv:3, topic:"ארכיאולוגיה / היסטוריה של המדע",
+ title:"The Antikythera Mechanism",
+ lines:[
+ "In 1901 sponge divers working off the island of Antikythera brought up",
+ "bronze statues, glassware and a shapeless lump of corroded metal about",
+ "the size of a shoebox. The statues went on display; the lump was",
+ "catalogued and forgotten. When it eventually split open in the museum",
+ "store, it was seen to contain the remains of more than thirty toothed",
+ "bronze gears. Nothing of the kind was known from the ancient world, and",
+ "for half a century the object was explained away: it was an astrolabe, it",
+ "was a later instrument that had fallen into an older wreck, it was a",
+ "forgery.",
+ "",
+ "The reinterpretation came from imaging rather than from excavation. In",
+ "1971 radiographs revealed gear trains buried inside the corrosion, and in",
+ "2005 a purpose-built scanner produced images detailed enough to count the",
+ "teeth on gears that cannot be seen at all. The counts are the evidence.",
+ "A wheel of 223 teeth can only have been cut by someone who knew that 223",
+ "lunar months make up the eclipse cycle that Babylonian astronomers had",
+ "recorded; a pairing of 127 and 32 reproduces the irregular motion of the",
+ "moon with an error of a few minutes of arc. The mechanism did not record",
+ "observations. It predicted them, for any date its user chose to set.",
+ "",
+ "What follows from this is uncomfortable for the conventional account of",
+ "ancient technology. A device of this precision is not a first attempt;",
+ "it implies a workshop tradition, trained craftsmen and earlier models",
+ "that have not survived. Yet no comparable object appears in the",
+ "archaeological record for another thousand years, and the written sources",
+ "that might explain the gap are almost silent — Cicero describes two such",
+ "machines in a single passage and then moves on, as though his readers",
+ "needed no further explanation. It is tempting to conclude that the",
+ "knowledge was lost. The more careful conclusion is that bronze was worth",
+ "melting down, and that what survives from antiquity is largely what no",
+ "one found a use for."
+ ],
+ qs:[
+ {qt:"detail",
+  t:"According to the first paragraph, the lump of metal was ignored for decades because -",
+  o:["it was thought to belong to a later period",
+     "it appeared to be worthless and was simply catalogued",
+     "the museum had no equipment capable of opening it",
+     "the divers did not report where they had found it"],
+  a:1,
+  e:"שורות 3-4: \"the lump was catalogued and forgotten\". שימו לב ש-(1) היא אחד ההסברים שהוצעו *אחרי* שנפתח, בשורות 7-8 — כלומר מידע מהמקום הלא נכון בפסקה."},
+ {qt:"purpose-para",
+  t:"The main purpose of the second paragraph is to explain -",
+  o:["how the mechanism was repaired",
+     "why Babylonian astronomy was more advanced than Greek astronomy",
+     "what made the new interpretation possible and what it rests on",
+     "how eclipse cycles are calculated today"],
+  a:2,
+  e:"הפסקה פותחת ב\"The reinterpretation came from imaging\" ומסתיימת ב\"The counts are the evidence\" — אמצעי וראיה. (2) מוסיפה השוואה שאינה בטקסט."},
+ {qt:"inference",
+  t:"It can be inferred that the gear with 223 teeth is significant because it shows that the maker -",
+  o:["had access to astronomical knowledge recorded elsewhere",
+     "was working from direct observation of eclipses",
+     "intended the device to be used for exactly 223 months",
+     "could cut gears more finely than later craftsmen could"],
+  a:0,
+  e:"223 הוא מספר החודשים במחזור הליקויים שתועד בבבל; מי שחתך גלגל כזה הכיר את הידע הזה. (2) סותרת את שורות 17-18 (\"did not record observations\"). היסק הוא צעד אחד — לא שניים."},
+ {qt:"vocab",
+  t:"In line 26, \"almost silent\" means that the written sources -",
+  o:["contradict the archaeological evidence",
+     "say very little about such devices",
+     "were written long after the mechanism was made",
+     "describe the devices without naming them"],
+  a:1,
+  e:"ההמשך מדגים זאת: קיקרו מתאר שתי מכונות במעבר אחד \"and then moves on\". זוהי מילה נפוצה במשמעות מושאלת — בדיוק הסוג ששאלות אוצר מילים בהקשר אוהבות."},
+ {qt:"applied",
+  t:"The last two sentences of the text suggest that -",
+  o:["most ancient bronze objects were destroyed in antiquity for their material",
+     "Cicero's account should be treated as unreliable",
+     "the knowledge behind the mechanism was certainly lost",
+     "further examples of the mechanism will probably be found"],
+  a:0,
+  e:"\"bronze was worth melting down\" + \"what survives is largely what no one found a use for\" — הסבר להיעדרות הממצאים. (3) היא דווקא המסקנה שהקטע מכנה \"tempting\" ודוחה לטובת זהירה ממנה."}
+ ]
+},
+{
+ id:"rc6", lv:3, topic:"היסטוריה של הרפואה",
+ title:"The Hands of the Physicians",
+ lines:[
+ "Between 1841 and 1846 the first obstetric clinic of the Vienna General",
+ "Hospital lost about one mother in ten to puerperal fever. The second",
+ "clinic, in the same building and admitting women on alternate days, lost",
+ "about one in twenty-five. Women knew the figures and begged to be sent to",
+ "the second clinic; some gave birth in the street rather than enter the",
+ "first. The difference was discussed openly and attributed to the climate",
+ "of the wards, to overcrowding, and to the embarrassment of being examined",
+ "by male students.",
+ "",
+ "Ignaz Semmelweis, an assistant in the first clinic, eliminated these",
+ "explanations one by one. The wards shared a roof and a ventilation",
+ "system; the second clinic was in fact more crowded. The only difference",
+ "he could not eliminate was the staff: the first clinic was taught by",
+ "medical students, the second by midwives. In 1847 a colleague cut his",
+ "finger during a post-mortem examination and died of an illness whose",
+ "course was indistinguishable from puerperal fever. Semmelweis concluded",
+ "that students were carrying something from the dissecting room to the",
+ "delivery room on their hands, and required them to wash in chlorinated",
+ "lime before every examination. Mortality in the first clinic fell below",
+ "that of the second within a year.",
+ "",
+ "The reception of this result is the part of the story usually told, and",
+ "it is usually told wrongly. Semmelweis was not ignored: his figures were",
+ "published, repeated in Britain, and in several hospitals acted upon. What",
+ "he could not supply was a reason. Germ theory was two decades away, and",
+ "an explanation that amounted to \"invisible matter on the hands of",
+ "physicians kills their patients\" asked doctors to accept both an unknown",
+ "mechanism and their own responsibility for thousands of deaths. He",
+ "offered the second without the first, and in increasingly furious",
+ "letters. The lesson drawn from his career is often that institutions",
+ "resist new evidence. A better one is that evidence without a mechanism",
+ "is very hard to act on, and that being right is not the same as being",
+ "persuasive."
+ ],
+ qs:[
+ {qt:"detail",
+  t:"According to the first paragraph, some women preferred to give birth in the street because -",
+  o:["the hospital refused to admit them on certain days",
+     "they were ashamed to be examined by male students",
+     "the death rate in the first clinic was known to be high",
+     "the second clinic was overcrowded"],
+  a:2,
+  e:"שורות 4-6: \"Women knew the figures and begged to be sent to the second clinic; some gave birth in the street\". (2) הוא אחד ההסברים שניתנו *לפער*, לא הסיבה שנשים ילדו ברחוב — מלכודת \"מהפסקה הלא נכונה\" בתוך אותה פסקה."},
+ {qt:"detail",
+  t:"The only difference between the two clinics that Semmelweis could not explain away was -",
+  o:["who taught and examined in them",
+     "the ventilation of the wards",
+     "the number of women admitted",
+     "the day of the week on which they admitted patients"],
+  a:0,
+  e:"שורות 11-13 מציינות זאת במפורש: סטודנטים לרפואה מול מיילדות. (2) ו-(3) הם בדיוק ההסברים שהוא כן שלל."},
+ {qt:"function",
+  t:"The death of Semmelweis's colleague (lines 13-15) is described in order to -",
+  o:["show how dangerous post-mortem examinations were",
+     "explain how he arrived at his hypothesis",
+     "date the introduction of chlorinated lime",
+     "illustrate the mortality rate in the first clinic"],
+  a:1,
+  e:"המשפט שאחריו פותח ב-\"Semmelweis concluded that\" — מותו של הקולגה הוא החוליה שהובילה למסקנה. זהו תפקידו הרטורי, גם אם (1) נכון עובדתית."},
+ {qt:"inference",
+  t:"It can be understood from the last paragraph that the main obstacle to Semmelweis's conclusion was that -",
+  o:["his figures could not be reproduced elsewhere",
+     "he published his results too late",
+     "he could not say why washing worked",
+     "British hospitals rejected his method"],
+  a:2,
+  e:"\"What he could not supply was a reason\", ואחריו \"Germ theory was two decades away\". שימו לב ש-(1) ו-(4) סותרות את שורות 22-23 — הממצאים כן חזרו ואומצו."},
+ {qt:"main-idea",
+  t:"The writer's purpose in the last paragraph is to -",
+  o:["correct the usual account of why Semmelweis failed to convince",
+     "argue that institutions always resist new evidence",
+     "praise the hospitals that adopted his method",
+     "describe the development of germ theory"],
+  a:0,
+  e:"הפסקה נפתחת ב-\"it is usually told wrongly\" ומסתיימת ב-\"A better one is...\". כל תפקידה הוא תיקון של הסיפור המקובל. (2) היא דווקא הגרסה שהקטע דוחה."}
+ ]
+}
+];
+
+</script>
+<script>
+/* אוצר מילים לאמירנ"ט — שלוש רמות.
+   מקור הבסיס: מילים שחולצו מאפשרויות התשובה בפרקי "השלמת משפטים" בספר ההכנה
+   הרשמי של "הפסיכומטרי של המדינה" (מאל"ו / campus.gov.il) + רשימות הכנה ישראליות.
+   אין רשימת מילים רשמית סגורה של מאל"ו — זו רשימת הכנה, לא רשימת בחינה. */
+window.VOCAB = [
+/* ===== רמה A — בסיס אקדמי ===== */
+{w:"accurate",he:"מדויק",lv:"A",ex:"The measurement was accurate to within one millimeter."},
+{w:"achieve",he:"להשיג",lv:"A",ex:"She achieved her goal after years of effort."},
+{w:"acquire",he:"לרכוש, להשיג",lv:"A",ex:"The museum acquired the painting in 1998."},
+{w:"adapt",he:"להסתגל, להתאים",lv:"A",ex:"Many insects adapt to new surroundings by changing their coloring."},
+{w:"affect",he:"להשפיע על",lv:"A",ex:"Teeth can be affected by disease."},
+{w:"aim",he:"מטרה; לכוון",lv:"A",ex:"The aim of the study was to reduce costs."},
+{w:"alter",he:"לשנות",lv:"A",ex:"The plan was altered at the last moment."},
+{w:"amount",he:"כמות",lv:"A",ex:"A large amount of data was collected."},
+{w:"ancient",he:"עתיק",lv:"A",ex:"The ancient city was buried under ash."},
+{w:"apply",he:"ליישם; להגיש בקשה",lv:"A",ex:"The rule applies to all students."},
+{w:"approach",he:"גישה; להתקרב",lv:"A",ex:"They tried a different approach to the problem."},
+{w:"appear",he:"להיראות, להופיע",lv:"A",ex:"The symptoms appear within two days."},
+{w:"avoid",he:"להימנע מ-",lv:"A",ex:"Drivers avoided the flooded road."},
+{w:"aware",he:"מודע",lv:"A",ex:"Few people were aware of the danger."},
+{w:"benefit",he:"תועלת; להפיק תועלת",lv:"A",ex:"Both sides benefited from the agreement."},
+{w:"brief",he:"קצר, תמציתי",lv:"A",ex:"He gave a brief explanation."},
+{w:"cause",he:"לגרום; סיבה",lv:"A",ex:"Smoke caused permanent damage to the lungs."},
+{w:"claim",he:"לטעון; טענה",lv:"A",ex:"Analysts claim that prices will fall."},
+{w:"clarify",he:"להבהיר",lv:"A",ex:"Punctuation marks clarify the meaning of written language."},
+{w:"common",he:"נפוץ, שכיח",lv:"A",ex:"Colon cancer is the second most common type among women."},
+{w:"compare",he:"להשוות",lv:"A",ex:"The first paragraph compares two species."},
+{w:"concern",he:"דאגה; לנגוע ל-",lv:"A",ex:"The report raised a serious concern."},
+{w:"conclude",he:"להסיק; לסיים",lv:"A",ex:"It can be concluded from the text that the method failed."},
+{w:"consider",he:"לשקול, להתחשב",lv:"A",ex:"The committee considered three options."},
+{w:"consume",he:"לצרוך",lv:"A",ex:"Older engines consume far more fuel."},
+{w:"contain",he:"להכיל",lv:"A",ex:"The soil contains high levels of iron."},
+{w:"contribute",he:"לתרום",lv:"A",ex:"Tourism contributes billions to the economy."},
+{w:"damage",he:"נזק; להזיק",lv:"A",ex:"The storm caused extensive damage."},
+{w:"decline",he:"ירידה; לרדת; לסרב",lv:"A",ex:"Frog populations have been in decline for decades."},
+{w:"decrease",he:"לרדת, להפחית",lv:"A",ex:"Rainfall decreased sharply after 1980."},
+{w:"demonstrate",he:"להדגים, להוכיח",lv:"A",ex:"The study demonstrated a clear link."},
+{w:"deny",he:"להכחיש",lv:"A",ex:"The company denied any responsibility."},
+{w:"depict",he:"לתאר, להציג",lv:"A",ex:"The marble carvings depict a Roman battle scene."},
+{w:"describe",he:"לתאר",lv:"A",ex:"The last paragraph describes the final stage."},
+{w:"develop",he:"לפתח, להתפתח",lv:"A",ex:"The technique was developed in the 1920s."},
+{w:"display",he:"תצוגה; להציג",lv:"A",ex:"The oldest piece of art is on display at the museum."},
+{w:"effort",he:"מאמץ",lv:"A",ex:"Efforts to save the species have failed so far."},
+{w:"endure",he:"לסבול; להתמיד",lv:"A",ex:"The tradition endured for four centuries."},
+{w:"ensure",he:"להבטיח, לוודא",lv:"A",ex:"The law ensures equal access to education."},
+{w:"establish",he:"להקים, לבסס",lv:"A",ex:"The organization was established in 1952."},
+{w:"estimate",he:"להעריך; הערכה",lv:"A",ex:"The damage was estimated at two million dollars."},
+{w:"evidence",he:"ראיה, עדות",lv:"A",ex:"He found no evidence to support the theory."},
+{w:"expand",he:"להתרחב, להרחיב",lv:"A",ex:"The company expanded into three new markets."},
+{w:"expose",he:"לחשוף",lv:"A",ex:"Prolonged exposure to the sun damages the skin."},
+{w:"express",he:"לבטא",lv:"A",ex:"Neighbors banged pots in order to express disapproval."},
+{w:"fail",he:"להיכשל",lv:"A",ex:"Three attempts to reach the summit failed."},
+{w:"figure",he:"נתון, דמות",lv:"A",ex:"The official figures were later corrected."},
+{w:"force",he:"לכפות; כוח",lv:"A",ex:"Banks were forced to close some branches."},
+{w:"frequent",he:"תכוף",lv:"A",ex:"Frequent flooding made the valley uninhabitable."},
+{w:"gain",he:"להרוויח, להשיג",lv:"A",ex:"The method gained popularity in the 1990s."},
+{w:"generate",he:"לייצר, להוליד",lv:"A",ex:"The dam generates most of the region's electricity."},
+{w:"goods",he:"סחורות",lv:"A",ex:"Goods were transported by river."},
+{w:"gradual",he:"הדרגתי",lv:"A",ex:"The change was gradual rather than sudden."},
+{w:"guidance",he:"הדרכה",lv:"A",ex:"Students receive guidance before the exam."},
+{w:"harm",he:"נזק; להזיק",lv:"A",ex:"The chemical does no harm in small doses."},
+{w:"ignore",he:"להתעלם",lv:"A",ex:"The warning was ignored for months."},
+{w:"impact",he:"השפעה, השלכה",lv:"A",ex:"Tourism has a measurable impact on the environment."},
+{w:"improve",he:"לשפר",lv:"A",ex:"Governments adopted stricter measures to improve safety."},
+{w:"include",he:"לכלול",lv:"A",ex:"The list includes four additional names."},
+{w:"increase",he:"לגדול, להגדיל",lv:"A",ex:"The number of participants has increased."},
+{w:"indicate",he:"להצביע על, לציין",lv:"A",ex:"The results indicate a strong connection."},
+{w:"influence",he:"השפעה; להשפיע",lv:"A",ex:"His writing influenced a whole generation."},
+{w:"intend",he:"להתכוון",lv:"A",ex:"The missing word is not intended to contradict the first."},
+{w:"involve",he:"לערב, לכלול",lv:"A",ex:"The process involves three separate stages."},
+{w:"issue",he:"נושא, סוגיה; להנפיק",lv:"A",ex:"The committee discussed a single issue."},
+{w:"justify",he:"להצדיק",lv:"A",ex:"Nothing justified such a delay."},
+{w:"limit",he:"להגביל; גבול",lv:"A",ex:"Bhutan limits the number of visitors."},
+{w:"maintain",he:"לשמר; לטעון",lv:"A",ex:"The building has been carefully maintained."},
+{w:"measure",he:"אמצעי; למדוד",lv:"A",ex:"Stricter measures were adopted after the accident."},
+{w:"mention",he:"להזכיר",lv:"A",ex:"Mount Everest is mentioned as an example."},
+{w:"method",he:"שיטה",lv:"A",ex:"The method was abandoned after two years."},
+{w:"obtain",he:"להשיג",lv:"A",ex:"Permission was obtained from the owners."},
+{w:"occur",he:"להתרחש",lv:"A",ex:"The eruption occurred without warning."},
+{w:"outcome",he:"תוצאה",lv:"A",ex:"The outcome surprised the researchers."},
+{w:"permit",he:"להרשות; היתר",lv:"A",ex:"Adopted children should be permitted to learn about their biological parents."},
+{w:"prevent",he:"למנוע",lv:"A",ex:"The vaccine prevents the disease from spreading."},
+{w:"produce",he:"לייצר",lv:"A",ex:"The region produces most of the country's wine."},
+{w:"provide",he:"לספק",lv:"A",ex:"The third paragraph provides examples of this."},
+{w:"purpose",he:"מטרה",lv:"A",ex:"The main purpose of the text is to describe the process."},
+{w:"range",he:"טווח; לנוע בין",lv:"A",ex:"Prices range from ten to fifty dollars."},
+{w:"rare",he:"נדיר",lv:"A",ex:"Such a combination is extremely rare."},
+{w:"reduce",he:"להפחית",lv:"A",ex:"The new design reduces fuel consumption."},
+{w:"refer",he:"להתייחס, להפנות",lv:"A",ex:"\"Others\" in line 12 refers to other proverbs."},
+{w:"reflect",he:"לשקף",lv:"A",ex:"Proverbs reflect the values of a society."},
+{w:"regard",he:"לראות כ-, להתייחס",lv:"A",ex:"He is regarded as the founder of the field."},
+{w:"release",he:"לשחרר; שחרור",lv:"A",ex:"The prisoners were released after six months."},
+{w:"remain",he:"להישאר",lv:"A",ex:"He remained convinced that the pearls were Vietnamese."},
+{w:"remove",he:"להסיר",lv:"A",ex:"The English section was removed from the test."},
+{w:"replace",he:"להחליף",lv:"A",ex:"In line 21, \"supervise\" could be replaced by \"watch\"."},
+{w:"require",he:"לדרוש",lv:"A",ex:"The procedure requires special equipment."},
+{w:"resolve",he:"לפתור; להחליט",lv:"A",ex:"The dispute was resolved out of court."},
+{w:"restrict",he:"להגביל",lv:"A",ex:"The judge restricted the evidence presented in court."},
+{w:"result",he:"תוצאה; לנבוע",lv:"A",ex:"As a result, few people can afford an apartment."},
+{w:"reveal",he:"לחשוף, לגלות",lv:"A",ex:"The letters revealed a long correspondence."},
+{w:"reverse",he:"להפוך; הפוך",lv:"A",ex:"The court reversed the earlier decision."},
+{w:"risk",he:"סיכון",lv:"A",ex:"The risk of infection is low."},
+{w:"seek",he:"לחפש, לשאוף",lv:"A",ex:"Many sought shelter in the caves."},
+{w:"significant",he:"משמעותי",lv:"A",ex:"The difference was statistically significant."},
+{w:"source",he:"מקור",lv:"A",ex:"Proverbs come from many different sources."},
+{w:"spread",he:"להתפשט; תפוצה",lv:"A",ex:"The practice spread quickly across Europe."},
+{w:"suggest",he:"להציע; לרמז",lv:"A",ex:"The findings suggest a different explanation."},
+{w:"supervise",he:"לפקח",lv:"A",ex:"Two teachers supervised the examination."},
+{w:"support",he:"לתמוך; תמיכה",lv:"A",ex:"He found no evidence to support his theory."},
+{w:"survive",he:"לשרוד",lv:"A",ex:"Only four manuscripts survived the fire."},
+{w:"tend",he:"לנטות",lv:"A",ex:"Younger birds tend to migrate later."},
+{w:"threaten",he:"לאיים",lv:"A",ex:"Rising seas threaten the entire coastline."},
+{w:"treat",he:"לטפל; להתייחס",lv:"A",ex:"The infection was treated with antibiotics."},
+{w:"value",he:"ערך; להעריך",lv:"A",ex:"The painting's value has tripled."},
+{w:"vary",he:"להשתנות",lv:"A",ex:"Results vary from region to region."},
+{w:"vital",he:"חיוני",lv:"A",ex:"Water is vital to the survival of the colony."},
+{w:"withdraw",he:"לסגת, למשוך",lv:"A",ex:"The army withdrew from the valley."},
+{w:"yield",he:"להניב; להיכנע",lv:"A",ex:"The experiment yielded unexpected results."},
+
+/* ===== רמה B — בינוני ===== */
+{w:"abundant",he:"בשפע, רב",lv:"B",ex:"Fish were once abundant in these waters."},
+{w:"accumulate",he:"לצבור",lv:"B",ex:"He amassed a great fortune by marketing lighting oil."},
+{w:"accuse",he:"להאשים",lv:"B",ex:"He was accused of forging the documents."},
+{w:"adequate",he:"מספק, הולם",lv:"B",ex:"The supply was adequate for three weeks."},
+{w:"alleged",he:"לכאורה, נטען",lv:"B",ex:"The alleged theft was never proven."},
+{w:"alliance",he:"ברית",lv:"B",ex:"The two cities formed an alliance against the invaders."},
+{w:"ambition",he:"שאפתנות, שאיפה",lv:"B",ex:"Her ambition was to reach the South Pole."},
+{w:"anxiety",he:"חרדה",lv:"B",ex:"Anxiety about the exam kept him awake."},
+{w:"assemble",he:"להתכנס; להרכיב",lv:"B",ex:"A crowd assembled outside the courthouse."},
+{w:"assess",he:"להעריך",lv:"B",ex:"The damage has not yet been assessed."},
+{w:"assume",he:"להניח; לקחת על עצמו",lv:"B",ex:"Researchers assumed the samples were identical."},
+{w:"attitude",he:"עמדה, יחס",lv:"B",ex:"American attitudes toward the environment changed sharply."},
+{w:"banish",he:"להגלות",lv:"B",ex:"The poet was banished from the city."},
+{w:"barely",he:"בקושי",lv:"B",ex:"The light was barely visible from the shore."},
+{w:"barrier",he:"מחסום",lv:"B",ex:"Language remained the main barrier to trade."},
+{w:"bequeath",he:"להוריש",lv:"B",ex:"She bequeathed her library to the university."},
+{w:"budget",he:"תקציב",lv:"B",ex:"The project ran well over budget."},
+{w:"capable",he:"מסוגל",lv:"B",ex:"The device is capable of operating underwater."},
+{w:"casual",he:"מקרי, לא רשמי",lv:"B",ex:"A casual remark started the whole dispute."},
+{w:"cease",he:"לחדול",lv:"B",ex:"Production ceased in 1974."},
+{w:"characterize",he:"לאפיין",lv:"B",ex:"Which of the following did not characterize the period?"},
+{w:"compensate",he:"לפצות",lv:"B",ex:"Scoring compensates for the difficulty of the section."},
+{w:"compromise",he:"פשרה; להתפשר",lv:"B",ex:"Neither side was willing to compromise."},
+{w:"conceal",he:"להסתיר",lv:"B",ex:"The entrance was concealed by thick vegetation."},
+{w:"confine",he:"להגביל, לכלוא",lv:"B",ex:"The species is confined to a single island."},
+{w:"confiscate",he:"להחרים",lv:"B",ex:"The goods were confiscated at the border."},
+{w:"conform",he:"להתאים, לציית",lv:"B",ex:"The building does not conform to safety regulations."},
+{w:"consistency",he:"עקביות",lv:"B",ex:"The answers lacked consistency."},
+{w:"constraint",he:"אילוץ, מגבלה",lv:"B",ex:"Time was the main constraint on the project."},
+{w:"contemplate",he:"לשקול, להרהר",lv:"B",ex:"He contemplated leaving the country."},
+{w:"convention",he:"מוסכמה; כנס",lv:"B",ex:"The convention of numbering every fifth line is standard."},
+{w:"convey",he:"להעביר, לבטא",lv:"B",ex:"The painting conveys a sense of isolation."},
+{w:"convict",he:"להרשיע",lv:"B",ex:"He was convicted of fraud in 1911."},
+{w:"courteous",he:"אדיב",lv:"B",ex:"The reply was brief but courteous."},
+{w:"crucial",he:"מכריע",lv:"B",ex:"Timing plays a crucial role in the process."},
+{w:"deception",he:"הטעיה, רמייה",lv:"B",ex:"The whole scheme rested on deception."},
+{w:"deliberate",he:"מכוון; לשקול",lv:"B",ex:"The omission was deliberate, not accidental."},
+{w:"derive",he:"לנבוע, להפיק",lv:"B",ex:"The word \"vaccination\" derives from the Latin for cow."},
+{w:"deteriorate",he:"להידרדר",lv:"B",ex:"Conditions deteriorated during the winter."},
+{w:"diminish",he:"לפחות, להקטין",lv:"B",ex:"Prolonged pain diminishes one's enjoyment of life."},
+{w:"discrimination",he:"אפליה; הבחנה",lv:"B",ex:"The law prohibits discrimination in hiring."},
+{w:"disguise",he:"להסוות; תחפושת",lv:"B",ex:"The ship entered the port in disguise."},
+{w:"distort",he:"לעוות",lv:"B",ex:"The account distorts what actually happened."},
+{w:"diversity",he:"גיוון",lv:"B",ex:"The island is known for its biological diversity."},
+{w:"docile",he:"צייתן, נוח",lv:"B",ex:"Generally docile when properly trained, the animals are rarely dangerous."},
+{w:"dwindle",he:"להצטמצם",lv:"B",ex:"The world's dwindling frog populations could still be saved."},
+{w:"emerge",he:"להופיע, לצוץ",lv:"B",ex:"A new pattern emerged from the data."},
+{w:"emphasize",he:"להדגיש",lv:"B",ex:"The guide emphasizes reading the entire sentence first."},
+{w:"enhance",he:"לשפר, להעצים",lv:"B",ex:"Lighting enhances the effect of the carvings."},
+{w:"enforce",he:"לאכוף",lv:"B",ex:"The rule was never seriously enforced."},
+{w:"evaluate",he:"להעריך",lv:"B",ex:"Each option must be evaluated separately."},
+{w:"exaggerate",he:"להגזים",lv:"B",ex:"Early reports exaggerated the number of casualties."},
+{w:"excavate",he:"לחפור, לחשוף",lv:"B",ex:"The site was excavated in the 1930s."},
+{w:"exclude",he:"להוציא, לשלול",lv:"B",ex:"Two options can be excluded immediately."},
+{w:"exhibit",he:"להציג; תערוכה",lv:"B",ex:"The gallery exhibits works from the 16th century."},
+{w:"expel",he:"לגרש, לסלק",lv:"B",ex:"Three students were expelled that year."},
+{w:"facilitate",he:"להקל, לאפשר",lv:"B",ex:"The canal facilitated trade between the two regions."},
+{w:"feasible",he:"בר ביצוע",lv:"B",ex:"The plan is technically feasible but very expensive."},
+{w:"fluctuate",he:"להשתנות, לתנודד",lv:"B",ex:"Temperatures fluctuated throughout the night."},
+{w:"fortune",he:"הון; מזל",lv:"B",ex:"He died a wealthy man, having amassed a great fortune."},
+{w:"hesitate",he:"להסס",lv:"B",ex:"She did not hesitate to publish the findings."},
+{w:"hostile",he:"עוין",lv:"B",ex:"The region is hostile to most forms of life."},
+{w:"imply",he:"לרמוז, להשתמע",lv:"B",ex:"The text implies that the records were destroyed."},
+{w:"incentive",he:"תמריץ",lv:"B",ex:"Tax breaks served as an incentive to invest."},
+{w:"inevitable",he:"בלתי נמנע",lv:"B",ex:"Given its inevitability, old age should be planned for."},
+{w:"inhabit",he:"לאכלס, לגור ב-",lv:"B",ex:"Only two species inhabit the deepest trenches."},
+{w:"insight",he:"תובנה",lv:"B",ex:"Proverbs offer insight into a culture's values."},
+{w:"integrity",he:"יושרה; שלמות",lv:"B",ex:"The structural integrity of the bridge was questioned."},
+{w:"interrogate",he:"לחקור",lv:"B",ex:"The witnesses were interrogated separately."},
+{w:"intricate",he:"מורכב, מסובך",lv:"B",ex:"The box is intricately carved."},
+{w:"isolate",he:"לבודד",lv:"B",ex:"The village was isolated for most of the winter."},
+{w:"legislation",he:"חקיקה",lv:"B",ex:"The legislation passed with a narrow majority."},
+{w:"lethal",he:"קטלני",lv:"B",ex:"Although the bite is not lethal, the pain can be unbearable."},
+{w:"longevity",he:"אריכות ימים",lv:"B",ex:"Olive trees are noted for their longevity."},
+{w:"malfunction",he:"תקלה",lv:"B",ex:"A malfunction in the cooling system stopped production."},
+{w:"obstacle",he:"מכשול",lv:"B",ex:"Cost remains the biggest obstacle."},
+{w:"overlook",he:"להתעלם, לפספס",lv:"B",ex:"NOT questions are easily overlooked."},
+{w:"overthrow",he:"להפיל (שלטון)",lv:"B",ex:"The government was overthrown within a week."},
+{w:"peculiar",he:"מוזר; ייחודי",lv:"B",ex:"The species is peculiar to this valley."},
+{w:"persist",he:"להתמיד, להימשך",lv:"B",ex:"The myth persisted for over forty years."},
+{w:"persuade",he:"לשכנע",lv:"B",ex:"He failed to persuade the committee."},
+{w:"pioneer",he:"לחלוץ, להיות ראשון",lv:"B",ex:"An American firm pioneered the sale of groceries over the Internet."},
+{w:"plausible",he:"סביר, מתקבל על הדעת",lv:"B",ex:"The explanation is plausible but unproven."},
+{w:"precise",he:"מדויק",lv:"B",ex:"Note the precise meaning of the key words."},
+{w:"predict",he:"לחזות",lv:"B",ex:"No model predicted the collapse."},
+{w:"prejudice",he:"דעה קדומה",lv:"B",ex:"Prejudice against the group lasted for generations."},
+{w:"prerequisite",he:"תנאי מוקדם",lv:"B",ex:"An English test is a prerequisite for admission."},
+{w:"preservation",he:"שימור",lv:"B",ex:"Preservation of the manuscripts cost millions."},
+{w:"prolonged",he:"ממושך",lv:"B",ex:"Prolonged exposure to harmful substances may damage the lungs."},
+{w:"prominent",he:"בולט, נודע",lv:"B",ex:"He became a prominent figure in the movement."},
+{w:"prone",he:"נוטה ל-",lv:"B",ex:"Young animals are prone to infection."},
+{w:"reclaim",he:"להשיב, לייבש (קרקע)",lv:"B",ex:"The Aztecs reclaimed land from the lake."},
+{w:"reluctant",he:"מהסס, לא ששֹ",lv:"B",ex:"Witnesses were reluctant to testify."},
+{w:"renowned",he:"נודע, מפורסם",lv:"B",ex:"The city is renowned for its glassware."},
+{w:"resemblance",he:"דמיון",lv:"B",ex:"The resemblance between the two texts is striking."},
+{w:"retain",he:"לשמר, לשמור על",lv:"B",ex:"The soil retains water for several weeks."},
+{w:"scarce",he:"נדיר, מועט",lv:"B",ex:"Fresh water became scarce by August."},
+{w:"shrink",he:"להתכווץ",lv:"B",ex:"The glacier has shrunk by a third."},
+{w:"subtle",he:"עדין, מעודן",lv:"B",ex:"The difference between the options is subtle."},
+{w:"sufficient",he:"מספיק",lv:"B",ex:"It is sufficient to understand that the word refers to counting."},
+{w:"superstition",he:"אמונה טפלה",lv:"B",ex:"The custom began as a local superstition."},
+{w:"suppress",he:"לדכא",lv:"B",ex:"The revolt was suppressed within days."},
+{w:"suspicious",he:"חשדן, חשוד",lv:"B",ex:"In line 22, \"grew suspicious\" means he began to doubt."},
+{w:"sustain",he:"לקיים, לתחזק",lv:"B",ex:"The island cannot sustain a larger population."},
+{w:"tendency",he:"נטייה",lv:"B",ex:"There is a tendency to overestimate the danger."},
+{w:"undermine",he:"לערער",lv:"B",ex:"The new findings undermine the earlier theory."},
+{w:"unrest",he:"אי שקט (פוליטי)",lv:"B",ex:"Banks closed branches because of political unrest."},
+{w:"vague",he:"מעורפל",lv:"B",ex:"The instructions were vague and contradictory."},
+{w:"valid",he:"תקף",lv:"B",ex:"The score remains valid for at least seven years."},
+{w:"withstand",he:"לעמוד בפני",lv:"B",ex:"The walls withstood three sieges."},
+
+/* ===== רמה C — מתקדם ===== */
+{w:"acquittal",he:"זיכוי (משפטי)",lv:"C",ex:"Two acquittals followed the appeal."},
+{w:"admonish",he:"להוכיח, לנזוף",lv:"C",ex:"The editor admonished him for the error."},
+{w:"adorn",he:"לקשט",lv:"C",ex:"The hall is adorned with marble columns."},
+{w:"adversary",he:"יריב",lv:"C",ex:"His adversaries in parliament blocked the bill."},
+{w:"affluent",he:"אמיד",lv:"C",ex:"The movement spread among affluent families."},
+{w:"agile",he:"זריז",lv:"C",ex:"The dinosaur was far more agile than once believed."},
+{w:"ambiguous",he:"דו-משמעי",lv:"C",ex:"The wording is ambiguous and can be read two ways."},
+{w:"anomaly",he:"חריגה",lv:"C",ex:"The reading was dismissed as an anomaly."},
+{w:"apparent",he:"ניכר; לכאורה",lv:"C",ex:"The cause of the failure was not immediately apparent."},
+{w:"aspiration",he:"שאיפה",lv:"C",ex:"Their aspirations went far beyond local reform."},
+{w:"astounded",he:"נדהם",lv:"C",ex:"He was astounded by the size of the pearls."},
+{w:"clemency",he:"חנינה",lv:"C",ex:"Appeals for clemency were rejected."},
+{w:"coherent",he:"קוהרנטי, עקבי",lv:"C",ex:"Make sure the completed sentence is logical and coherent."},
+{w:"comprehensive",he:"מקיף",lv:"C",ex:"A comprehensive survey was published in 1998."},
+{w:"concede",he:"להודות, לוותר",lv:"C",ex:"\"Nonetheless\" signals what the writer concedes."},
+{w:"concur",he:"להסכים",lv:"C",ex:"Few scholars concur with that dating."},
+{w:"contest",he:"לערער, לחלוק על",lv:"C",ex:"Few would contest the importance of the discovery."},
+{w:"cornerstone",he:"אבן פינה",lv:"C",ex:"Vocabulary is the cornerstone of the English section."},
+{w:"credibility",he:"אמינות",lv:"C",ex:"A paper by a famous scientist may be granted credibility automatically."},
+{w:"deprivation",he:"מחסור, שלילה",lv:"C",ex:"Sleep deprivation affected the results."},
+{w:"derision",he:"לעג",lv:"C",ex:"The proposal was met with derision."},
+{w:"disparage",he:"לזלזל, לגנות",lv:"C",ex:"Critics disparaged the work as derivative."},
+{w:"dread",he:"אימה; לחשוש מאוד",lv:"C",ex:"His dread of dying pervades the later poems."},
+{w:"dubbed",he:"כונה",lv:"C",ex:"Everest has been dubbed the world's highest junkyard."},
+{w:"empirical",he:"אמפירי",lv:"C",ex:"There is no empirical support for the claim."},
+{w:"enigma",he:"חידה",lv:"C",ex:"The purpose of the structure remains an enigma."},
+{w:"equilibrium",he:"שיווי משקל",lv:"C",ex:"The population returned to equilibrium after ten years."},
+{w:"exhaustion",he:"תשישות",lv:"C",ex:"Two climbers turned back from exhaustion."},
+{w:"explicit",he:"מפורש",lv:"C",ex:"The guide gives no explicit instruction on reading order."},
+{w:"genuine",he:"אמיתי, מקורי",lv:"C",ex:"At first he thought the pearls could not possibly be genuine."},
+{w:"illiteracy",he:"אנאלפביתיות",lv:"C",ex:"Illiteracy fell sharply after the reform."},
+{w:"impartiality",he:"חוסר משוא פנים",lv:"C",ex:"The impartiality of the panel was questioned."},
+{w:"implicit",he:"משתמע, מרומז",lv:"C",ex:"The criticism is implicit rather than stated."},
+{w:"inadmissible",he:"בלתי קביל",lv:"C",ex:"The judge ruled the evidence inadmissible."},
+{w:"inherent",he:"מובנה, טבוע",lv:"C",ex:"Ambiguity is inherent in the original wording."},
+{w:"instrumental",he:"מכריע, בעל תפקיד מרכזי",lv:"C",ex:"She was instrumental in founding the institute."},
+{w:"invaluable",he:"יקר מפז",lv:"C",ex:"The archive proved invaluable to historians."},
+{w:"irreconcilable",he:"בלתי ניתן ליישוב",lv:"C",ex:"The two accounts are irreconcilable."},
+{w:"irrespective",he:"ללא קשר ל-",lv:"C",ex:"The rule applies irrespective of age."},
+{w:"lamentable",he:"מצער, עגום",lv:"C",ex:"The state of the archive was lamentable."},
+{w:"mainstay",he:"עמוד תווך",lv:"C",ex:"Fishing was the mainstay of the local economy."},
+{w:"mimic",he:"לחקות",lv:"C",ex:"Some insects mimic the appearance of leaves."},
+{w:"notwithstanding",he:"למרות",lv:"C",ex:"Notwithstanding the cost, the project went ahead."},
+{w:"omen",he:"אות מבשר",lv:"C",ex:"The eclipse was taken as a bad omen."},
+{w:"oppress",he:"לדכא, לרדות",lv:"C",ex:"The minority was oppressed for centuries."},
+{w:"pervade",he:"לחלחל, להיות נוכח בכול",lv:"C",ex:"A sense of loss pervades the whole collection."},
+{w:"persecution",he:"רדיפה",lv:"C",ex:"They fled religious persecution in 1685."},
+{w:"potent",he:"רב עוצמה",lv:"C",ex:"The drug is potent even in small doses."},
+{w:"proliferate",he:"להתרבות, להתפשט",lv:"C",ex:"Unless a pathogen alters its mode of transmission, it is unlikely to proliferate."},
+{w:"prognosis",he:"פרוגנוזה, תחזית מחלה",lv:"C",ex:"It can be understood that \"prognosis\" means the likely course of a disease."},
+{w:"profound",he:"עמוק",lv:"C",ex:"The reform had a profound effect on admissions."},
+{w:"receptive",he:"קשוב, פתוח",lv:"C",ex:"The audience was receptive to the proposal."},
+{w:"rebuke",he:"לנזוף; נזיפה",lv:"C",ex:"The rebuke was published in the next issue."},
+{w:"reverence",he:"יראת כבוד",lv:"C",ex:"The site is treated with great reverence."},
+{w:"salvage",he:"לחלץ, להציל",lv:"C",ex:"Only part of the cargo was salvaged."},
+{w:"solitude",he:"בדידות (רצויה)",lv:"C",ex:"He spent the last decade in solitude."},
+{w:"substantial",he:"ניכר, מהותי",lv:"C",ex:"A substantial share of the score comes from vocabulary."},
+{w:"supplant",he:"להחליף, לדחוק",lv:"C",ex:"AMIRNET supplanted the earlier paper test."},
+{w:"tentative",he:"ראשוני, זהיר",lv:"C",ex:"These are tentative conclusions only."},
+{w:"versatile",he:"רב-תכליתי",lv:"C",ex:"The tool is versatile enough for both tasks."},
+{w:"vigilance",he:"ערנות",lv:"C",ex:"Constant vigilance was required at the border."},
+{w:"virtually",he:"כמעט לחלוטין",lv:"C",ex:"Two-blank items are virtually absent from this section."}
+];
+
+</script>
+<script>
+"use strict";
+/* ============ אחסון ============ */
+const KEY="amirnet.v1";
+const DEF={stats:{},traps:{},vocab:{},sims:[],seen:{},theme:null};
+let S=load();
+function load(){try{const r=localStorage.getItem(KEY);if(!r)return JSON.parse(JSON.stringify(DEF));
+  const o=JSON.parse(r);return Object.assign(JSON.parse(JSON.stringify(DEF)),o);}catch(e){return JSON.parse(JSON.stringify(DEF));}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function el(h){const d=document.createElement("div");d.innerHTML=h.trim();return d.firstElementChild;}
+
+/* ============ ערכת נושא ============ */
+const tb=document.getElementById("themeBtn");
+if(S.theme)document.documentElement.setAttribute("data-theme",S.theme);
+tb.onclick=()=>{const cur=document.documentElement.getAttribute("data-theme");
+  const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  S.theme=dark?"light":"dark";document.documentElement.setAttribute("data-theme",S.theme);save();};
+
+/* ============ ניווט ============ */
+const VIEWS=[["roadmap","מפת דרכים"],["exam","המבחן"],["learn","שיעורים"],["practice","תרגול"],["sim","סימולציה"],["vocab","אוצר מילים"],["progress","התקדמות"]];
+document.getElementById("tabs").innerHTML=VIEWS.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join("");
+document.getElementById("tabs").onclick=e=>{const b=e.target.closest("button[data-k]");if(b)location.hash="#"+b.dataset.k;};
+function route(){
+  let k=(location.hash||"#roadmap").slice(1);
+  if(!VIEWS.some(v=>v[0]===k))k="roadmap";
+  VIEWS.forEach(([v])=>{const n=document.getElementById("v-"+v);n.classList.toggle("on",v===k);});
+  document.querySelectorAll("#tabs button").forEach(b=>{
+    if(b.dataset.k===k)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+  RENDER[k]&&RENDER[k]();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+addEventListener("hashchange",route);
+
+/* ============ סטטיסטיקה ============ */
+function rec(type,lv,ok,trap,qt){
+  const k=type+"|"+lv;S.stats[k]=S.stats[k]||{n:0,c:0};S.stats[k].n++;if(ok)S.stats[k].c++;
+  if(qt){const q="qt|"+qt;S.stats[q]=S.stats[q]||{n:0,c:0};S.stats[q].n++;if(ok)S.stats[q].c++;}
+  if(!ok&&trap)S.traps[trap]=(S.traps[trap]||0)+1;
+  save();
+}
+function acc(type,lv){const k=type+"|"+lv,v=S.stats[k];return v&&v.n?v.c/v.n:null;}
+function accAll(type){let n=0,c=0;[1,2,3].forEach(l=>{const v=S.stats[type+"|"+l];if(v){n+=v.n;c+=v.c;}});return n?{n,c,p:c/n}:null;}
+
+/* ============ רכיב פריט רב-ברירה ============ */
+const LET=["1","2","3","4"];
+function renderMCQ(opts){
+  // opts: {stem, options, answer, explain, traps, meta[], onAnswer, immediate}
+  const node=el(`<div class="item">
+    <div class="item-head">${(opts.meta||[]).map(m=>`<span class="${m.cls||'pill n'}">${esc(m.t)}</span>`).join("")}</div>
+    <div class="item-body">
+      <p class="stem">${opts.stem}</p>
+      <ul class="opts"></ul>
+      <div class="post"></div>
+    </div></div>`);
+  const ul=node.querySelector(".opts"),post=node.querySelector(".post");
+  let answered=false;
+  opts.options.forEach((o,i)=>{
+    const b=el(`<button class="opt" type="button"><span class="k">${LET[i]}</span><span>${esc(o)}</span></button>`);
+    b.onclick=()=>{
+      if(opts.immediate===false){ // מצב מבחן: בחירה בלבד
+        ul.querySelectorAll(".opt").forEach(x=>x.classList.remove("pick"));
+        b.classList.add("pick");opts.onAnswer&&opts.onAnswer(i,null);return;
+      }
+      if(answered)return;answered=true;
+      const ok=i===opts.answer;
+      ul.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;
+        if(j===opts.answer)x.classList.add("ok");else if(j===i)x.classList.add("no");});
+      post.appendChild(el(`<div class="why">
+        <h4>${ok?"נכון":"לא נכון — זו הסיבה"}</h4>
+        <p>${esc(opts.explain)}</p>
+        ${opts.trapNote?`<div class="traplist">${opts.trapNote}</div>`:""}
+      </div>`));
+      opts.onAnswer&&opts.onAnswer(i,ok);
+    };
+    ul.appendChild(b);
+  });
+  node.select=i=>{const b=ul.children[i];if(b){ul.querySelectorAll(".opt").forEach(x=>x.classList.remove("pick"));b.classList.add("pick");}};
+  return node;
+}
+function scStem(t){return esc(t).replace(/____/g,"<u>&nbsp;</u>");}
+function trapBadges(tr,picked,ans){
+  if(!tr)return "";
+  const out=[];
+  tr.forEach((code,i)=>{ if(!code||!window.TRAPS[code])return;
+    const hot=(i===picked&&picked!==ans);
+    out.push(`<span class="pill ${hot?'r':'n'}" title="${esc(TRAPS[code].d)}">(${i+1}) ${esc(TRAPS[code].n)}</span>`);});
+  return out.join("");
+}
+
+/* ============ קטע קריאה ============ */
+function passageHTML(p,hl){
+  let ln=0;
+  const rows=p.lines.map(line=>{
+    ln++;
+    const show=(ln===1||ln%5===0)?ln:"";
+    const on=hl&&hl.indexOf(ln)>=0?" hl":"";
+    return `<div class="pline${on}"><span class="ln">${show}</span><span class="tx">${line?esc(line):"&nbsp;"}</span></div>`;
+  }).join("");
+  return `<div class="passage"><div class="eyebrow">${esc(p.topic)}</div><h3 class="en" style="margin-bottom:8px">${esc(p.title)}</h3><div class="ptext">${rows}</div></div>`;
+}
+function qLines(q){const m=[...q.t.matchAll(/lines? (\d+)(?:-(\d+))?/g)];const out=[];
+  m.forEach(x=>{const a=+x[1],b=x[2]?+x[2]:a;for(let i=a;i<=b;i++)out.push(i);});return out;}
+
+/* ============ תצוגות ============ */
+const RENDER={};
+
+RENDER.roadmap=()=>{
+  const n=document.getElementById("v-roadmap");
+  const tot=[["sc",SC.length],["rs",RS.length],["rc",RC.reduce((s,p)=>s+p.qs.length,0)]];
+  const done=["sc","rs","rc"].map(t=>{const a=accAll(t);return a?a.n:0;});
+  n.innerHTML=`
+  <div class="eyebrow">עודכן ${esc(EXAM.updated)}</div>
+  <h1>מסלול הכנה לאמירנ"ט</h1>
+  <p class="lede">כל מה שצריך כדי להיכנס למבחן האנגלית של מאל"ו מוכן: מה בדיוק נבדק, איך כל סוג שאלה נפתר, מאגר תרגול בשלוש רמות קושי, סימולציה אדפטיבית בתנאי זמן אמיתיים, ואוצר מילים בחזרה מרווחת. העובדות כאן נלקחו מהמקורות הרשמיים של מאל"ו, והמקור מצוין לצד כל אחת.</p>
+
+  <div class="sec grid g3">
+    <div class="kpi"><div class="v">23</div><div class="l">שאלות מנוקדות ב-39 דקות</div></div>
+    <div class="kpi"><div class="v">50–150</div><div class="l">סולם הציון. 134 ומעלה — פטור ברוב המוסדות</div></div>
+    <div class="kpi"><div class="v">${tot.reduce((s,x)=>s+x[1],0)}</div><div class="l">פריטי תרגול באפליקציה, בשלוש רמות</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>חמישה שלבים, לפי הסדר</h2>
+    <p class="lede">אל תתחילו מתרגול. סדר העבודה הזה חוסך את הטעות הנפוצה ביותר — לפתור מאות שאלות בלי לדעת מה בודקים בהן.</p>
+    <div class="grid g2" style="margin-top:14px">
+      ${[
+        ["1","הבינו את הכלי","15 דקות. לשוניות <b>המבחן</b>: מבנה, אדפטיביות, ניקוד וכללי ניווט. בלי זה תבזבזו זמן בחדר הבחינה על החלטות שאפשר לקבל מראש.","exam"],
+        ["2","למדו את שלושת סוגי השאלות","לשונית <b>שיעורים</b>. לכל סוג יש שיטת פתרון מסודרת ורשימת מלכודות. קראו את שלושתם לפני שאתם פותרים משהו.","learn"],
+        ["3","תרגלו מהקל לקשה","לשונית <b>תרגול</b>. התחילו ברמה קלה בכל סוג, ועלו רק כשאתם מעל 80% דיוק. קראו את ההסבר גם כשצדקתם.","practice"],
+        ["4","בנו אוצר מילים במקביל","לשונית <b>אוצר מילים</b>, 10–20 מילים ביום עם חזרה מרווחת. זה רץ לאורך כל התקופה, לא בשלב נפרד.","vocab"],
+        ["5","סימולציה בתנאי אמת","לשונית <b>סימולציה</b>. פרקים מתוזמנים, אדפטיביות ברמת הפרק, ובסוף ניתוח לפי סוג שאלה ולפי מלכודת. אחר כך עברו גם לסימולציה הרשמית של מאל\"ו.","sim"]
+      ].map(([i,t,d,k])=>`<div class="card"><div class="eyebrow">שלב ${i}</div><h3>${t}</h3><p style="font-size:.95rem;color:var(--ink-2)">${d}</p><button class="btn sec2" data-go="${k}" style="margin-top:6px">מעבר</button></div>`).join("")}
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>היכן אתם עומדים</h2>
+    <div class="grid g3" style="margin-top:12px">
+      ${[["sc","השלמת משפטים"],["rs","ניסוח מחדש"],["rc","הבנת הנקרא"]].map(([t,nm])=>{
+        const a=accAll(t);
+        return `<div class="card"><h3>${nm}</h3>
+          <div class="v" style="font-family:var(--f-display);font-weight:900;font-size:1.7rem">${a?Math.round(a.p*100)+"%":"—"}</div>
+          <div class="muted">${a?`${a.c} מתוך ${a.n} שנענו`:"טרם תורגל"}</div></div>`;}).join("")}
+    </div>
+    <p class="muted" style="margin-top:10px">ההתקדמות נשמרת בדפדפן הזה בלבד. היא לא נשלחת לשום מקום, ולא עוברת למכשיר אחר.</p>
+  </div>
+
+  <div class="sec card">
+    <h3>מה האפליקציה הזו לא עושה</h3>
+    <ul class="clean" style="color:var(--ink-2);font-size:.95rem">
+      ${EXAM.caveats.map(c=>`<li>${esc(c)}</li>`).join("")}
+    </ul>
+  </div>`;
+  n.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>location.hash="#"+b.dataset.go);
+};
+
+RENDER.exam=()=>{
+  const n=document.getElementById("v-exam");
+  const scored=EXAM.sections.reduce((s,x)=>s+x.q,0),mins=EXAM.sections.reduce((s,x)=>s+x.min,0);
+  n.innerHTML=`
+  <h1>המבחן עצמו</h1>
+  <p class="lede">כל עובדה כאן נלקחה מהמקורות הרשמיים של מאל"ו. הקישור למקור מופיע מתחת לכל סעיף — אם משהו השתנה, שם תראו זאת ראשונים.</p>
+
+  <div class="sec">
+    <h2>מבנה הפרקים</h2>
+    <p class="lede">שישה פרקים מנוקדים בסדר קבוע, ואחריהם פרק ניסיוני אחד או שניים.</p>
+    <div class="tablewrap card" style="margin-top:12px;padding:6px 10px">
+      <table><thead><tr><th>#</th><th>סוג</th><th>שאלות</th><th>זמן</th><th>זמן לשאלה</th></tr></thead><tbody>
+      ${EXAM.sections.map(s=>`<tr><td class="num">${s.n}</td><td><b>${s.name}</b><div class="muted en">${s.en}</div></td>
+        <td class="num">${s.q}</td><td class="num">${s.min} דק'</td><td class="num">${Math.round(s.min*60/s.q)} שנ'</td></tr>`).join("")}
+      <tr><td></td><td><b>סך הכול מנוקד</b></td><td class="num"><b>${scored}</b></td><td class="num"><b>${mins} דק'</b></td><td></td></tr>
+      </tbody></table>
+    </div>
+    <div class="notice"><b>המסקנה המעשית:</b> שלושה מתוך ששת הפרקים המנוקדים הם השלמת משפטים — 12 מתוך 23 השאלות. זה סוג השאלה שמשתלם להשקיע בו הכי הרבה, והוא בעיקרו מבחן אוצר מילים.</div>
+    <p class="src">מקור: https://www.nite.org.il/other-tests/amirnet/tips/?lang=en</p>
+  </div>
+
+  <div class="sec">
+    <h2>הפרקים הניסיוניים</h2>
+    <p class="lede">אי אפשר לבחור את הסוג, ואפשר לקבל שניים מאותו סוג. תשובה שגויה בהם אינה מורידה נקודות; תשובה נכונה עשויה להוסיף 1–2.</p>
+    <div class="tablewrap card" style="margin-top:12px;padding:6px 10px">
+      <table><thead><tr><th>סוג</th><th>זמן</th><th>פרטים</th></tr></thead><tbody>
+      ${EXAM.experimental.map(x=>`<tr><td class="en"><b>${esc(x.name)}</b></td><td class="num">${x.min} דק'</td><td>${esc(x.note)}</td></tr>`).join("")}
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>רמות אנגלית לפי ציון</h2>
+    <p class="lede">החלוקה הנפוצה, כפי שהיא מופיעה אצל תל אביב, בן-גוריון, חיפה והאוניברסיטה הפתוחה. כל מוסד קובע בעצמו — בדקו באתר שלכם.</p>
+    <div class="grid g3" style="margin-top:12px">
+      ${EXAM.bands.map(b=>`<div class="card" style="padding:12px 15px"><div class="v" style="font-family:var(--f-display);font-weight:900;font-size:1.3rem;font-variant-numeric:tabular-nums">${b.from}–${b.to}</div><div>${esc(b.he)}</div></div>`).join("")}
+    </div>
+    <div class="notice">הטכניון חורג מהתבנית: רף קבלה 104, ואין אצלו מסלולי "בסיסי" ו"טרום בסיסי".</div>
+  </div>
+
+  <div class="sec">
+    <h2>עובדות שחייבים לדעת לפני ההרשמה</h2>
+    <div style="margin-top:10px">
+    ${EXAM.facts.map(f=>`<details class="acc"><summary>${esc(f.k)}</summary><div><p>${esc(f.v)}</p><p class="src">מקור: ${esc(f.src)}</p></div></details>`).join("")}
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>יום המבחן</h2>
+    <ul class="clean">${PLAN.examday.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  </div>
+
+  <div class="sec card">
+    <h3>מקורות רשמיים — פתחו אותם בעצמכם</h3>
+    <ul class="clean">${EXAM.links.map(l=>`<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></li>`).join("")}</ul>
+    <p class="muted">הסימולציה האינטראקטיבית של מאל"ו היא הדבר הקרוב ביותר לממשק האמיתי. עברו עליה לפחות פעם אחת לפני המבחן, כדי שהכלים — סיכה, הסתרת שעון, הסתרת שאלות — לא יהיו חדשים לכם בחדר.</p>
+  </div>`;
+};
+
+RENDER.learn=()=>{
+  const n=document.getElementById("v-learn");
+  const st=STRATEGY;
+  const typeCard=(s,key)=>`
+    <div class="sec">
+      <h2>${esc(s.title)}</h2>
+      <p class="lede">${esc(s.weight)}</p>
+      ${s.key?`<div class="notice">${esc(s.key)}</div>`:""}
+      <div class="card" style="margin-top:12px">
+        <div class="eyebrow">ההוראה הרשמית</div>
+        <p class="en" style="font-size:.95rem;color:var(--ink-2)">${esc(s.official)}</p>
+      </div>
+      <h3 style="margin-top:20px">שיטת הפתרון</h3>
+      <ol class="steps">${s.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+      ${s.lineref?`<h3 style="margin-top:18px">הפניות לשורות</h3><ul class="clean">${s.lineref.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${s.unknown?`<h3 style="margin-top:18px">מילה שאינכם מכירים בתוך הקטע</h3><ul class="clean">${s.unknown.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${s.traps?`<h3 style="margin-top:18px">המלכודות</h3><ul class="clean">${s.traps.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${s.qtypes?`<h3 style="margin-top:18px">סוגי השאלות על הקטע</h3>
+        ${s.qtypes.map(q=>`<details class="acc"><summary>${esc(q.n)} <span class="pill n">${esc(q.tier)}</span></summary><div><p>${esc(q.how)}</p></div></details>`).join("")}`:""}
+      <div class="row" style="margin-top:14px"><button class="btn" data-drill="${key}">לתרגול ${esc(s.title)}</button></div>
+    </div>`;
+
+  n.innerHTML=`
+  <h1>שיעורים</h1>
+  <p class="lede">שלושת סוגי השאלות, ואחריהם היסודות שמשרתים את כולם: מילות קישור, בניית מילים וקולוקציות. קראו את שלושת סוגי השאלות לפני שאתם פותחים את התרגול.</p>
+  ${typeCard(st.sc,"sc")}
+  ${typeCard(st.rs,"rs")}
+
+  <div class="sec">
+    <h2>13 המלכודות בניסוח מחדש</h2>
+    <p class="lede">בפריט אמיתי כל אחד משלושת המסיחים נושא בדרך כלל מלכודת מסוג אחר — לא שלוש גרסאות של אותה מלכודת. למדו לקרוא להן בשם: מסיח שיש לו פגם ששמו ידוע נפסל מהר ובביטחון.</p>
+    <div class="tablewrap card" style="margin-top:12px;padding:6px 10px">
+      <table><thead><tr><th>קוד</th><th>מלכודת</th><th>סימן ההיכר</th></tr></thead><tbody>
+      ${Object.entries(TRAPS).map(([k,v])=>`<tr><td class="num"><span class="pill n">${k}</span></td><td><b>${esc(v.n)}</b></td><td>${esc(v.d)}</td></tr>`).join("")}
+      </tbody></table>
+    </div>
+  </div>
+
+  ${typeCard(st.rc,"rc")}
+
+  <div class="sec">
+    <h2>מלכודות במסיחים של הבנת הנקרא</h2>
+    <div class="grid g2" style="margin-top:12px">
+    ${RC_TRAPS.map(t=>`<div class="card" style="padding:14px 16px"><h4>${esc(t.n)}</h4><p style="font-size:.93rem;color:var(--ink-2);margin:4px 0 0">${esc(t.d)}</p></div>`).join("")}
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>מילות קישור לפי יחס לוגי</h2>
+    <p class="lede">בפריטי השלמת משפטים שבהם המסיחים עצמם הם מילות קישור, קבעו את היחס בין שתי הפסוקיות <b>לפני</b> שאתם מסתכלים באפשרויות. ההחלטה הזו לבדה פותרת את הפריט.</p>
+    <div style="margin-top:12px">
+    ${CONNECTORS.map(c=>`<details class="acc"><summary>${esc(c.rel)} — <span style="font-weight:400;color:var(--ink-3)">${esc(c.he)}</span></summary>
+      <div><p class="en" style="font-size:.97rem">${c.w.map(w=>esc(w)).join(" · ")}</p>
+      <p style="font-size:.93rem;color:var(--ink-2)"><b>לשים לב:</b> ${esc(c.tip)}</p></div></details>`).join("")}
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>בניית מילים</h2>
+    <p class="lede">מאגר השאלות הרשמי עמוס בצורות נגזרות (confiscate/confiscation, expel/expulsion) ובשמות תואר עם תחילית שלילה (inadequate, inadmissible, irreconcilable). ידיעת הצורנים אינה טריק כאן — זו הדרך שבה חלק ניכר מהפריטים בנויים.</p>
+    <div class="card" style="margin-top:12px">
+      <div class="eyebrow">שיטת הפירוק</div>
+      <ol class="steps">${MORPH.method.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    </div>
+    <details class="acc" style="margin-top:10px"><summary>תחיליות (${MORPH.prefixes.length})</summary><div class="tablewrap">
+      <table><tbody>${MORPH.prefixes.map(p=>`<tr><td class="en"><b>${esc(p.p)}</b></td><td>${esc(p.m)}</td><td class="en" style="color:var(--ink-2)">${esc(p.ex)}</td></tr>`).join("")}</tbody></table></div></details>
+    <details class="acc"><summary>סופיות (${MORPH.suffixes.length})</summary><div class="tablewrap">
+      <table><tbody>${MORPH.suffixes.map(p=>`<tr><td class="en"><b>${esc(p.s)}</b></td><td>${esc(p.pos)}</td><td class="en" style="color:var(--ink-2)">${esc(p.ex)}</td></tr>`).join("")}</tbody></table></div></details>
+    <details class="acc"><summary>שורשים לטיניים ויווניים (${MORPH.roots.length})</summary><div class="tablewrap">
+      <table><tbody>${MORPH.roots.map(p=>`<tr><td class="en"><b>${esc(p.r)}</b></td><td>${esc(p.m)}</td><td class="en" style="color:var(--ink-2)">${esc(p.ex)}</td></tr>`).join("")}</tbody></table></div></details>
+  </div>
+
+  <div class="sec">
+    <h2>קולוקציות ומילות יחס</h2>
+    <p class="lede">אלה הפריטים הקשים ביותר לדוברי עברית: המילה הנכונה במשמעות יכולה להיות שגויה פשוט משום שאנגלית לא מצמידה אותה כך.</p>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h4>צירופים אקדמיים</h4><p class="en" style="font-size:.97rem">${COLLOC.academic.map(esc).join(" · ")}</p></div>
+      <div class="card"><h4>שם תואר / פועל + מילת יחס</h4><p class="en" style="font-size:.97rem">${COLLOC.preps.map(esc).join(" · ")}</p>
+      <p class="muted">בפריט שבו כל ארבע האפשרויות הן פועל+מילית — בדקו את המילית ראשונה. היא מחסלת אפשרויות בשנייה.</p></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h4>פעלים מורכבים בתדירות גבוהה</h4>
+      <div class="tablewrap"><table><tbody>${COLLOC.phrasal.map(p=>`<tr><td class="en"><b>${esc(p.p)}</b></td><td>${esc(p.m)}</td></tr>`).join("")}</tbody></table></div></div>
+  </div>
+
+  <div class="sec">
+    <h2>תוכנית עבודה — ארבעה שבועות</h2>
+    <p class="lede">${esc(PLAN.note)}</p>
+    <div style="margin-top:12px">
+    ${PLAN.weeks.map(w=>`<details class="acc"${w.w===1?" open":""}><summary>שבוע ${w.w} — ${esc(w.title)}</summary><div><ul class="clean">${w.days.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div></details>`).join("")}
+    </div>
+  </div>`;
+  n.querySelectorAll("[data-drill]").forEach(b=>b.onclick=()=>{PR.type=b.dataset.drill;location.hash="#practice";});
+};
+
+/* ============ תרגול ============ */
+const PR={type:"sc",lv:1,queue:[],i:0,run:0,ok:0};
+function pool(type,lv){
+  if(type==="sc")return SC.filter(x=>x.lv===lv);
+  if(type==="rs")return RS.filter(x=>x.lv===lv);
+  return RC.filter(p=>p.lv===lv);
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+RENDER.practice=()=>{
+  const n=document.getElementById("v-practice");
+  const TN={sc:"השלמת משפטים",rs:"ניסוח מחדש",rc:"הבנת הנקרא"};
+  const LN={1:"קל",2:"בינוני",3:"קשה"};
+  n.innerHTML=`
+  <h1>תרגול</h1>
+  <p class="lede">בחרו סוג שאלה ורמה. כל פריט נפתח עם משוב מיידי והסבר — קראו אותו גם כשצדקתם, כי מחצית מהערך נמצאת בהבנה למה שלושת המסיחים האחרים שגויים.</p>
+  <div class="row" style="margin:16px 0">
+    <div class="seg" id="prType">${Object.entries(TN).map(([k,v])=>`<button data-t="${k}" aria-pressed="${PR.type===k}">${v}</button>`).join("")}</div>
+    <div class="seg" id="prLv">${[1,2,3].map(l=>`<button data-l="${l}" aria-pressed="${PR.lv===l}">${LN[l]}</button>`).join("")}</div>
+    <span class="muted" id="prCount"></span>
+  </div>
+  <div class="row" style="margin-bottom:18px">
+    <button class="btn" id="prStart">התחלת סבב</button>
+    <span class="muted" id="prScore"></span>
+  </div>
+  <div id="prArea"></div>`;
+
+  const upd=()=>{
+    n.querySelectorAll("#prType button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===PR.type));
+    n.querySelectorAll("#prLv button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===PR.lv));
+    const p=pool(PR.type,PR.lv);
+    const cnt=PR.type==="rc"?`${p.length} קטעים · ${p.reduce((s,x)=>s+x.qs.length,0)} שאלות`:`${p.length} פריטים`;
+    const a=acc(PR.type,PR.lv);
+    n.querySelector("#prCount").textContent=cnt+(a!==null?` · דיוק עד כה ${Math.round(a*100)}%`:"");
+  };
+  n.querySelector("#prType").onclick=e=>{const b=e.target.closest("button");if(b){PR.type=b.dataset.t;upd();n.querySelector("#prArea").innerHTML="";n.querySelector("#prScore").textContent="";}};
+  n.querySelector("#prLv").onclick=e=>{const b=e.target.closest("button");if(b){PR.lv=+b.dataset.l;upd();n.querySelector("#prArea").innerHTML="";n.querySelector("#prScore").textContent="";}};
+  n.querySelector("#prStart").onclick=()=>startDrill(n);
+  upd();
+};
+
+function startDrill(n){
+  const area=n.querySelector("#prArea"),sc=n.querySelector("#prScore");
+  PR.run=0;PR.ok=0;sc.textContent="";
+  if(PR.type==="rc"){
+    const ps=shuffle(pool("rc",PR.lv));let pi=0;
+    const showP=()=>{
+      if(pi>=ps.length){area.innerHTML=`<div class="card"><h3>סיימתם את כל הקטעים ברמה הזו</h3><p>${PR.ok} מתוך ${PR.run} שאלות נכונות.</p></div>`;return;}
+      const p=ps[pi];
+      area.innerHTML=`<div class="split"><div id="pv"></div><div id="qv"></div></div>`;
+      const pv=area.querySelector("#pv"),qv=area.querySelector("#qv");
+      pv.innerHTML=passageHTML(p);
+      qv.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="pill">קטע ${pi+1} מתוך ${ps.length}</span><span class="muted">5 שאלות · במבחן האמיתי 15 דקות לפרק</span></div>`;
+      p.qs.forEach((q,qi)=>{
+        const lines=qLines(q);
+        const node=renderMCQ({
+          stem:esc(q.t),options:q.o,answer:q.a,explain:q.e,
+          meta:[{t:"שאלה "+(qi+1),cls:"pill n"},{t:rcTypeName(q.qt),cls:"pill"}],
+          onAnswer:(i,ok)=>{PR.run++;if(ok)PR.ok++;rec("rc",p.lv,ok,null,q.qt);
+            sc.textContent=`${PR.ok}/${PR.run} בסבב הזה`;
+            if(lines.length)pv.innerHTML=passageHTML(p,lines);}
+        });
+        if(lines.length){node.querySelector(".item-head").appendChild(el(`<button class="iconbtn" type="button">הדגשת שורות ${lines[0]}${lines.length>1?"-"+lines[lines.length-1]:""}</button>`));
+          node.querySelector(".item-head button").onclick=()=>{pv.innerHTML=passageHTML(p,lines);};}
+        node.style.marginBottom="12px";qv.appendChild(node);
+      });
+      const next=el(`<button class="btn" style="margin-top:6px">לקטע הבא</button>`);
+      next.onclick=()=>{pi++;showP();window.scrollTo({top:0});};
+      qv.appendChild(next);
+    };
+    showP();return;
+  }
+  const items=shuffle(pool(PR.type,PR.lv));
+  PR.queue=items;PR.i=0;
+  const showI=()=>{
+    if(PR.i>=items.length){area.innerHTML=`<div class="card"><h3>סיימתם את כל הפריטים ברמה הזו</h3><p>${PR.ok} מתוך ${PR.run} נכונות — ${Math.round(PR.ok/Math.max(1,PR.run)*100)}%.</p>
+      <p class="muted">${PR.ok/Math.max(1,PR.run)>=0.8?"מעל 80% — אפשר לעלות רמה.":"מתחת ל-80% — שווה לעבור שוב על השיעור לפני שעולים רמה."}</p></div>`;return;}
+    const it=items[PR.i];
+    area.innerHTML="";
+    const meta=[{t:`${PR.i+1} / ${items.length}`,cls:"pill n"}];
+    if(PR.type==="sc"){meta.push({t:scPatName(it.p),cls:"pill"});if(it.src==="official")meta.push({t:'דוגמה רשמית — מאל"ו',cls:"pill g"});}
+    const node=renderMCQ({
+      stem:PR.type==="sc"?scStem(it.t):`<b>Original:</b><br>${esc(it.t)}`,
+      options:it.o,answer:it.a,explain:it.e,meta,
+      trapNote:PR.type==="rs"?null:null,
+      onAnswer:(i,ok)=>{PR.run++;if(ok)PR.ok++;
+        const trap=PR.type==="rs"&&!ok?it.tr[i]:null;
+        rec(PR.type,it.lv,ok,trap,null);
+        n.querySelector("#prScore").textContent=`${PR.ok}/${PR.run} בסבב הזה`;
+        if(PR.type==="rs"){const tb=trapBadges(it.tr,i,it.a);
+          if(tb)node.querySelector(".why").appendChild(el(`<div class="traplist">${tb}</div>`));}
+        node.querySelector(".why").appendChild(nextBtn());}
+    });
+    function nextBtn(){const b=el(`<div class="row" style="margin-top:12px"><button class="btn">הבא</button></div>`);
+      b.querySelector("button").onclick=()=>{PR.i++;showI();window.scrollTo({top:0});};return b;}
+    area.appendChild(node);
+  };
+  showI();
+}
+function rcTypeName(k){return ({"main-idea":"רעיון מרכזי","purpose-para":"תפקיד הפסקה","detail":"פרט","inference":"היסק","vocab":"מילה בהקשר","function":"תפקיד אזכור","not":"שאלת NOT","applied":"היסק יישומי","title":"כותרת"})[k]||k;}
+function scPatName(k){return ({vocab:"אוצר מילים",connector:"מילת קישור",collocation:"צירוף קבוע",prep:"מילת יחס",grammar:"דקדוק"})[k]||k;}
+
+/* ============ סימולציה ============ */
+const SIM={on:false,mode:"adaptive",plan:null,si:0,lv:2,ans:[],flags:[],t:null,left:0,log:[]};
+let SIM_PICK="1";
+const SIM_MODES={adaptive:{n:"אדפטיבי — כמו במבחן האמיתי",d:"מתחילים ברמה בינונית. אחרי כל פרק הרמה עולה בדיוק 75% ומעלה ויורדת ב-40% ומטה.",lv:2},1:{n:"קל",d:"כל ששת הפרקים ברמה קלה. להיכרות ראשונה עם הפורמט ועם לחץ הזמן.",lv:1},2:{n:"בינוני",d:"כל ששת הפרקים ברמה בינונית. רמת הבסיס של המבחן.",lv:2},3:{n:"קשה",d:"כל ששת הפרקים ברמה קשה. זו הרמה שמפרידה בין ציון גבוה לפטור.",lv:3}};
+const SIM_PLAN=[
+ {type:"sc",q:4,min:4},{type:"sc",q:4,min:4},{type:"rc",q:5,min:15},
+ {type:"rs",q:3,min:6},{type:"rs",q:3,min:6},{type:"sc",q:4,min:4}
+];
+function pickItems(type,lv,count,used){
+  let p=pool(type,lv);
+  if(type==="rc"){const cand=p.filter(x=>!used.has(x.id));const chosen=(cand.length?shuffle(cand):shuffle(p))[0];used.add(chosen.id);return {passage:chosen,qs:chosen.qs.slice(0,count)};}
+  let cand=shuffle(p).filter(x=>!used.has(x.t));
+  if(cand.length<count)cand=shuffle(p);
+  const out=cand.slice(0,count);out.forEach(x=>used.add(x.t));
+  return {qs:out};
+}
+RENDER.sim=()=>{
+  const n=document.getElementById("v-sim");
+  if(SIM.on){drawSim();return;}
+  const last=S.sims[S.sims.length-1];
+  n.innerHTML=`
+  <h1>סימולציה</h1>
+  <p class="lede">שישה פרקים מתוזמנים בדיוק כמו במבחן: ניווט חופשי בתוך פרק בלבד, ללא חזרה לפרק שזמנו נגמר, ובסוף פירוק לפי סוג שאלה ולפי מלכודת. אפשר לרוץ ברמה קבועה — קל, בינוני או קשה — או במצב אדפטיבי שמשנה רמה בין הפרקים כמו המבחן האמיתי.</p>
+  <div class="card" style="margin-top:16px">
+    <h3>בחרו רמת קושי</h3>
+    <p class="muted">אותם שישה פרקים ואותו לוח זמנים בכל הרמות. מה שמשתנה הוא קושי הפריטים. הדרך המומלצת: קל ← בינוני ← קשה, ורק אחר כך אדפטיבי.</p>
+    <div class="seg" id="simMode" style="margin-top:10px">
+      <button data-m="1" aria-pressed="${SIM_PICK==="1"}">קל</button>
+      <button data-m="2" aria-pressed="${SIM_PICK==="2"}">בינוני</button>
+      <button data-m="3" aria-pressed="${SIM_PICK==="3"}">קשה</button>
+      <button data-m="adaptive" aria-pressed="${SIM_PICK==="adaptive"}">אדפטיבי · כמו במבחן</button>
+    </div>
+    <p id="simModeD" class="muted" style="margin-top:10px">${esc(SIM_MODES[SIM_PICK].d)}</p>
+    <h3 style="margin-top:18px">לפני שמתחילים</h3>
+    <ul class="clean">
+      <li>39 דקות, 23 שאלות. הקצו לעצמכם את הזמן ברצף, בלי הפרעות.</li>
+      <li id="simAdaptLi">${SIM_PICK==="adaptive"?"הפרק הראשון בדרגת קושי בינונית. אחרי כל פרק הרמה עולה אם הדיוק היה 75% ומעלה, ויורדת אם היה 40% ומטה — בדיוק כמו המנגנון האמיתי.":"כל ששת הפרקים יישארו ברמה שבחרתם, ללא שינוי לפי הביצועים. במבחן האמיתי הרמה משתנה בין פרקים — לכך מיועד המצב האדפטיבי."}</li>
+      <li>בתוך פרק אפשר לדלג, לחזור, לשנות ולסמן בסיכה. בין פרקים — אין חזרה.</li>
+      <li>שאלה ריקה נחשבת שגויה ואין פגיעה על תשובה שגויה. ענו על הכול.</li>
+    </ul>
+    <div class="notice">הערכת הציון בסוף היא הערכה גסה בלבד. מאל"ו אינה מפרסמת טבלת המרה מציון גולמי לסולם 50–150, ולכן אף אפליקציה — כולל זו — אינה יכולה לנבא ציון.</div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="simGo">התחלת סימולציה · ${esc(SIM_MODES[SIM_PICK].n.split(" — ")[0])}</button></div>
+  </div>
+  ${last?`<div class="sec"><h2>הסימולציה האחרונה</h2>${simReportHTML(last)}</div>`:""}
+  ${S.sims.length>1?`<div class="sec card"><h3>כל הסימולציות</h3><div class="tablewrap"><table><thead><tr><th>תאריך</th><th>רמה</th><th>נכונות</th><th>הערכה</th></tr></thead><tbody>
+    ${S.sims.slice().reverse().map(s=>`<tr><td>${new Date(s.at).toLocaleDateString("he-IL")}</td><td>${esc(modeName(s.mode))}</td><td class="num">${s.correct}/${s.total}</td><td class="num">${s.est}</td></tr>`).join("")}
+  </tbody></table></div></div>`:""}`;
+  n.querySelector("#simMode").onclick=e=>{const b=e.target.closest("button[data-m]");if(!b)return;SIM_PICK=b.dataset.m;RENDER.sim();};
+  n.querySelector("#simGo").onclick=()=>startSim(SIM_PICK);
+};
+function modeName(m){const k=(m===undefined||m===null)?"adaptive":String(m);return SIM_MODES[k]?SIM_MODES[k].n.split(" — ")[0]:k;}
+function startSim(mode){
+  const used=new Set();
+  SIM.mode=mode||"adaptive";
+  SIM.on=true;SIM.si=0;SIM.lv=SIM_MODES[SIM.mode].lv;SIM.log=[];SIM.plan=[];
+  SIM_PLAN.forEach(s=>SIM.plan.push({...s}));
+  SIM.cur=null;SIM.used=used;
+  loadSection();
+}
+function loadSection(){
+  const s=SIM.plan[SIM.si];
+  const got=pickItems(s.type,SIM.lv,s.q,SIM.used);
+  SIM.cur={...s,lv:SIM.lv,...got};
+  SIM.ans=new Array(s.q).fill(null);SIM.flags=new Array(s.q).fill(false);SIM.qi=0;
+  SIM.left=s.min*60;
+  clearInterval(SIM.t);
+  SIM.t=setInterval(()=>{SIM.left--;if(SIM.left<=0){clearInterval(SIM.t);endSection();}else updClock();},1000);
+  drawSim();
+}
+function updClock(){
+  const c=document.getElementById("simClock");if(!c)return;
+  const m=Math.floor(SIM.left/60),s=SIM.left%60;
+  c.textContent=`${m}:${String(s).padStart(2,"0")}`;
+  c.className="clock"+(SIM.left<=30?" crit":SIM.left<=60?" warn":"");
+  const b=document.getElementById("simBar");
+  if(b)b.firstElementChild.style.width=(100-SIM.left/(SIM.cur.min*60)*100)+"%";
+}
+function drawSim(){
+  const n=document.getElementById("v-sim"),c=SIM.cur;
+  const TN={sc:"השלמת משפטים",rs:"ניסוח מחדש",rc:"הבנת הנקרא"};
+  const LN={1:"קל",2:"בינוני",3:"קשה"};
+  n.innerHTML=`
+  <div class="row" style="justify-content:space-between;margin-bottom:6px">
+    <div class="row"><span class="pill">פרק ${SIM.si+1} מתוך ${SIM.plan.length}</span>
+      <b style="font-family:var(--f-display)">${TN[c.type]}</b>
+      <span class="pill n">רמה ${LN[c.lv]}</span><span class="pill">${esc(modeName(SIM.mode))}</span></div>
+    <div class="row"><span class="clock" id="simClock">—</span>
+      <button class="iconbtn" id="simQuit">יציאה</button></div>
+  </div>
+  <div class="bar" id="simBar" style="margin-bottom:14px"><i style="width:0"></i></div>
+  <div class="row" style="margin-bottom:14px">
+    <div class="dots" id="simDots"></div>
+    <button class="btn sec2" id="simFlag">סימון בסיכה</button>
+    <button class="btn" id="simNext">${SIM.si+1===SIM.plan.length?"סיום המבחן":"לפרק הבא"}</button>
+  </div>
+  <div id="simArea"></div>`;
+  n.querySelector("#simQuit").onclick=()=>confirmAsync("לצאת מהסימולציה? ההתקדמות בפרק הזה תאבד.",()=>{clearInterval(SIM.t);SIM.on=false;RENDER.sim();});
+  n.querySelector("#simNext").onclick=()=>{
+    const unanswered=SIM.ans.filter(x=>x===null).length;
+    if(unanswered){confirmAsync(`נותרו ${unanswered} שאלות ללא תשובה. שאלה ריקה נחשבת שגויה. להמשיך בכל זאת?`,endSection);return;}
+    endSection();};
+  n.querySelector("#simFlag").onclick=()=>{SIM.flags[SIM.qi]=!SIM.flags[SIM.qi];drawDots();};
+  updClock();drawDots();drawSimQ();
+}
+function drawDots(){
+  const d=document.getElementById("simDots");if(!d)return;
+  d.innerHTML=SIM.cur.qs.map((_,i)=>`<button data-i="${i}" data-done="${SIM.ans[i]!==null?1:0}" data-flag="${SIM.flags[i]?1:0}" aria-current="${i===SIM.qi}">${i+1}</button>`).join("");
+  d.onclick=e=>{const b=e.target.closest("button[data-i]");if(b){SIM.qi=+b.dataset.i;drawDots();drawSimQ();}};
+}
+function drawSimQ(){
+  const area=document.getElementById("simArea"),c=SIM.cur,q=c.qs[SIM.qi];
+  area.innerHTML="";
+  let host=area;
+  if(c.type==="rc"){
+    area.innerHTML=`<div class="split"><div id="pv">${passageHTML(c.passage,qLines(q))}</div><div id="qv"></div></div>`;
+    host=area.querySelector("#qv");
+  }
+  const stem=c.type==="sc"?scStem(q.t):c.type==="rs"?`<b>Original:</b><br>${esc(q.t)}`:esc(q.t);
+  const node=renderMCQ({stem,options:q.o,answer:q.a,explain:"",immediate:false,
+    meta:[{t:`שאלה ${SIM.qi+1} מתוך ${c.qs.length}`,cls:"pill n"}],
+    onAnswer:i=>{SIM.ans[SIM.qi]=i;drawDots();}});
+  if(SIM.ans[SIM.qi]!==null)node.select(SIM.ans[SIM.qi]);
+  host.appendChild(node);
+  const nav=el(`<div class="row" style="margin-top:12px">
+    <button class="btn sec2" ${SIM.qi===0?"disabled":""} id="pv2">הקודמת</button>
+    <button class="btn sec2" ${SIM.qi===c.qs.length-1?"disabled":""} id="nx2">הבאה</button></div>`);
+  nav.querySelector("#pv2").onclick=()=>{SIM.qi--;drawDots();drawSimQ();};
+  nav.querySelector("#nx2").onclick=()=>{SIM.qi++;drawDots();drawSimQ();};
+  host.appendChild(nav);
+}
+function endSection(){
+  clearInterval(SIM.t);
+  const c=SIM.cur;
+  c.qs.forEach((q,i)=>{
+    const picked=SIM.ans[i],ok=picked===q.a;
+    SIM.log.push({sec:SIM.si+1,type:c.type,lv:c.lv,picked,ans:q.a,ok,
+      qt:c.type==="rc"?q.qt:(c.type==="sc"?q.p:null),
+      trap:c.type==="rs"&&!ok&&picked!==null?q.tr[picked]:null,
+      stem:q.t,o:q.o,e:q.e,pid:c.type==="rc"?c.passage.id:null});
+    rec(c.type,c.lv,ok,c.type==="rs"&&!ok&&picked!==null?q.tr[picked]:null,c.type==="rc"?q.qt:null);
+  });
+  const correct=c.qs.filter((q,i)=>SIM.ans[i]===q.a).length;
+  const a=correct/c.qs.length;
+  if(SIM.mode==="adaptive"){if(a>=0.75)SIM.lv=Math.min(3,SIM.lv+1);else if(a<=0.4)SIM.lv=Math.max(1,SIM.lv-1);}
+  SIM.si++;
+  if(SIM.si>=SIM.plan.length)finishSim();else loadSection();
+}
+function estimate(log){
+  // הערכה גסה: משקל לפי רמת הפרק. אינה טבלת המרה רשמית.
+  const W={1:0.75,2:1,3:1.25};
+  let got=0,max=0;
+  log.forEach(r=>{max+=W[r.lv];if(r.ok)got+=W[r.lv];});
+  if(!max)return 50;
+  const raw=got/max;
+  // עיגון: 25% (ניחוש מלא) ≈ 70, 100% ברמה 3 ≈ 150
+  const p=Math.max(0,(raw-0.25)/0.75);
+  return Math.round(70+p*80);
+}
+function finishSim(){
+  const rep={at:Date.now(),mode:SIM.mode,total:SIM.log.length,correct:SIM.log.filter(r=>r.ok).length,
+    est:estimate(SIM.log),log:SIM.log};
+  S.sims.push(rep);if(S.sims.length>12)S.sims.shift();save();
+  SIM.on=false;
+  const n=document.getElementById("v-sim");
+  n.innerHTML=`<h1>סיימתם</h1>${simReportHTML(rep,true)}
+   <div class="row" style="margin-top:16px"><button class="btn" onclick="location.reload()">סימולציה נוספת</button>
+   <button class="btn sec2" onclick="location.hash='#progress'">לדוח ההתקדמות</button></div>`;
+}
+function simReportHTML(rep,full){
+  const band=EXAM.bands.find(b=>rep.est>=b.from&&rep.est<=b.to);
+  const byType={},byQt={},traps={};
+  rep.log.forEach(r=>{
+    byType[r.type]=byType[r.type]||{n:0,c:0};byType[r.type].n++;if(r.ok)byType[r.type].c++;
+    if(r.qt){byQt[r.qt]=byQt[r.qt]||{n:0,c:0};byQt[r.qt].n++;if(r.ok)byQt[r.qt].c++;}
+    if(r.trap)traps[r.trap]=(traps[r.trap]||0)+1;
+  });
+  const TN={sc:"השלמת משפטים",rs:"ניסוח מחדש",rc:"הבנת הנקרא"};
+  const wrong=rep.log.filter(r=>!r.ok);
+  return `
+  <div class="grid g3" style="margin-top:14px">
+    <div class="kpi"><div class="v">${rep.correct}/${rep.total}</div><div class="l">תשובות נכונות</div></div>
+    <div class="kpi"><div class="v">${rep.est}</div><div class="l">הערכה גסה בסולם 50–150${band?` · ${band.he}`:""}</div></div>
+    <div class="kpi"><div class="v">${Math.round(rep.correct/rep.total*100)}%</div><div class="l">דיוק כולל</div></div>
+  </div>
+  <p class="muted" style="margin-top:8px">מצב הסימולציה: <b>${esc(modeName(rep.mode))}</b>. ההערכה אינה ניבוי ציון. מאל"ו אינה מפרסמת טבלת המרה, והציון האמיתי מתוקנן לפי קושי הפרקים שקיבלתם.</p>
+  <div class="sec card">
+    <h3>לפי סוג שאלה</h3>
+    ${Object.entries(byType).map(([k,v])=>`<div class="meter"><span class="nm">${TN[k]}</span><span class="tr"><i style="width:${v.c/v.n*100}%"></i></span><span class="pc">${v.c}/${v.n}</span></div>`).join("")}
+    ${Object.keys(byQt).length?`<h4 style="margin-top:14px">פירוק עדין</h4>
+      ${Object.entries(byQt).map(([k,v])=>`<div class="meter"><span class="nm">${esc(rcTypeName(k)!==k?rcTypeName(k):scPatName(k))}</span><span class="tr"><i style="width:${v.c/v.n*100}%"></i></span><span class="pc">${v.c}/${v.n}</span></div>`).join("")}`:""}
+    ${Object.keys(traps).length?`<h4 style="margin-top:14px">מלכודות שתפסו אתכם</h4><div class="traplist">
+      ${Object.entries(traps).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill r" title="${esc(TRAPS[k]?TRAPS[k].d:"")}">${esc(TRAPS[k]?TRAPS[k].n:k)} ×${v}</span>`).join("")}</div>`:""}
+  </div>
+  ${full&&wrong.length?`<div class="sec"><h2>סקירת הטעויות</h2>
+    ${wrong.map(r=>`<div class="item" style="margin-bottom:12px"><div class="item-head"><span class="pill n">פרק ${r.sec}</span><span class="pill">${TN[r.type]}</span></div>
+      <div class="item-body"><p class="stem">${r.type==="sc"?scStem(r.stem):esc(r.stem)}</p>
+      <p class="en"><b>הנכונה:</b> (${r.ans+1}) ${esc(r.o[r.ans])}</p>
+      ${r.picked!==null?`<p class="en" style="color:var(--bad)"><b>בחרתם:</b> (${r.picked+1}) ${esc(r.o[r.picked])}</p>`:`<p class="muted">לא נענתה</p>`}
+      ${r.e?`<div class="why"><h4>ההסבר</h4><p>${esc(r.e)}</p></div>`:""}</div></div>`).join("")}
+  </div>`:""}`;
+}
+
+/* ============ אוצר מילים ============ */
+const VC={lv:"A",i:0,deck:[],mode:"due"};
+function vstate(w){return S.vocab[w]||(S.vocab[w]={box:0,due:0,seen:0,hit:0});}
+function vdue(w){const v=S.vocab[w];return !v||v.due<=Date.now();}
+const BOX_DAYS=[0,1,3,7,16,35];
+RENDER.vocab=()=>{
+  const n=document.getElementById("v-vocab");
+  const byLv=l=>VOCAB.filter(v=>v.lv===l);
+  const known=l=>byLv(l).filter(v=>(S.vocab[v.w]||{}).box>=3).length;
+  n.innerHTML=`
+  <h1>אוצר מילים</h1>
+  <p class="lede">${VOCAB.length} מילים בשלוש רמות, שנבנו ממילים שהופיעו בפועל כאפשרויות תשובה במאגר הרשמי. אין רשימה רשמית סגורה — זו רשימת הכנה. החזרה מרווחת: מילה שידעתם חוזרת אחרי יום, שלושה, שבוע, שבועיים וחודש.</p>
+  <div class="grid g3" style="margin:16px 0">
+    ${["A","B","C"].map(l=>`<div class="card" style="padding:14px 16px"><div class="eyebrow">רמה ${l}</div>
+      <div style="font-family:var(--f-display);font-weight:900;font-size:1.5rem;font-variant-numeric:tabular-nums">${known(l)} / ${byLv(l).length}</div>
+      <div class="muted">${l==="A"?"בסיס אקדמי":l==="B"?"בינוני":"מתקדם"} · נשלטות</div></div>`).join("")}
+  </div>
+  <div class="row" style="margin-bottom:16px">
+    <div class="seg" id="vcLv">${["A","B","C"].map(l=>`<button data-l="${l}" aria-pressed="${VC.lv===l}">רמה ${l}</button>`).join("")}</div>
+    <div class="seg" id="vcMode">
+      <button data-m="due" aria-pressed="${VC.mode==="due"}">לחזרה היום</button>
+      <button data-m="all" aria-pressed="${VC.mode==="all"}">כל המילים</button>
+      <button data-m="weak" aria-pressed="${VC.mode==="weak"}">החלשות</button></div>
+    <button class="btn" id="vcStart">התחלה</button>
+  </div>
+  <div id="vcArea"></div>
+  <div class="sec"><details class="acc"><summary>הרשימה המלאה — רמה ${VC.lv}</summary><div class="tablewrap">
+    <table><thead><tr><th>מילה</th><th>עברית</th><th>דוגמה</th><th>מצב</th></tr></thead><tbody>
+    ${byLv(VC.lv).map(v=>{const st=S.vocab[v.w]||{box:0};
+      return `<tr><td class="en"><b>${esc(v.w)}</b></td><td>${esc(v.he)}</td><td class="en" style="color:var(--ink-2);font-size:.9rem">${esc(v.ex)}</td>
+      <td>${st.box>=3?'<span class="pill g">נשלטת</span>':st.box>0?`<span class="pill">שלב ${st.box}</span>`:'<span class="pill n">חדשה</span>'}</td></tr>`;}).join("")}
+    </tbody></table></div></details></div>`;
+  n.querySelector("#vcLv").onclick=e=>{const b=e.target.closest("button");if(b){VC.lv=b.dataset.l;RENDER.vocab();}};
+  n.querySelector("#vcMode").onclick=e=>{const b=e.target.closest("button");if(b){VC.mode=b.dataset.m;RENDER.vocab();}};
+  n.querySelector("#vcStart").onclick=()=>startDeck(n);
+};
+function startDeck(n){
+  const area=n.querySelector("#vcArea");
+  let deck=VOCAB.filter(v=>v.lv===VC.lv);
+  if(VC.mode==="due")deck=deck.filter(v=>vdue(v.w));
+  if(VC.mode==="weak")deck=deck.filter(v=>{const s=S.vocab[v.w];return s&&s.seen>0&&s.hit/s.seen<0.7;});
+  deck=shuffle(deck).slice(0,30);
+  if(!deck.length){area.innerHTML=`<div class="card"><h3>אין מילים בתור</h3><p class="muted">${VC.mode==="due"?"כל המילים ברמה הזו נמצאות בתוך מרווח החזרה. בחרו \"כל המילים\" כדי לעבור עליהן בכל זאת.":"אין מילים שעונות על הסינון הזה."}</p></div>`;return;}
+  let i=0,hit=0;
+  const show=()=>{
+    if(i>=deck.length){area.innerHTML=`<div class="card"><h3>סיימתם את הסבב</h3><p>${hit} מתוך ${deck.length} ידעתם.</p><p class="muted">המילים שלא ידעתם יחזרו מחר.</p></div>`;RENDER.vocab();return;}
+    const v=deck[i];
+    area.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="pill">${i+1} / ${deck.length}</span><span class="muted">${hit} ידעתם בסבב הזה</span></div>
+      <div class="flash"><div class="word">${esc(v.w)}</div><div id="rev" style="display:none">
+        <div class="he">${esc(v.he)}</div><p class="ex">${esc(v.ex)}</p></div></div>
+      <div class="row" style="margin-top:14px;justify-content:center" id="vcBtns">
+        <button class="btn" id="flip">גילוי</button></div>`;
+    area.querySelector("#flip").onclick=()=>{
+      area.querySelector("#rev").style.display="block";
+      area.querySelector("#vcBtns").innerHTML=`<button class="btn sec2" id="no">לא ידעתי</button><button class="btn" id="yes">ידעתי</button>`;
+      area.querySelector("#yes").onclick=()=>grade(true);
+      area.querySelector("#no").onclick=()=>grade(false);
+    };
+    const grade=ok=>{
+      const st=vstate(v.w);st.seen++;if(ok){st.hit++;hit++;st.box=Math.min(5,st.box+1);}else st.box=Math.max(0,st.box-1);
+      st.due=Date.now()+BOX_DAYS[st.box]*864e5;save();i++;show();
+    };
+  };
+  show();
+}
+
+/* ============ התקדמות ============ */
+RENDER.progress=()=>{
+  const n=document.getElementById("v-progress");
+  const TN={sc:"השלמת משפטים",rs:"ניסוח מחדש",rc:"הבנת הנקרא"};
+  const LN={1:"קל",2:"בינוני",3:"קשה"};
+  let tot=0,cor=0;
+  ["sc","rs","rc"].forEach(t=>{const a=accAll(t);if(a){tot+=a.n;cor+=a.c;}});
+  const vk=VOCAB.filter(v=>(S.vocab[v.w]||{}).box>=3).length;
+  const vdueN=VOCAB.filter(v=>vdue(v.w)&&(S.vocab[v.w]||{}).seen).length;
+  const qtKeys=Object.keys(S.stats).filter(k=>k.startsWith("qt|"));
+  const trapArr=Object.entries(S.traps).sort((a,b)=>b[1]-a[1]);
+  n.innerHTML=`
+  <h1>התקדמות</h1>
+  <p class="lede">הנתונים נשמרים בדפדפן הזה בלבד. הם לא נשלחים לשום מקום ולא עוברים למכשיר אחר.</p>
+  <div class="grid g3" style="margin:16px 0">
+    <div class="kpi"><div class="v">${tot?Math.round(cor/tot*100)+"%":"—"}</div><div class="l">דיוק כולל · ${cor}/${tot} שאלות</div></div>
+    <div class="kpi"><div class="v">${vk}</div><div class="l">מילים נשלטות מתוך ${VOCAB.length}</div></div>
+    <div class="kpi"><div class="v">${S.sims.length}</div><div class="l">סימולציות שהושלמו${vdueN?` · ${vdueN} מילים לחזרה`:""}</div></div>
+  </div>
+
+  <div class="sec card">
+    <h3>דיוק לפי סוג ורמה</h3>
+    ${["sc","rs","rc"].map(t=>{
+      const rows=[1,2,3].map(l=>{const v=S.stats[t+"|"+l];if(!v||!v.n)return "";
+        return `<div class="meter"><span class="nm">${LN[l]}</span><span class="tr"><i style="width:${v.c/v.n*100}%"></i></span><span class="pc">${v.c}/${v.n}</span></div>`;}).join("");
+      return `<h4 style="margin-top:12px">${TN[t]}</h4>${rows||'<p class="muted">טרם תורגל</p>'}`;}).join("")}
+  </div>
+
+  ${qtKeys.length?`<div class="sec card"><h3>דיוק לפי תבנית שאלה</h3>
+    ${qtKeys.map(k=>{const v=S.stats[k],nm=k.slice(3);
+      const label=rcTypeName(nm)!==nm?rcTypeName(nm):scPatName(nm);
+      return `<div class="meter"><span class="nm">${esc(label)}</span><span class="tr"><i style="width:${v.c/v.n*100}%"></i></span><span class="pc">${v.c}/${v.n}</span></div>`;}).join("")}
+    <p class="muted">התבנית החלשה ביותר היא המקום להשקיע בו את הזמן הבא.</p></div>`:""}
+
+  ${trapArr.length?`<div class="sec card"><h3>המלכודות שתופסות אתכם</h3>
+    <div class="tablewrap"><table><thead><tr><th>מלכודת</th><th>פעמים</th><th>סימן ההיכר</th></tr></thead><tbody>
+    ${trapArr.map(([k,v])=>`<tr><td><b>${esc(TRAPS[k]?TRAPS[k].n:k)}</b></td><td class="num">${v}</td><td>${esc(TRAPS[k]?TRAPS[k].d:"")}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="muted">אם מלכודת אחת חוזרת שלוש פעמים ויותר, זו אינה טעות אקראית אלא הרגל קריאה. חזרו לשיעור ניסוח מחדש וקראו דווקא את השורה שלה.</p></div>`:""}
+
+  <div class="sec card">
+    <h3>איפוס</h3>
+    <p class="muted">מוחק את כל ההתקדמות, כולל אוצר המילים והסימולולציות, בדפדפן הזה.</p>
+    <button class="btn sec2" id="reset">מחיקת כל ההתקדמות</button>
+  </div>`;
+  n.querySelector("#reset").onclick=()=>confirmAsync("למחוק את כל ההתקדמות? אי אפשר לשחזר.",()=>{
+    S=JSON.parse(JSON.stringify(DEF));save();RENDER.progress();});
+};
+
+/* ============ דיאלוג אישור מובנה ============ */
+(function(){
+  const back=el(`<div style="position:fixed;inset:0;z-index:90;background:rgba(10,14,18,.55);display:none;place-items:center;padding:20px">
+    <div class="card" style="max-width:26rem"><p id="cfMsg" style="margin-top:0"></p>
+    <div class="row" style="justify-content:flex-end"><button class="btn sec2" id="cfNo">ביטול</button><button class="btn" id="cfYes">אישור</button></div></div></div>`);
+  document.body.appendChild(back);
+  let resolver=null;
+  window.__confirmInline=msg=>{
+    back.querySelector("#cfMsg").textContent=msg;
+    back.style.display="grid";
+    return new Promise(res=>{resolver=res;});
+  };
+  back.querySelector("#cfNo").onclick=()=>{back.style.display="none";resolver&&resolver(false);};
+  back.querySelector("#cfYes").onclick=()=>{back.style.display="none";resolver&&resolver(true);};
+})();
+/* כל אישור עובר דרך הדיאלוג המובנה (confirm חסום במסגרת) */
+function confirmAsync(msg,then){window.__confirmInline(msg).then(v=>{if(v)then();});}
+
+route();
+</script>
+</body>
+</html>

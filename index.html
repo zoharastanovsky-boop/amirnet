@@ -606,7 +606,9 @@ function rcTypeName(k){return ({"main-idea":"רעיון מרכזי","purpose-par
 function scPatName(k){return ({vocab:"אוצר מילים",connector:"מילת קישור",collocation:"צירוף קבוע",prep:"מילת יחס",grammar:"דקדוק"})[k]||k;}
 
 /* ============ סימולציה ============ */
-const SIM={on:false,plan:null,si:0,lv:2,ans:[],flags:[],t:null,left:0,log:[]};
+const SIM={on:false,mode:"adaptive",plan:null,si:0,lv:2,ans:[],flags:[],t:null,left:0,log:[]};
+let SIM_PICK="1";
+const SIM_MODES={adaptive:{n:"אדפטיבי — כמו במבחן האמיתי",d:"מתחילים ברמה בינונית. אחרי כל פרק הרמה עולה בדיוק 75% ומעלה ויורדת ב-40% ומטה.",lv:2},1:{n:"קל",d:"כל ששת הפרקים ברמה קלה. להיכרות ראשונה עם הפורמט ועם לחץ הזמן.",lv:1},2:{n:"בינוני",d:"כל ששת הפרקים ברמה בינונית. רמת הבסיס של המבחן.",lv:2},3:{n:"קשה",d:"כל ששת הפרקים ברמה קשה. זו הרמה שמפרידה בין ציון גבוה לפטור.",lv:3}};
 const SIM_PLAN=[
  {type:"sc",q:4,min:4},{type:"sc",q:4,min:4},{type:"rc",q:5,min:15},
  {type:"rs",q:3,min:6},{type:"rs",q:3,min:6},{type:"sc",q:4,min:4}
@@ -625,27 +627,39 @@ RENDER.sim=()=>{
   const last=S.sims[S.sims.length-1];
   n.innerHTML=`
   <h1>סימולציה</h1>
-  <p class="lede">שישה פרקים מתוזמנים בדיוק כמו במבחן, אדפטיביות ברמת הפרק, ניווט חופשי בתוך פרק בלבד, וללא חזרה לפרק שזמנו נגמר. בסוף תקבלו פירוק לפי סוג שאלה ולפי מלכודת.</p>
+  <p class="lede">שישה פרקים מתוזמנים בדיוק כמו במבחן: ניווט חופשי בתוך פרק בלבד, ללא חזרה לפרק שזמנו נגמר, ובסוף פירוק לפי סוג שאלה ולפי מלכודת. אפשר לרוץ ברמה קבועה — קל, בינוני או קשה — או במצב אדפטיבי שמשנה רמה בין הפרקים כמו המבחן האמיתי.</p>
   <div class="card" style="margin-top:16px">
-    <h3>לפני שמתחילים</h3>
+    <h3>בחרו רמת קושי</h3>
+    <p class="muted">אותם שישה פרקים ואותו לוח זמנים בכל הרמות. מה שמשתנה הוא קושי הפריטים. הדרך המומלצת: קל ← בינוני ← קשה, ורק אחר כך אדפטיבי.</p>
+    <div class="seg" id="simMode" style="margin-top:10px">
+      <button data-m="1" aria-pressed="${SIM_PICK==="1"}">קל</button>
+      <button data-m="2" aria-pressed="${SIM_PICK==="2"}">בינוני</button>
+      <button data-m="3" aria-pressed="${SIM_PICK==="3"}">קשה</button>
+      <button data-m="adaptive" aria-pressed="${SIM_PICK==="adaptive"}">אדפטיבי · כמו במבחן</button>
+    </div>
+    <p id="simModeD" class="muted" style="margin-top:10px">${esc(SIM_MODES[SIM_PICK].d)}</p>
+    <h3 style="margin-top:18px">לפני שמתחילים</h3>
     <ul class="clean">
       <li>39 דקות, 23 שאלות. הקצו לעצמכם את הזמן ברצף, בלי הפרעות.</li>
-      <li>הפרק הראשון בדרגת קושי בינונית. אחרי כל פרק הרמה עולה אם הדיוק היה 75% ומעלה, ויורדת אם היה 40% ומטה — בדיוק כמו המנגנון האמיתי.</li>
+      <li id="simAdaptLi">${SIM_PICK==="adaptive"?"הפרק הראשון בדרגת קושי בינונית. אחרי כל פרק הרמה עולה אם הדיוק היה 75% ומעלה, ויורדת אם היה 40% ומטה — בדיוק כמו המנגנון האמיתי.":"כל ששת הפרקים יישארו ברמה שבחרתם, ללא שינוי לפי הביצועים. במבחן האמיתי הרמה משתנה בין פרקים — לכך מיועד המצב האדפטיבי."}</li>
       <li>בתוך פרק אפשר לדלג, לחזור, לשנות ולסמן בסיכה. בין פרקים — אין חזרה.</li>
       <li>שאלה ריקה נחשבת שגויה ואין פגיעה על תשובה שגויה. ענו על הכול.</li>
     </ul>
     <div class="notice">הערכת הציון בסוף היא הערכה גסה בלבד. מאל"ו אינה מפרסמת טבלת המרה מציון גולמי לסולם 50–150, ולכן אף אפליקציה — כולל זו — אינה יכולה לנבא ציון.</div>
-    <div class="row" style="margin-top:14px"><button class="btn" id="simGo">התחלת סימולציה</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="simGo">התחלת סימולציה · ${esc(SIM_MODES[SIM_PICK].n.split(" — ")[0])}</button></div>
   </div>
   ${last?`<div class="sec"><h2>הסימולציה האחרונה</h2>${simReportHTML(last)}</div>`:""}
-  ${S.sims.length>1?`<div class="sec card"><h3>כל הסימולציות</h3><div class="tablewrap"><table><thead><tr><th>תאריך</th><th>נכונות</th><th>הערכה</th></tr></thead><tbody>
-    ${S.sims.slice().reverse().map(s=>`<tr><td>${new Date(s.at).toLocaleDateString("he-IL")}</td><td class="num">${s.correct}/${s.total}</td><td class="num">${s.est}</td></tr>`).join("")}
+  ${S.sims.length>1?`<div class="sec card"><h3>כל הסימולציות</h3><div class="tablewrap"><table><thead><tr><th>תאריך</th><th>רמה</th><th>נכונות</th><th>הערכה</th></tr></thead><tbody>
+    ${S.sims.slice().reverse().map(s=>`<tr><td>${new Date(s.at).toLocaleDateString("he-IL")}</td><td>${esc(modeName(s.mode))}</td><td class="num">${s.correct}/${s.total}</td><td class="num">${s.est}</td></tr>`).join("")}
   </tbody></table></div></div>`:""}`;
-  n.querySelector("#simGo").onclick=startSim;
+  n.querySelector("#simMode").onclick=e=>{const b=e.target.closest("button[data-m]");if(!b)return;SIM_PICK=b.dataset.m;RENDER.sim();};
+  n.querySelector("#simGo").onclick=()=>startSim(SIM_PICK);
 };
-function startSim(){
+function modeName(m){const k=(m===undefined||m===null)?"adaptive":String(m);return SIM_MODES[k]?SIM_MODES[k].n.split(" — ")[0]:k;}
+function startSim(mode){
   const used=new Set();
-  SIM.on=true;SIM.si=0;SIM.lv=2;SIM.log=[];SIM.plan=[];
+  SIM.mode=mode||"adaptive";
+  SIM.on=true;SIM.si=0;SIM.lv=SIM_MODES[SIM.mode].lv;SIM.log=[];SIM.plan=[];
   SIM_PLAN.forEach(s=>SIM.plan.push({...s}));
   SIM.cur=null;SIM.used=used;
   loadSection();
@@ -676,7 +690,7 @@ function drawSim(){
   <div class="row" style="justify-content:space-between;margin-bottom:6px">
     <div class="row"><span class="pill">פרק ${SIM.si+1} מתוך ${SIM.plan.length}</span>
       <b style="font-family:var(--f-display)">${TN[c.type]}</b>
-      <span class="pill n">רמה ${LN[c.lv]}</span></div>
+      <span class="pill n">רמה ${LN[c.lv]}</span><span class="pill">${esc(modeName(SIM.mode))}</span></div>
     <div class="row"><span class="clock" id="simClock">—</span>
       <button class="iconbtn" id="simQuit">יציאה</button></div>
   </div>
@@ -734,7 +748,7 @@ function endSection(){
   });
   const correct=c.qs.filter((q,i)=>SIM.ans[i]===q.a).length;
   const a=correct/c.qs.length;
-  if(a>=0.75)SIM.lv=Math.min(3,SIM.lv+1);else if(a<=0.4)SIM.lv=Math.max(1,SIM.lv-1);
+  if(SIM.mode==="adaptive"){if(a>=0.75)SIM.lv=Math.min(3,SIM.lv+1);else if(a<=0.4)SIM.lv=Math.max(1,SIM.lv-1);}
   SIM.si++;
   if(SIM.si>=SIM.plan.length)finishSim();else loadSection();
 }
@@ -750,7 +764,7 @@ function estimate(log){
   return Math.round(70+p*80);
 }
 function finishSim(){
-  const rep={at:Date.now(),total:SIM.log.length,correct:SIM.log.filter(r=>r.ok).length,
+  const rep={at:Date.now(),mode:SIM.mode,total:SIM.log.length,correct:SIM.log.filter(r=>r.ok).length,
     est:estimate(SIM.log),log:SIM.log};
   S.sims.push(rep);if(S.sims.length>12)S.sims.shift();save();
   SIM.on=false;
@@ -775,7 +789,7 @@ function simReportHTML(rep,full){
     <div class="kpi"><div class="v">${rep.est}</div><div class="l">הערכה גסה בסולם 50–150${band?` · ${band.he}`:""}</div></div>
     <div class="kpi"><div class="v">${Math.round(rep.correct/rep.total*100)}%</div><div class="l">דיוק כולל</div></div>
   </div>
-  <p class="muted" style="margin-top:8px">ההערכה אינה ניבוי ציון. מאל"ו אינה מפרסמת טבלת המרה, והציון האמיתי מתוקנן לפי קושי הפרקים שקיבלתם.</p>
+  <p class="muted" style="margin-top:8px">מצב הסימולציה: <b>${esc(modeName(rep.mode))}</b>. ההערכה אינה ניבוי ציון. מאל"ו אינה מפרסמת טבלת המרה, והציון האמיתי מתוקנן לפי קושי הפרקים שקיבלתם.</p>
   <div class="sec card">
     <h3>לפי סוג שאלה</h3>
     ${Object.entries(byType).map(([k,v])=>`<div class="meter"><span class="nm">${TN[k]}</span><span class="tr"><i style="width:${v.c/v.n*100}%"></i></span><span class="pc">${v.c}/${v.n}</span></div>`).join("")}
